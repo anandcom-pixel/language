@@ -276,6 +276,10 @@ export default {
         });
       }
 
+      if (pathname === '/worker' || pathname.startsWith('/worker/') || pathname.startsWith('/.git')) {
+        return jsonResponse({ ok: false, error: 'Not found.' }, 404);
+      }
+
       if (env && env.ASSETS && !pathname.startsWith('/api/')) {
         return env.ASSETS.fetch(request);
       }
