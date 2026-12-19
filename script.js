@@ -7,7 +7,7 @@
   'use strict';
 
   // Set this to your live Cloudflare Worker URL (no trailing slash)
-  const API_BASE = "https://YOUR-WORKER-URL.workers.dev";
+  const API_BASE = "https://language.anand-com.workers.dev";
 
   function getApiBase() {
     return (API_BASE || '').trim().replace(/\/+$/, '');

@@ -276,6 +276,10 @@ export default {
         });
       }
 
+      if (env && env.ASSETS && !pathname.startsWith('/api/')) {
+        return env.ASSETS.fetch(request);
+      }
+
       return jsonResponse({ ok: false, error: 'Not found.' }, 404);
     } catch (err) {
       return jsonResponse({ ok: false, error: err.message || 'Server error.' }, 500);
