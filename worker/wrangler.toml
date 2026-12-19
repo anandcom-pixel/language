@@ -1,0 +1,8 @@
+name = "folio-literary-hub-worker"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lang-hub-db"
+database_id = "YOUR_D1_DATABASE_ID"

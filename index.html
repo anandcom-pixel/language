@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FOLIO — A multilingual literary, language, and culture hub celebrating scripts, etymology, poetry, books, and essays." />
+  <title>FOLIO — Literary, Language &amp; Culture Hub</title>
+
+  <!-- Google Fonts: Playfair Display, Lora, Inter, Noto Sans/Serif Malayalam, Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="orange-yellow">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">ഉള്ളടക്കത്തിലേക്ക് കടക്കുക</a>
+
+  <!-- 1. Minimal Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="FOLIO Home">
+        <span class="brand-mark" aria-hidden="true">§</span>
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name" data-i18n="brand.name" data-editable-key="brand.name">FOLIO</span>
+          <span class="brand-sub" data-i18n="brand.sub" data-editable-key="brand.sub">ഭാഷയും സാഹിത്യവും</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#histories" class="nav-link" data-i18n="nav.histories">ചരിത്രം</a></li>
+          <li><a href="#learn" class="nav-link" data-i18n="nav.learn">പഠനം</a></li>
+          <li><a href="#poems" class="nav-link" data-i18n="nav.poems">കവിതകൾ</a></li>
+          <li><a href="#books" class="nav-link" data-i18n="nav.books">പുസ്തകങ്ങൾ</a></li>
+          <li><a href="#thoughts" class="nav-link" data-i18n="nav.thoughts">ചിന്തകൾ</a></li>
+          <li><a href="#library" class="nav-link" data-i18n="nav.library">വായനശാല</a></li>
+          <li><a href="#photos" class="nav-link" data-i18n="nav.photos">ചിത്രങ്ങൾ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Compact 5-Language Switcher -->
+        <div class="lang-switcher">
+          <label for="lang-select" class="sr-only" data-i18n="a11y.langLabel">ഭാഷ തിരഞ്ഞെടുക്കുക</label>
+          <select id="lang-select" class="lang-select" aria-label="Language selector">
+            <option value="ml">മലയാളം</option>
+            <option value="hi">हिन्दी</option>
+            <option value="de">Deutsch</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+
+        <!-- Click-Pill Color Scheme Switcher -->
+        <div class="theme-pills" role="group" aria-label="Color theme switcher">
+          <button
+            type="button"
+            class="theme-pill active"
+            data-theme-choice="orange-yellow"
+            aria-pressed="true"
+            title="Orange & Yellow"
+            aria-label="Orange & Yellow theme"
+          >
+            <span class="swatch-pair" aria-hidden="true">
+              <span class="swatch-dot" style="background:#E86F17;"></span>
+              <span class="swatch-dot" style="background:#FFE082;"></span>
+            </span>
+            <span class="theme-pill-name" data-i18n="theme.orange">ഓറഞ്ച്</span>
+          </button>
+
+          <button
+            type="button"
+            class="theme-pill"
+            data-theme-choice="green-red-white"
+            aria-pressed="false"
+            title="Green, Red & White"
+            aria-label="Green, Red & White theme"
+          >
+            <span class="swatch-pair" aria-hidden="true">
+              <span class="swatch-dot" style="background:#14532D;"></span>
+              <span class="swatch-dot" style="background:#C62828;"></span>
+            </span>
+            <span class="theme-pill-name" data-i18n="theme.green">പച്ച</span>
+          </button>
+
+          <button
+            type="button"
+            class="theme-pill"
+            data-theme-choice="cream-black"
+            aria-pressed="false"
+            title="Cream & Black"
+            aria-label="Cream & Black theme"
+          >
+            <span class="swatch-pair" aria-hidden="true">
+              <span class="swatch-dot" style="background:#FAF6EE; border-color:#111111;"></span>
+              <span class="swatch-dot" style="background:#111111;"></span>
+            </span>
+            <span class="theme-pill-name" data-i18n="theme.cream">ക്രീം</span>
+          </button>
+
+          <button
+            type="button"
+            class="theme-pill"
+            data-theme-choice="blue-mint"
+            aria-pressed="false"
+            title="Blue & Mint"
+            aria-label="Blue & Mint theme"
+          >
+            <span class="swatch-pair" aria-hidden="true">
+              <span class="swatch-dot" style="background:#1E40AF;"></span>
+              <span class="swatch-dot" style="background:#34D399;"></span>
+            </span>
+            <span class="theme-pill-name" data-i18n="theme.mint">നീല</span>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero Section (Editorial Bento Cover) -->
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero-bento">
+          <article class="hero-lead card reveal">
+            <div class="eyebrow-row">
+              <span class="eyebrow" data-i18n="hero.eyebrow" data-editable-key="hero.eyebrow">ലക്കം 14 · ശീതകാല സമാഹാരം</span>
+              <span class="eyebrow-muted" data-i18n="hero.eyebrowSub" data-editable-key="hero.eyebrowSub">ബഹുഭാഷാ ശേഖരം</span>
+            </div>
+            <h1 id="hero-title" class="hero-title" data-i18n="hero.title" data-editable-key="hero.title">
+              ജീവിക്കുന്ന ഭാഷകളും പഴയ ലിപികളും ശാന്തമായ കവിതകളും സംഗമിക്കുന്നിടം.
+            </h1>
+            <p class="hero-tagline" data-i18n="hero.tagline" data-editable-key="hero.tagline">
+              ഭാഷാചരിത്രങ്ങൾ, ശാന്തമായ വായന, പദോല്പത്തി കൗതുകങ്ങൾ, ലോകമെമ്പാടുമുള്ള മൗലിക കവിതകൾ എന്നിവയ്ക്കായുള്ള ഒരു എഡിറ്റോറിയൽ സങ്കേതം.
+            </p>
+            <div class="hero-pills" role="navigation" aria-label="Quick section links">
+              <a href="#histories" class="pill pill-primary" data-i18n="hero.ctaHistories">ചരിത്രം കാണുക</a>
+              <a href="#poems" class="pill pill-accent" data-i18n="hero.ctaPoem">കവിത സമർപ്പിക്കുക</a>
+              <a href="#learn" class="pill" data-i18n="hero.ctaLearn">പദോല്പത്തി ശാല</a>
+              <a href="#books" class="pill" data-i18n="hero.ctaBooks">വായനാ മൂല</a>
+              <a href="#library" class="pill" data-i18n="hero.ctaQuiz">സാഹിത്യ ക്വിസ്</a>
+            </div>
+          </article>
+
+          <aside class="hero-side">
+            <div class="bento-card hero-word-card card reveal" data-delay="1">
+              <div class="card-meta-row">
+                <span class="tag tag-accent" data-i18n="hero.wordTag" data-editable-key="hero.wordTag">പദ തിരഞ്ഞെടുപ്പ്</span>
+                <span class="meta-lang" data-i18n="hero.wordLang" data-editable-key="hero.wordLang">ജാപ്പനീസ് · 日本語</span>
+              </div>
+              <h2 class="serif-display word-spotlight" data-i18n="hero.wordSpotlight" data-editable-key="hero.wordSpotlight">Komorebi</h2>
+              <p class="word-phonetic" data-i18n="hero.wordPhonetic" data-editable-key="hero.wordPhonetic">/ko.mo.ɾe.bi/ · 木漏れ日</p>
+              <p class="word-meaning" data-i18n="hero.wordMeaning" data-editable-key="hero.wordMeaning">
+                മരങ്ങളുടെ ഇലകൾക്കിടയിലൂടെ അരിച്ചിറങ്ങുന്ന ഇളം സൂര്യപ്രകാശം—നിഴലും ചൂടും ചേർന്ന ഈ ദൃശ്യത്തിന് ജാപ്പനീസിലുള്ള ഒറ്റ വാക്ക്.
+              </p>
+            </div>
+
+            <div class="bento-card hero-verse-card card reveal" data-delay="2">
+              <div class="card-meta-row">
+                <span class="tag" data-i18n="hero.quoteTag" data-editable-key="hero.quoteTag">അരികുകുറിപ്പ്</span>
+                <span class="meta-lang" data-i18n="hero.quoteCount" data-editable-key="hero.quoteCount">42 തിരഞ്ഞെടുത്ത കൃതികൾ</span>
+              </div>
+              <blockquote class="hero-quote" data-i18n="hero.quoteText" data-editable-key="hero.quoteText">
+                “ഓരോ മനുഷ്യനും ഓരോ കല്ല് കൊണ്ടുവന്ന് പണിത മഹാനഗരമാണ് ഭാഷ.”
+              </blockquote>
+              <cite class="hero-cite" data-i18n="hero.quoteAuthor" data-editable-key="hero.quoteAuthor">— റാൽഫ് വാൽഡോ എമേഴ്സൺ</cite>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Language Histories (Interactive Timeline) -->
+    <section class="section" id="histories" aria-labelledby="histories-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="histories.kicker" data-editable-key="histories.kicker">01 · ഭാഷാ പാരമ്പര്യം</span>
+            <h2 id="histories-title" class="section-title" data-i18n="histories.title" data-editable-key="histories.title">ലിപിയുടെയും വാക്കിന്റെയും ചരിത്രം</h2>
+          </div>
+          <div class="section-header-right">
+            <p class="section-intro" data-i18n="histories.intro" data-editable-key="histories.intro">
+              കളിമൺ ഫലകങ്ങളും ഫിനീഷ്യൻ വ്യാപാരപ്പാതകളും അച്ചടിവിദ്യയും മനുഷ്യന്റെ ഓർമ്മയെ എങ്ങനെ രൂപപ്പെടുത്തിയെന്ന് അറിയുക.
+            </p>
+            <button type="button" class="admin-btn admin-btn-add admin-only" id="add-timeline-btn">+ Add Milestone</button>
+          </div>
+        </div>
+
+        <div class="timeline-shell card reveal">
+          <div class="timeline-track-wrap">
+            <div class="timeline-track" role="tablist" aria-label="Language history milestones" id="timeline-track"></div>
+          </div>
+
+          <div class="timeline-stage" id="timeline-stage" role="tabpanel" aria-live="polite">
+            <div class="timeline-glyph-box" aria-hidden="true">
+              <span class="timeline-glyph" id="timeline-glyph">𒀀</span>
+              <span class="timeline-era-badge" id="timeline-era">c. 3200 BCE</span>
+            </div>
+            <div class="timeline-detail">
+              <div class="timeline-detail-meta">
+                <span class="tag tag-accent" id="timeline-region">മെസൊപ്പൊട്ടേമിയ</span>
+                <span class="timeline-script-name" id="timeline-script">സുമേറിയൻ ക്യൂണിഫോം</span>
+                <div class="admin-inline-actions admin-only">
+                  <button type="button" class="admin-btn" id="edit-timeline-btn">Edit</button>
+                  <button type="button" class="admin-btn admin-btn-danger" id="delete-timeline-btn">Delete</button>
+                </div>
+              </div>
+              <h3 class="timeline-heading" id="timeline-heading">നനഞ്ഞ കളിമണ്ണിലെ എഴുത്തുകൾ</h3>
+              <p class="timeline-summary" id="timeline-summary"></p>
+              <div class="timeline-fact-row">
+                <div class="timeline-fact">
+                  <span class="fact-label" data-i18n="histories.shiftLabel">പ്രധാന മാറ്റം</span>
+                  <span class="fact-value" id="timeline-shift"></span>
+                </div>
+                <div class="timeline-fact">
+                  <span class="fact-label" data-i18n="histories.legacyLabel">പൈതൃകം</span>
+                  <span class="fact-value" id="timeline-legacy"></span>
+                </div>
+              </div>
+              <div class="timeline-controls">
+                <button type="button" class="btn-ghost" id="timeline-prev" data-i18n="histories.prev">← മുൻ കാലഘട്ടം</button>
+                <span class="timeline-counter" id="timeline-counter">1 / 6</span>
+                <button type="button" class="btn-ghost" id="timeline-next" data-i18n="histories.next">അടുത്ത കാലഘട്ടം →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Learning Hub (Flip / Reveal Cards) -->
+    <section class="section" id="learn" aria-labelledby="learn-title">
+      <div class="container">
+        <div class="section-header section-header-split reveal">
+          <div>
+            <span class="section-kicker" data-i18n="learn.kicker" data-editable-key="learn.kicker">02 · ഭാഷാ പഠനശാല</span>
+            <h2 id="learn-title" class="section-title" data-i18n="learn.title" data-editable-key="learn.title">പഠനകേന്ദ്രവും പദോല്പത്തിയും</h2>
+          </div>
+          <div class="section-header-right">
+            <div class="filter-bar" role="group" aria-label="Filter learning cards">
+              <button type="button" class="filter-btn active" data-learn-filter="all" data-i18n="filter.all">എല്ലാം</button>
+              <button type="button" class="filter-btn" data-learn-filter="etymology" data-i18n="learn.filterEtymology">പദോല്പത്തി</button>
+              <button type="button" class="filter-btn" data-learn-filter="untranslatable" data-i18n="learn.filterUntranslatable">അനന്യ പദങ്ങൾ</button>
+              <button type="button" class="filter-btn" data-learn-filter="script" data-i18n="learn.filterScript">ലിപികൾ</button>
+            </div>
+            <button type="button" class="admin-btn admin-btn-add admin-only editor-learn-only" id="add-learn-btn">+ Add Card</button>
+          </div>
+        </div>
+
+        <div class="learn-grid" id="learn-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Books & Reading Corner (Filterable Grid) -->
+    <section class="section" id="books" aria-labelledby="books-title">
+      <div class="container">
+        <div class="section-header section-header-split reveal">
+          <div>
+            <span class="section-kicker" data-i18n="books.kicker" data-editable-key="books.kicker">03 · തിരഞ്ഞെടുത്ത പുസ്തകങ്ങൾ</span>
+            <h2 id="books-title" class="section-title" data-i18n="books.title" data-editable-key="books.title">പുസ്തകങ്ങളും വായനാമുറിയും</h2>
+          </div>
+          <div class="section-header-right">
+            <div class="filter-bar" role="group" aria-label="Filter books by category">
+              <button type="button" class="filter-btn active" data-book-filter="all" data-i18n="filter.all">എല്ലാം</button>
+              <button type="button" class="filter-btn" data-book-filter="History" data-i18n="books.catHistory">ചരിത്രം</button>
+              <button type="button" class="filter-btn" data-book-filter="Poetry" data-i18n="books.catPoetry">കവിത</button>
+              <button type="button" class="filter-btn" data-book-filter="Fiction" data-i18n="books.catFiction">നോവൽ</button>
+              <button type="button" class="filter-btn" data-book-filter="Linguistics" data-i18n="books.catLinguistics">ഭാഷാശാസ്ത്രം</button>
+            </div>
+            <button type="button" class="admin-btn admin-btn-add admin-only" id="add-book-btn">+ Add Book</button>
+          </div>
+        </div>
+
+        <div class="books-grid" id="books-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Poem Submission & Showcase -->
+    <section class="section" id="poems" aria-labelledby="poems-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="poems.kicker" data-editable-key="poems.kicker">04 · തുറന്ന കാവ്യവേദി</span>
+            <h2 id="poems-title" class="section-title" data-i18n="poems.title" data-editable-key="poems.title">കവിതകളും വായനക്കാരുടെ രചനകളും</h2>
+          </div>
+          <div class="section-header-right">
+            <p class="section-intro" data-i18n="poems.intro" data-editable-key="poems.intro">
+              ഞങ്ങളുടെ ശേഖരത്തിലെ കവിതകൾ വായിക്കുക, അല്ലെങ്കിൽ നിങ്ങളുടെ സ്വന്തം കവിത ഇവിടെ ചേർക്കുക. രചനകൾ ബ്രൗസറിൽ സുരക്ഷിതമായി സൂക്ഷിക്കപ്പെടും.
+            </p>
+            <button type="button" class="admin-btn admin-btn-add admin-only" id="add-poem-btn">+ Add Poem</button>
+          </div>
+        </div>
+
+        <div class="poems-layout">
+          <aside class="poem-form-card card reveal">
+            <h3 class="form-title" data-i18n="poems.formTitle">കവിത സമർപ്പിക്കുക</h3>
+            <p class="form-subtitle" data-i18n="poems.formSub">ഏത് ഭാഷയിലുമുള്ള നിങ്ങളുടെ വരികൾ പങ്കുവയ്ക്കൂ.</p>
+
+            <form id="poem-form" novalidate>
+              <div class="form-group">
+                <label for="poem-title" data-i18n="poems.labelTitle">കവിതയുടെ പേര്</label>
+                <input
+                  type="text"
+                  id="poem-title"
+                  name="title"
+                  placeholder="ഉദാ: മുറ്റത്തെ മഴ"
+                  data-i18n-placeholder="poems.phTitle"
+                  maxlength="80"
+                  required
+                />
+                <span class="field-error" id="err-title" role="alert"></span>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="poem-author" data-i18n="poems.labelAuthor">രചയിതാവ്</label>
+                  <input
+                    type="text"
+                    id="poem-author"
+                    name="author"
+                    placeholder="നിങ്ങളുടെ പേര്"
+                    data-i18n-placeholder="poems.phAuthor"
+                    maxlength="50"
+                    required
+                  />
+                  <span class="field-error" id="err-author" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="poem-language" data-i18n="poems.labelLanguage">ഭാഷ</label>
+                  <input
+                    type="text"
+                    id="poem-language"
+                    name="language"
+                    placeholder="ഉദാ: മലയാളം, English"
+                    data-i18n-placeholder="poems.phLanguage"
+                    maxlength="30"
+                    required
+                  />
+                  <span class="field-error" id="err-language" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="poem-body" data-i18n="poems.labelBody">കവിത</label>
+                <textarea
+                  id="poem-body"
+                  name="body"
+                  rows="6"
+                  placeholder="നിങ്ങളുടെ വരികൾ ഇവിടെ എഴുതുക..."
+                  data-i18n-placeholder="poems.phBody"
+                  maxlength="1200"
+                  required
+                ></textarea>
+                <div class="textarea-footer">
+                  <span class="field-error" id="err-body" role="alert"></span>
+                  <span class="char-count" id="poem-char-count">0 / 1200</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full" data-i18n="poems.submitBtn">കാവ്യവേദിയിൽ പ്രസിദ്ധീകരിക്കുക</button>
+              <p class="form-feedback" id="poem-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+
+          <div class="poem-wall-wrap">
+            <div class="poem-wall-header">
+              <span class="wall-count" id="poem-count">4 കവിതകൾ</span>
+              <span class="wall-hint" data-i18n="poems.wallHint">സെരിഫ് പതിപ്പ് · ലോക്കൽ ശേഖരം</span>
+            </div>
+            <div class="poem-wall" id="poem-wall"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Thoughts / Essays (Data-driven Asymmetric Journal Layout) -->
+    <section class="section" id="thoughts" aria-labelledby="thoughts-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="thoughts.kicker" data-editable-key="thoughts.kicker">05 · ലേഖനങ്ങളും ചിന്തകളും</span>
+            <h2 id="thoughts-title" class="section-title" data-i18n="thoughts.title" data-editable-key="thoughts.title">ചിന്തകളും കുറിപ്പുകളും</h2>
+          </div>
+          <div class="section-header-right">
+            <p class="section-intro" data-i18n="thoughts.intro" data-editable-key="thoughts.intro">
+              വിവർത്തനം, ശാന്തമായ വായന, ചിഹ്നങ്ങളുടെ സംഗീതം എന്നിവയെക്കുറിച്ചുള്ള ചെറിയ കുറിപ്പുകൾ.
+            </p>
+            <button type="button" class="admin-btn admin-btn-add admin-only" id="add-thought-btn">+ Add Thought</button>
+          </div>
+        </div>
+
+        <div class="thoughts-bento" id="thoughts-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Library Entertainment (Quiz + Random Generator) -->
+    <section class="section" id="library" aria-labelledby="library-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="library.kicker" data-editable-key="library.kicker">06 · വായനശാല വിനോദം</span>
+            <h2 id="library-title" class="section-title" data-i18n="library.title" data-editable-key="library.title">വായനശാലയും വിജ്ഞാനക്കളിയും</h2>
+          </div>
+          <p class="section-intro" data-i18n="library.intro" data-editable-key="library.intro">
+            പദോല്പത്തിയിലും ലോകസാഹിത്യത്തിലുമുള്ള അറിവ് പരീക്ഷിക്കുക, അല്ലെങ്കിൽ ഇന്നത്തെ വായനയ്ക്കായി ഒരു ഉദ്ധരണിയും പുസ്തകവും തിരഞ്ഞെടുക്കുക.
+          </p>
+        </div>
+
+        <div class="library-bento">
+          <div class="quiz-card card reveal">
+            <div class="quiz-top">
+              <span class="tag tag-accent" data-i18n="library.quizTag">സാഹിത്യ &amp; ഭാഷാ ക്വിസ്</span>
+              <div class="quiz-top-right">
+                <span class="quiz-score" id="quiz-score">സ്കോർ: 0 / 0</span>
+                <div class="admin-inline-actions admin-only">
+                  <button type="button" class="admin-btn admin-btn-add" id="add-quiz-btn">+ Add</button>
+                  <button type="button" class="admin-btn" id="edit-quiz-btn">Edit</button>
+                  <button type="button" class="admin-btn admin-btn-danger" id="delete-quiz-btn">Delete</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-body" id="quiz-body">
+              <p class="quiz-progress" id="quiz-progress">ചോദ്യം 1 / 5</p>
+              <h3 class="quiz-question" id="quiz-question">ചോദ്യം ലോഡ് ചെയ്യുന്നു...</h3>
+              <div class="quiz-options" id="quiz-options" role="radiogroup" aria-label="Quiz options"></div>
+              <p class="quiz-explanation" id="quiz-explanation" aria-live="polite"></p>
+            </div>
+
+            <div class="quiz-actions">
+              <button type="button" class="btn-ghost" id="quiz-reset" data-i18n="library.quizReset">വീണ്ടും തുടങ്ങുക</button>
+              <button type="button" class="btn-primary" id="quiz-next" disabled data-i18n="library.quizNext">അടുത്ത ചോദ്യം →</button>
+            </div>
+          </div>
+
+          <div class="generator-card card reveal" data-delay="1">
+            <div>
+              <div class="card-meta-row">
+                <span class="tag" data-i18n="library.genTag">യാദൃച്ഛിക മേശ</span>
+                <div class="admin-inline-actions admin-only">
+                  <button type="button" class="admin-btn admin-btn-add" id="add-pairing-btn">+ Add</button>
+                  <button type="button" class="admin-btn" id="edit-pairing-btn">Edit</button>
+                  <button type="button" class="admin-btn admin-btn-danger" id="delete-pairing-btn">Delete</button>
+                </div>
+                <span class="meta-lang" data-i18n="library.genMeta">തിരഞ്ഞെടുത്ത ശേഖരം</span>
+              </div>
+              <h3 class="generator-heading" data-i18n="library.genTitle">പുസ്തകവും ഉദ്ധരണിയും</h3>
+              <p class="generator-sub" data-i18n="library.genSub">
+                ഇന്ന് രാത്രി എന്ത് വായിക്കണമെന്ന് സംശയമാണോ? വായനശാലയിൽ നിന്ന് ഒരു ജോഡി തിരഞ്ഞെടുക്കൂ.
+              </p>
+
+              <div class="generator-display" id="generator-display" aria-live="polite">
+                <blockquote class="generator-quote" id="generator-quote"></blockquote>
+                <p class="generator-quote-author" id="generator-quote-author"></p>
+                <div class="generator-book-pill">
+                  <span class="pill-label" data-i18n="library.pairedLabel">ജോഡി പുസ്തകം:</span>
+                  <span class="pill-value" id="generator-book"></span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary btn-full" id="generate-btn" data-i18n="library.genBtn">
+              ✦ പുതിയൊരെണ്ണം തിരഞ്ഞെടുക്കുക
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Photo Gallery (Bento Editorial Plates + Lightbox) -->
+    <section class="section" id="photos" aria-labelledby="photos-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker" data-i18n="photos.kicker" data-editable-key="photos.kicker">07 · ദൃശ്യശേഖരം</span>
+            <h2 id="photos-title" class="section-title" data-i18n="photos.title" data-editable-key="photos.title">സാംസ്കാരിക &amp; സാഹിത്യ ഗാലറി</h2>
+          </div>
+          <div class="section-header-right">
+            <p class="section-intro" data-i18n="photos.intro" data-editable-key="photos.intro">
+              വായനാമുറികൾ, അച്ചടിയച്ചുകൾ, മഷിക്കൂടുകൾ, ശാന്തമായ ലൈബ്രറികൾ എന്നിവയുടെ ദൃശ്യപഠനങ്ങൾ. വലുതാക്കി കാണാൻ ക്ലിക്ക് ചെയ്യുക.
+            </p>
+            <button type="button" class="admin-btn admin-btn-add admin-only" id="add-photo-btn">+ Add Photo</button>
+          </div>
+        </div>
+
+        <div class="gallery-bento" id="gallery-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Photo Gallery -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-panel">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close gallery viewer">✕</button>
+      <div class="lightbox-art" id="lightbox-art"></div>
+      <div class="lightbox-caption">
+        <span class="tag tag-accent" id="lightbox-tag">Archive</span>
+        <h3 id="lightbox-title">Plate Title</h3>
+        <p id="lightbox-desc">Plate description</p>
+        <div class="lightbox-nav">
+          <button type="button" class="btn-ghost" id="lightbox-prev" data-i18n="photos.prev">← മുൻപത്തേത്</button>
+          <span id="lightbox-counter">1 / 6</span>
+          <button type="button" class="btn-ghost" id="lightbox-next" data-i18n="photos.next">അടുത്തത് →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">§</span>
+        <div>
+          <p class="footer-name" data-i18n="footer.name" data-editable-key="footer.name">FOLIO — സാഹിത്യം, ഭാഷ, സംസ്കാരം</p>
+          <p class="footer-note" data-i18n="footer.note" data-editable-key="footer.note">മലയാളം, ഹിന്ദി, ജർമ്മൻ, ഇംഗ്ലീഷ്, ഫ്രഞ്ച് ഭാഷകളിൽ ലഭ്യം.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#histories" data-i18n="nav.histories">ചരിത്രം</a>
+        <a href="#learn" data-i18n="nav.learn">പഠനം</a>
+        <a href="#poems" data-i18n="nav.poems">കവിതകൾ</a>
+        <a href="#books" data-i18n="nav.books">പുസ്തകങ്ങൾ</a>
+        <a href="#top" data-i18n="footer.top">മുകളിലേക്ക് ↑</a>
+        <button type="button" class="admin-footer-trigger" id="admin-open-btn" aria-label="Open Admin Edit Mode">
+          <span aria-hidden="true">🔒</span>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Admin Control Toolbar (Visible only when logged in) -->
+  <aside class="admin-toolbar cms-toolbar-only" id="admin-toolbar" aria-label="Admin Control Bar" hidden>
+    <div class="admin-toolbar-status">
+      <span class="admin-badge-text" id="admin-role-badge">Edit Mode Active (<strong id="admin-lang-badge">ml</strong>)</span>
+      <span class="admin-save-status" id="admin-save-status" aria-live="polite"></span>
+    </div>
+    <div class="admin-toolbar-actions">
+      <button type="button" class="admin-bar-btn admin-bar-primary" id="admin-save-btn">Save Changes</button>
+      <button type="button" class="admin-bar-btn admin-full-only" id="admin-export-btn">Export JSON</button>
+      <button type="button" class="admin-bar-btn admin-full-only" id="admin-import-btn">Import JSON</button>
+      <button type="button" class="admin-bar-btn admin-bar-warn admin-full-only" id="admin-reset-btn">Reset to Default</button>
+      <button type="button" class="admin-bar-btn admin-bar-exit" id="admin-logout-btn">Logout</button>
+    </div>
+    <input type="file" id="admin-import-input" accept=".json,application/json" hidden />
+  </aside>
+
+  <!-- Admin / Editor Login Modal -->
+  <div class="admin-modal" id="admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title" hidden>
+    <div class="admin-modal-backdrop" data-close-modal="admin-login-modal"></div>
+    <div class="admin-modal-card">
+      <button type="button" class="admin-modal-close" data-close-modal="admin-login-modal" aria-label="Close login modal">✕</button>
+      <span class="tag tag-accent">CMS Access</span>
+      <h3 id="admin-login-title" class="admin-modal-title">Edit Mode Sign In</h3>
+      <p class="admin-modal-sub">Sign in with your assigned editor account (e.g., admin).</p>
+      <form id="admin-login-form" novalidate>
+        <div class="form-group">
+          <label for="admin-username-input">Username</label>
+          <input type="text" id="admin-username-input" autocomplete="username" placeholder="Enter username" required />
+        </div>
+        <div class="form-group">
+          <label for="admin-password-input">Password</label>
+          <input type="password" id="admin-password-input" autocomplete="current-password" placeholder="Enter password..." required />
+          <span class="field-error" id="admin-login-error" role="alert"></span>
+        </div>
+        <button type="submit" class="btn-primary btn-full">Unlock Edit Mode</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Universal Item Editor Modal -->
+  <div class="admin-modal" id="admin-item-modal" role="dialog" aria-modal="true" aria-labelledby="admin-item-title" hidden>
+    <div class="admin-modal-backdrop" data-close-modal="admin-item-modal"></div>
+    <div class="admin-modal-card admin-modal-card-wide">
+      <button type="button" class="admin-modal-close" data-close-modal="admin-item-modal" aria-label="Close item editor">✕</button>
+      <span class="tag tag-accent" id="admin-item-kicker">Manage Entry</span>
+      <h3 id="admin-item-title" class="admin-modal-title">Edit Item</h3>
+      <form id="admin-item-form">
+        <div id="admin-item-fields" class="admin-item-fields"></div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn-ghost" data-close-modal="admin-item-modal">Cancel</button>
+          <button type="submit" class="btn-primary">Apply Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
