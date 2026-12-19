@@ -1357,7 +1357,9 @@
     if (!base) return;
 
     if (isPlaceholderApiBase()) {
-      console.error(`[FOLIO /api/data] API_BASE is still set to placeholder "${base}". Set API_BASE in script.js to your live Cloudflare Worker URL (no trailing slash).`);
+      const msg = `Placeholder API_BASE (${base}) — replace with live Worker URL`;
+      console.error(`[FOLIO /api/data] ${msg}`);
+      if (isLoggedIn()) setSaveStatus(msg);
       return;
     }
 
@@ -1372,11 +1374,13 @@
           statusText: res.statusText,
           error: errMsg
         });
+        if (isLoggedIn()) setSaveStatus(`Load Error ${res.status}: ${errMsg}`);
         return;
       }
       const json = await res.json();
       if (!json || !json.ok) {
         console.error('[FOLIO /api/data invalid response]', { url: endpoint, body: json });
+        if (isLoggedIn()) setSaveStatus(`Load Error: ${(json && json.error) || 'Invalid JSON'}`);
         return;
       }
       if (json.data && json.data.locales) {
@@ -1386,11 +1390,15 @@
         applyLanguage(currentLang);
       }
     } catch (err) {
+      const reason = err && err.name === 'AbortError'
+        ? 'Request timed out (check Worker URL)'
+        : ((err && err.message) || String(err));
       console.error('[FOLIO /api/data network error]', {
         url: endpoint,
         name: err && err.name,
-        message: (err && err.message) || String(err)
+        message: reason
       });
+      if (isLoggedIn()) setSaveStatus(`Load Network/CORS Error: ${reason}`);
     }
   }
 
@@ -1399,9 +1407,10 @@
 
     const base = getApiBase();
     if (isPlaceholderApiBase()) {
-      console.error(`[FOLIO /api/save] API_BASE is still set to placeholder "${base}". Falling back to localStorage. Set API_BASE in script.js to your live Cloudflare Worker URL (no trailing slash).`);
-      setSaveStatus('Saved locally (configure API_BASE)');
-      if (showFeedback) showToast('Saved locally (offline)', 'offline');
+      const diag = `Placeholder API_BASE (${base}) — set live Worker URL in script.js`;
+      console.error(`[FOLIO /api/save] ${diag}`);
+      setSaveStatus(diag);
+      if (showFeedback) showToast(diag, 'offline');
       return false;
     }
 
@@ -1429,34 +1438,29 @@
 
       if (!res.ok) {
         const errMsg = await readErrorMessage(res);
+        const diag = `Save Error ${res.status}: ${errMsg}`;
         console.error('[FOLIO /api/save failed]', {
           url: endpoint,
           status: res.status,
           statusText: res.statusText,
           error: errMsg
         });
-
-        if (res.status === 401 || res.status === 403) {
-          setSaveStatus(`Unauthorized (${res.status}) — sign in again`);
-          if (showFeedback) showToast(`Save blocked (${res.status}): ${errMsg}`, 'offline');
-          return false;
-        }
-
-        setSaveStatus(`Saved locally (API ${res.status})`);
-        if (showFeedback) showToast('Saved locally (offline)', 'offline');
+        setSaveStatus(diag);
+        if (showFeedback) showToast(diag, 'offline');
         return false;
       }
 
       const json = await res.json();
       if (!json || !json.ok) {
         const errMsg = (json && json.error) || 'Unexpected response from /api/save';
+        const diag = `Save Error (${res.status}): ${errMsg}`;
         console.error('[FOLIO /api/save failed]', {
           url: endpoint,
           status: res.status,
           error: errMsg
         });
-        setSaveStatus('Saved locally (offline)');
-        if (showFeedback) showToast('Saved locally (offline)', 'offline');
+        setSaveStatus(diag);
+        if (showFeedback) showToast(diag, 'offline');
         return false;
       }
 
@@ -1470,13 +1474,17 @@
       if (showFeedback) showToast('Saved to cloud database', 'cloud');
       return true;
     } catch (err) {
+      const reason = err && err.name === 'AbortError'
+        ? 'Request timed out (check Worker URL)'
+        : ((err && err.message) || String(err));
+      const diag = `Network/CORS Error: ${reason}`;
       console.error('[FOLIO /api/save network error]', {
         url: endpoint,
         name: err && err.name,
-        message: (err && err.message) || String(err)
+        message: reason
       });
-      setSaveStatus('Saved locally (offline)');
-      if (showFeedback) showToast('Saved locally (offline)', 'offline');
+      setSaveStatus(diag);
+      if (showFeedback) showToast(diag, 'offline');
       return false;
     }
   }
