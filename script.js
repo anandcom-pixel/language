@@ -1,5 +1,5 @@
 /* ==========================================================================
-   മ.com — Literary, Language & Culture Hub
+   MaFolio — Literary, Language & Culture Hub
    5-Language i18n (Malayalam default) + 4-Theme Pill Switcher + Admin CMS Mode
    ========================================================================== */
 
@@ -48,7 +48,7 @@
       ui: {
         'a11y.skip': 'ഉള്ളടക്കത്തിലേക്ക് കടക്കുക',
         'a11y.langLabel': 'ഭാഷ തിരഞ്ഞെടുക്കുക',
-        'brand.name': 'മ.com',
+        'brand.name': 'MaFolio',
         'brand.sub': 'ഭാഷയും സാഹിത്യവും',
         'nav.histories': 'ചരിത്രം',
         'nav.learn': 'പഠനം',
@@ -158,7 +158,7 @@
         'photos.intro': 'വായനാമുറികൾ, അച്ചടിയച്ചുകൾ, മഷിക്കൂടുകൾ, ശാന്തമായ ലൈബ്രറികൾ എന്നിവയുടെ ദൃശ്യപഠനങ്ങൾ. വലുതാക്കി കാണാൻ ക്ലിക്ക് ചെയ്യുക.',
         'photos.prev': '← മുൻപത്തേത്',
         'photos.next': 'അടുത്തത് →',
-        'footer.name': 'മ.com — സാഹിത്യം, ഭാഷ, സംസ്കാരം',
+        'footer.name': 'MaFolio — സാഹിത്യം, ഭാഷ, സംസ്കാരം',
         'footer.note': 'മലയാളം, ഹിന്ദി, ജർമ്മൻ, ഇംഗ്ലീഷ്, ഫ്രഞ്ച് ഭാഷകളിൽ ലഭ്യം.',
         'footer.top': 'മുകളിലേക്ക് ↑'
       },
@@ -267,7 +267,7 @@
       ui: {
         'a11y.skip': 'मुख्य सामग्री पर जाएँ',
         'a11y.langLabel': 'भाषा चुनें',
-        'brand.name': 'മ.com',
+        'brand.name': 'MaFolio',
         'brand.sub': 'भाषा और साहित्य',
         'nav.histories': 'इतिहास',
         'nav.learn': 'सीखें',
@@ -377,7 +377,7 @@
         'photos.intro': 'पठन कक्षों, मुद्रण ब्लॉकों, दावातों और शांत पुस्तकालयों के दृश्य अध्ययन। बड़ा देखने के लिए क्लिक करें।',
         'photos.prev': '← पिछला',
         'photos.next': 'अगला →',
-        'footer.name': 'മ.com — साहित्य, भाषा और संस्कृति केंद्र',
+        'footer.name': 'MaFolio — साहित्य, भाषा और संस्कृति केंद्र',
         'footer.note': 'मलयालम, हिन्दी, जर्मन, अंग्रेज़ी और फ़्रेंच में उपलब्ध।',
         'footer.top': 'ऊपर जाएँ ↑'
       },
@@ -486,7 +486,7 @@
       ui: {
         'a11y.skip': 'Zum Inhalt springen',
         'a11y.langLabel': 'Sprache wählen',
-        'brand.name': 'മ.com',
+        'brand.name': 'MaFolio',
         'brand.sub': 'Sprache & Literatur',
         'nav.histories': 'Geschichte',
         'nav.learn': 'Lernen',
@@ -596,7 +596,7 @@
         'photos.intro': 'Visuelle Studien von Lesesälen, Bleisatz, Tuschsteinen und stillen Bibliotheken. Zum Vergrößern anklicken.',
         'photos.prev': '← Zurück',
         'photos.next': 'Weiter →',
-        'footer.name': 'മ.com — Zentrum für Literatur, Sprache & Kultur',
+        'footer.name': 'MaFolio — Zentrum für Literatur, Sprache & Kultur',
         'footer.note': 'Verfügbar auf Malayalam, Hindi, Deutsch, Englisch & Französisch.',
         'footer.top': 'Nach oben ↑'
       },
@@ -705,7 +705,7 @@
       ui: {
         'a11y.skip': 'Skip to content',
         'a11y.langLabel': 'Select language',
-        'brand.name': 'മ.com',
+        'brand.name': 'MaFolio',
         'brand.sub': 'Language & Letters',
         'nav.histories': 'Histories',
         'nav.learn': 'Learn',
@@ -815,7 +815,7 @@
         'photos.intro': 'Visual studies of reading rooms, movable type, inkstones, and quiet libraries. Click any frame to inspect.',
         'photos.prev': '← Prev',
         'photos.next': 'Next →',
-        'footer.name': 'മ.com — Literary, Language & Culture Hub',
+        'footer.name': 'MaFolio — Literary, Language & Culture Hub',
         'footer.note': 'Available in Malayalam, Hindi, German, English & French.',
         'footer.top': 'Back to top ↑'
       },
@@ -924,7 +924,7 @@
       ui: {
         'a11y.skip': 'Aller au contenu',
         'a11y.langLabel': 'Choisir la langue',
-        'brand.name': 'മ.com',
+        'brand.name': 'MaFolio',
         'brand.sub': 'Langues & Lettres',
         'nav.histories': 'Histoires',
         'nav.learn': 'Apprendre',
@@ -1034,7 +1034,7 @@
         'photos.intro': 'Études visuelles de salles de lecture, caractères mobiles, encriers et bibliothèques calmes. Cliquez pour agrandir.',
         'photos.prev': '← Précédent',
         'photos.next': 'Suivant →',
-        'footer.name': 'മ.com — Carrefour littéraire, linguistique et culturel',
+        'footer.name': 'MaFolio — Carrefour littéraire, linguistique et culturel',
         'footer.note': 'Disponible en malayalam, hindi, allemand, anglais et français.',
         'footer.top': 'Haut de page ↑'
       },
@@ -1358,7 +1358,7 @@
 
     if (isPlaceholderApiBase()) {
       const msg = `Placeholder API_BASE (${base}) — replace with live Worker URL`;
-      console.error(`[മ.com /api/data] ${msg}`);
+      console.error(`[MaFolio /api/data] ${msg}`);
       if (isLoggedIn()) setSaveStatus(msg);
       return;
     }
@@ -1368,7 +1368,7 @@
       const res = await fetchWithTimeout(endpoint, { method: 'GET' });
       if (!res.ok) {
         const errMsg = await readErrorMessage(res);
-        console.error('[മ.com /api/data failed]', {
+        console.error('[MaFolio /api/data failed]', {
           url: endpoint,
           status: res.status,
           statusText: res.statusText,
@@ -1379,7 +1379,7 @@
       }
       const json = await res.json();
       if (!json || !json.ok) {
-        console.error('[മ.com /api/data invalid response]', { url: endpoint, body: json });
+        console.error('[MaFolio /api/data invalid response]', { url: endpoint, body: json });
         if (isLoggedIn()) setSaveStatus(`Load Error: ${(json && json.error) || 'Invalid JSON'}`);
         return;
       }
@@ -1393,7 +1393,7 @@
       const reason = err && err.name === 'AbortError'
         ? 'Request timed out (check Worker URL)'
         : ((err && err.message) || String(err));
-      console.error('[മ.com /api/data network error]', {
+      console.error('[MaFolio /api/data network error]', {
         url: endpoint,
         name: err && err.name,
         message: reason
@@ -1408,7 +1408,7 @@
     const base = getApiBase();
     if (isPlaceholderApiBase()) {
       const diag = `Placeholder API_BASE (${base}) — set live Worker URL in script.js`;
-      console.error(`[മ.com /api/save] ${diag}`);
+      console.error(`[MaFolio /api/save] ${diag}`);
       setSaveStatus(diag);
       if (showFeedback) showToast(diag, 'offline');
       return false;
@@ -1439,7 +1439,7 @@
       if (!res.ok) {
         const errMsg = await readErrorMessage(res);
         const diag = `Save Error ${res.status}: ${errMsg}`;
-        console.error('[മ.com /api/save failed]', {
+        console.error('[MaFolio /api/save failed]', {
           url: endpoint,
           status: res.status,
           statusText: res.statusText,
@@ -1454,7 +1454,7 @@
       if (!json || !json.ok) {
         const errMsg = (json && json.error) || 'Unexpected response from /api/save';
         const diag = `Save Error (${res.status}): ${errMsg}`;
-        console.error('[മ.com /api/save failed]', {
+        console.error('[MaFolio /api/save failed]', {
           url: endpoint,
           status: res.status,
           error: errMsg
@@ -1478,7 +1478,7 @@
         ? 'Request timed out (check Worker URL)'
         : ((err && err.message) || String(err));
       const diag = `Network/CORS Error: ${reason}`;
-      console.error('[മ.com /api/save network error]', {
+      console.error('[MaFolio /api/save network error]', {
         url: endpoint,
         name: err && err.name,
         message: reason
@@ -3256,7 +3256,7 @@
             authenticatedRole = json.role;
             receivedToken = json.token || null;
           } else if (res.status === 401 || (json && json.ok === false)) {
-            console.error('[മ.com /api/login failed]', {
+            console.error('[MaFolio /api/login failed]', {
               url: endpoint,
               status: res.status,
               error: (json && json.error) || res.statusText
@@ -3265,21 +3265,21 @@
             pwInput.focus();
             return;
           } else {
-            console.error('[മ.com /api/login failed]', {
+            console.error('[MaFolio /api/login failed]', {
               url: endpoint,
               status: res.status,
               statusText: res.statusText
             });
           }
         } catch (err) {
-          console.error('[മ.com /api/login network error]', {
+          console.error('[MaFolio /api/login network error]', {
             url: endpoint,
             name: err && err.name,
             message: (err && err.message) || String(err)
           });
         }
       } else {
-        console.warn(`[മ.com /api/login] API_BASE is placeholder "${base}"; authenticating locally.`);
+        console.warn(`[MaFolio /api/login] API_BASE is placeholder "${base}"; authenticating locally.`);
       }
 
       if (!authenticatedRole) {
