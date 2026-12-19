@@ -1204,6 +1204,7 @@
   function buildDefaultSiteData() {
     return {
       version: 2,
+      logo: null,
       locales: deepClone(DEFAULT_TRANSLATIONS),
       userPoems: readStorage(STORAGE_KEYS.legacyPoems, []).map((p) => ({
         approved: true,
@@ -1217,6 +1218,15 @@
   function mergeSiteData(incoming) {
     const base = buildDefaultSiteData();
     if (!incoming || !incoming.locales) return base;
+
+    if (incoming.logo && typeof incoming.logo === 'object') {
+      base.logo = {
+        text: typeof incoming.logo.text === 'string' ? incoming.logo.text : '',
+        tagline: typeof incoming.logo.tagline === 'string' ? incoming.logo.tagline : '',
+        imageUrl: typeof incoming.logo.imageUrl === 'string' ? incoming.logo.imageUrl : '',
+        showTextWithImage: incoming.logo.showTextWithImage !== false
+      };
+    }
 
     VALID_LANGS.forEach((lang) => {
       if (incoming.locales[lang]) {
@@ -1235,6 +1245,39 @@
       base.userPoems = incoming.userPoems;
     }
     return base;
+  }
+
+  function mergeCloudPoemsIntoSiteData(dbPoems) {
+    if (!Array.isArray(dbPoems) || !dbPoems.length) return;
+
+    const dbUserPoems = [];
+    const starterMap = new Map();
+    dbPoems.forEach((p) => {
+      if (!p || !p.id) return;
+      if (String(p.id).startsWith('seed-')) {
+        starterMap.set(p.id, p);
+      } else {
+        dbUserPoems.push({ ...p, isUser: true });
+      }
+    });
+
+    if (dbUserPoems.length) {
+      const existingById = new Map((siteData.userPoems || []).map((p) => [p.id, p]));
+      dbUserPoems.forEach((p) => existingById.set(p.id, p));
+      siteData.userPoems = Array.from(existingById.values());
+    }
+
+    if (starterMap.size) {
+      VALID_LANGS.forEach((lang) => {
+        const list = siteData.locales[lang] && siteData.locales[lang].starterPoems;
+        if (!Array.isArray(list)) return;
+        list.forEach((sp, i) => {
+          if (starterMap.has(sp.id)) {
+            list[i] = { ...sp, ...starterMap.get(sp.id), isUser: false };
+          }
+        });
+      });
+    }
   }
 
   function hydrateSiteData() {
@@ -1267,28 +1310,58 @@
     authToken = null;
   }
 
+  function getSessionAuth() {
+    let role = currentRole;
+    let token = authToken;
+    try {
+      const storedRole = sessionStorage.getItem(STORAGE_KEYS.roleSession);
+      if (storedRole && VALID_ROLES.includes(storedRole)) {
+        role = storedRole;
+        currentRole = storedRole;
+      } else if (!storedRole) {
+        role = null;
+        currentRole = null;
+      }
+      const storedToken = sessionStorage.getItem(STORAGE_KEYS.authToken);
+      token = storedToken || null;
+      authToken = token;
+    } catch {
+      // Fall back to in-memory values if sessionStorage is restricted
+    }
+    return { role, token };
+  }
+
   function isLoggedIn() {
-    return Boolean(currentRole && VALID_ROLES.includes(currentRole));
+    const { role } = getSessionAuth();
+    return Boolean(role && VALID_ROLES.includes(role));
   }
 
   function isFullAdmin() {
-    return currentRole === 'admin';
+    const { role } = getSessionAuth();
+    return role === 'admin';
   }
 
   function canEditCurrentLanguageSections() {
-    if (currentRole === 'admin') return true;
-    if (currentRole === 'sreegovind') return currentLang === 'hi';
-    if (currentRole === 'gayathri') return currentLang === 'en';
+    const { role } = getSessionAuth();
+    if (role === 'admin') return true;
+    if (role === 'sreegovind') return currentLang === 'hi';
+    if (role === 'gayathri') return currentLang === 'en';
     return false;
   }
 
   function canEditLearn() {
-    return canEditCurrentLanguageSections() || currentRole === 'user1';
+    const { role } = getSessionAuth();
+    return canEditCurrentLanguageSections() || role === 'user1';
+  }
+
+  function canEditPoems() {
+    return isLoggedIn();
   }
 
   function canEditElement(el) {
+    const { role } = getSessionAuth();
     if (canEditCurrentLanguageSections()) return true;
-    if (currentRole === 'user1') return Boolean(el.closest('#learn'));
+    if (role === 'user1') return Boolean(el.closest('#learn'));
     return false;
   }
 
@@ -1385,6 +1458,11 @@
       }
       if (json.data && json.data.locales) {
         siteData = mergeSiteData(json.data);
+      }
+      if (Array.isArray(json.poems)) {
+        mergeCloudPoemsIntoSiteData(json.poems);
+      }
+      if ((json.data && json.data.locales) || Array.isArray(json.poems)) {
         writeStorage(STORAGE_KEYS.siteData, siteData);
         writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
         applyLanguage(currentLang);
@@ -1402,6 +1480,133 @@
     }
   }
 
+  async function refreshPoemsFromD1() {
+    const base = getApiBase();
+    if (!base || isPlaceholderApiBase()) return false;
+    try {
+      const res = await fetchWithTimeout(`${base}/api/poems`, { method: 'GET' });
+      if (!res.ok) return false;
+      const json = await res.json();
+      if (json && json.ok && Array.isArray(json.poems)) {
+        mergeCloudPoemsIntoSiteData(json.poems);
+        writeStorage(STORAGE_KEYS.siteData, siteData);
+        writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
+        refreshPoems();
+        return true;
+      }
+    } catch {
+      // Ignore refresh failure
+    }
+    return false;
+  }
+
+  function buildAuthHeadersAndCreds(payload = {}) {
+    const { role, token } = getSessionAuth();
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    } else if (role && ROLE_CREDENTIALS[role]) {
+      payload.username = role;
+      payload.password = ROLE_CREDENTIALS[role];
+    }
+    return { headers, payload, role };
+  }
+
+  async function submitPoemToD1(poemPayload) {
+    const base = getApiBase();
+    if (!base || isPlaceholderApiBase()) {
+      return { ok: false, offline: true, error: 'API_BASE not configured.' };
+    }
+
+    const { headers, payload } = buildAuthHeadersAndCreds({
+      id: poemPayload.id,
+      title: poemPayload.title,
+      author: poemPayload.author,
+      language: poemPayload.language,
+      body: poemPayload.body,
+      content: poemPayload.body,
+      featured: Boolean(poemPayload.featured),
+      approved: poemPayload.approved !== false
+    });
+
+    const endpoint = `${base}/api/poems`;
+    try {
+      const res = await fetchWithTimeout(endpoint, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => null);
+
+      if (!res.ok || !json || !json.ok) {
+        const errMsg = (json && json.error) || (await readErrorMessage(res));
+        console.error('[MaFolio POST /api/poems failed]', {
+          url: endpoint,
+          status: res.status,
+          error: errMsg
+        });
+        return { ok: false, status: res.status, error: errMsg };
+      }
+
+      if (Array.isArray(json.poems)) {
+        mergeCloudPoemsIntoSiteData(json.poems);
+      }
+      await refreshPoemsFromD1();
+      return { ok: true, poem: json.poem };
+    } catch (err) {
+      const reason = (err && err.message) || String(err);
+      console.error('[MaFolio POST /api/poems network error]', { url: endpoint, message: reason });
+      return { ok: false, offline: true, error: reason };
+    }
+  }
+
+  async function editPoemInD1(poemId, poemPayload) {
+    const base = getApiBase();
+    if (!base || isPlaceholderApiBase()) {
+      return { ok: false, offline: true, error: 'API_BASE not configured.' };
+    }
+
+    const { headers, payload } = buildAuthHeadersAndCreds({
+      title: poemPayload.title,
+      author: poemPayload.author,
+      language: poemPayload.language,
+      body: poemPayload.body,
+      content: poemPayload.body,
+      featured: Boolean(poemPayload.featured),
+      approved: poemPayload.approved !== false
+    });
+
+    const endpoint = `${base}/api/poems/${encodeURIComponent(poemId)}`;
+    try {
+      const res = await fetchWithTimeout(endpoint, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json().catch(() => null);
+
+      if (!res.ok || !json || !json.ok) {
+        const errMsg = (json && json.error) || (await readErrorMessage(res));
+        console.error('[MaFolio PUT /api/poems failed]', {
+          url: endpoint,
+          status: res.status,
+          error: errMsg
+        });
+        return { ok: false, status: res.status, error: errMsg };
+      }
+
+      if (Array.isArray(json.poems)) {
+        mergeCloudPoemsIntoSiteData(json.poems);
+      }
+      await refreshPoemsFromD1();
+      return { ok: true, poem: json.poem };
+    } catch (err) {
+      const reason = (err && err.message) || String(err);
+      console.error('[MaFolio PUT /api/poems network error]', { url: endpoint, message: reason });
+      return { ok: false, offline: true, error: reason };
+    }
+  }
+
   async function saveToCloud({ reset = false, showFeedback = true } = {}) {
     if (!isLoggedIn()) return false;
 
@@ -1414,19 +1619,9 @@
       return false;
     }
 
-    const headers = { 'Content-Type': 'application/json' };
-    if (authToken) {
-      headers.Authorization = `Bearer ${authToken}`;
-    }
-
-    const payload = reset
-      ? { reset: true }
-      : { siteData };
-
-    if (!authToken && currentRole && ROLE_CREDENTIALS[currentRole]) {
-      payload.username = currentRole;
-      payload.password = ROLE_CREDENTIALS[currentRole];
-    }
+    const { headers, payload } = buildAuthHeadersAndCreds(
+      reset ? { reset: true } : { siteData }
+    );
 
     const endpoint = `${base}/api/save`;
     try {
@@ -1513,7 +1708,7 @@
     if (modal) modal.hidden = true;
   }
 
-  function openItemEditor({ kicker, title, fields, initialValues = {}, onSubmit }) {
+  function openItemEditor({ kicker, title, fields, initialValues = {}, skipSiteSave = false, onSubmit }) {
     const kickerEl = document.getElementById('admin-item-kicker');
     const titleEl = document.getElementById('admin-item-title');
     const fieldsEl = document.getElementById('admin-item-fields');
@@ -1649,9 +1844,11 @@
       fieldsEl.appendChild(wrap);
     });
 
-    activeModalSubmit = (values) => {
-      onSubmit(values);
-      persistSiteData('Updated & Saved');
+    activeModalSubmit = async (values) => {
+      await onSubmit(values);
+      if (!skipSiteSave) {
+        persistSiteData('Updated & Saved');
+      }
     };
 
     openModal('admin-item-modal');
@@ -2262,7 +2459,7 @@
     const errLanguage = document.getElementById('err-language');
     const errBody = document.getElementById('err-body');
 
-    const poemFields = [
+    const poemAdminFields = [
       { name: 'title', label: 'Poem Title', required: true },
       { name: 'author', label: 'Author', required: true },
       { name: 'language', label: 'Language', required: true },
@@ -2270,6 +2467,18 @@
       { name: 'featured', label: 'Featured Poem (Pin to top)', type: 'checkbox' },
       { name: 'approved', label: 'Approved / Visible to Visitors', type: 'checkbox' }
     ];
+
+    const poemEditorFields = [
+      { name: 'title', label: 'Poem Title', required: true },
+      { name: 'author', label: 'Author', required: true },
+      { name: 'language', label: 'Language', required: true },
+      { name: 'body', label: 'Poem Body', type: 'textarea', rows: 5, required: true }
+    ];
+
+    function showPoemFeedback(message, isError = false) {
+      feedback.textContent = message;
+      feedback.classList.toggle('is-error', isError);
+    }
 
     function renderWall() {
       const starterList = getLocaleData().starterPoems.map((p, idx) => ({
@@ -2284,7 +2493,7 @@
       }));
 
       let combined = [...userList, ...starterList];
-      if (!canEditCurrentLanguageSections()) {
+      if (!isFullAdmin()) {
         combined = combined.filter((entry) => entry.item.approved !== false);
       }
 
@@ -2343,7 +2552,7 @@
         authorEl.textContent = `— ${poem.author}`;
         footer.appendChild(authorEl);
 
-        if (source === 'user' && !canEditCurrentLanguageSections()) {
+        if (source === 'user' && !canEditPoems()) {
           const removeBtn = document.createElement('button');
           removeBtn.type = 'button';
           removeBtn.className = 'poem-remove-btn';
@@ -2358,30 +2567,33 @@
 
         card.append(top, footer);
 
-        if (canEditCurrentLanguageSections()) {
+        if (canEditPoems()) {
           const adminBar = document.createElement('div');
-          adminBar.className = 'admin-card-actions admin-only';
+          adminBar.className = 'admin-card-actions admin-only poem-editor-only';
           const targetArr = source === 'user' ? siteData.userPoems : getLocaleData().starterPoems;
 
-          const featBtn = document.createElement('button');
-          featBtn.type = 'button';
-          featBtn.className = `admin-btn${poem.featured ? ' admin-btn-active' : ''}`;
-          featBtn.textContent = poem.featured ? '★ Featured' : '☆ Feature';
-          featBtn.addEventListener('click', () => {
-            targetArr[idx].featured = !targetArr[idx].featured;
-            persistSiteData('Poem updated');
-            renderWall();
-          });
+          if (isFullAdmin()) {
+            const featBtn = document.createElement('button');
+            featBtn.type = 'button';
+            featBtn.className = `admin-btn${poem.featured ? ' admin-btn-active' : ''}`;
+            featBtn.textContent = poem.featured ? '★ Featured' : '☆ Feature';
+            featBtn.addEventListener('click', () => {
+              targetArr[idx].featured = !targetArr[idx].featured;
+              persistSiteData('Poem updated');
+              renderWall();
+            });
 
-          const appBtn = document.createElement('button');
-          appBtn.type = 'button';
-          appBtn.className = `admin-btn${isApproved ? ' admin-btn-active' : ''}`;
-          appBtn.textContent = isApproved ? '✓ Approved' : 'Hidden';
-          appBtn.addEventListener('click', () => {
-            targetArr[idx].approved = !isApproved;
-            persistSiteData('Visibility updated');
-            renderWall();
-          });
+            const appBtn = document.createElement('button');
+            appBtn.type = 'button';
+            appBtn.className = `admin-btn${isApproved ? ' admin-btn-active' : ''}`;
+            appBtn.textContent = isApproved ? '✓ Approved' : 'Hidden';
+            appBtn.addEventListener('click', () => {
+              targetArr[idx].approved = !isApproved;
+              persistSiteData('Visibility updated');
+              renderWall();
+            });
+            adminBar.append(featBtn, appBtn);
+          }
 
           const eBtn = document.createElement('button');
           eBtn.type = 'button';
@@ -2391,27 +2603,67 @@
             openItemEditor({
               kicker: 'Poem Showcase',
               title: 'Edit Poem',
-              fields: poemFields,
+              fields: isFullAdmin() ? poemAdminFields : poemEditorFields,
               initialValues: { approved: isApproved, featured: Boolean(poem.featured), ...poem },
-              onSubmit: (vals) => {
-                targetArr[idx] = { ...targetArr[idx], ...vals };
-                renderWall();
+              skipSiteSave: true,
+              onSubmit: async (vals) => {
+                const updatedPayload = {
+                  ...targetArr[idx],
+                  title: vals.title,
+                  author: vals.author,
+                  language: vals.language,
+                  body: vals.body,
+                  featured: isFullAdmin() ? Boolean(vals.featured) : Boolean(poem.featured),
+                  approved: isFullAdmin() ? Boolean(vals.approved) : isApproved
+                };
+
+                const result = await editPoemInD1(poem.id, updatedPayload);
+                if (result.ok) {
+                  if (source === 'starter') {
+                    targetArr[idx] = { ...targetArr[idx], ...updatedPayload };
+                    writeStorage(STORAGE_KEYS.siteData, siteData);
+                  }
+                  showToast('Poem updated in cloud database', 'cloud');
+                  setSaveStatus('Poem saved to cloud database');
+                  showPoemFeedback('Poem updated and synced to cloud database.', false);
+                  renderWall();
+                } else if (result.status === 401 || result.status === 403) {
+                  const errText = `Permission denied (${result.status}): ${result.error}`;
+                  showToast(errText, 'offline');
+                  setSaveStatus(errText);
+                  showPoemFeedback(errText, true);
+                } else if (!result.offline) {
+                  const errText = `Save failed (${result.status || 'Error'}): ${result.error}`;
+                  showToast(errText, 'offline');
+                  setSaveStatus(errText);
+                  showPoemFeedback(errText, true);
+                } else {
+                  targetArr[idx] = updatedPayload;
+                  writeStorage(STORAGE_KEYS.siteData, siteData);
+                  writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
+                  showToast('Saved locally (offline)', 'offline');
+                  setSaveStatus('Saved locally (offline)');
+                  renderWall();
+                }
               }
             });
           });
+          adminBar.appendChild(eBtn);
 
-          const dBtn = document.createElement('button');
-          dBtn.type = 'button';
-          dBtn.className = 'admin-btn admin-btn-danger';
-          dBtn.textContent = 'Delete';
-          dBtn.addEventListener('click', () => {
-            if (!confirm('Delete this poem?')) return;
-            targetArr.splice(idx, 1);
-            persistSiteData('Poem deleted');
-            renderWall();
-          });
+          if (isFullAdmin()) {
+            const dBtn = document.createElement('button');
+            dBtn.type = 'button';
+            dBtn.className = 'admin-btn admin-btn-danger';
+            dBtn.textContent = 'Delete';
+            dBtn.addEventListener('click', () => {
+              if (!confirm('Delete this poem?')) return;
+              targetArr.splice(idx, 1);
+              persistSiteData('Poem deleted');
+              renderWall();
+            });
+            adminBar.appendChild(dBtn);
+          }
 
-          adminBar.append(featBtn, appBtn, eBtn, dBtn);
           card.appendChild(adminBar);
         }
 
@@ -2422,14 +2674,14 @@
     function clearErrors() {
       [titleInput, authorInput, langInput, bodyInput].forEach((el) => el.classList.remove('has-error'));
       [errTitle, errAuthor, errLanguage, errBody].forEach((el) => (el.textContent = ''));
-      feedback.textContent = '';
+      showPoemFeedback('', false);
     }
 
     bodyInput.addEventListener('input', () => {
       charCount.textContent = `${bodyInput.value.length} / 1200`;
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       clearErrors();
 
@@ -2462,7 +2714,7 @@
 
       if (!isValid) return;
 
-      siteData.userPoems.unshift({
+      const newPoem = {
         id: `user-${Date.now()}`,
         title,
         author,
@@ -2471,24 +2723,81 @@
         isUser: true,
         approved: true,
         featured: false
-      });
-      persistSiteData('Reader poem saved');
+      };
 
-      form.reset();
-      charCount.textContent = '0 / 1200';
-      feedback.textContent = t('poems.successMsg');
-      renderWall();
+      showPoemFeedback('Publishing poem...', false);
+      const result = await submitPoemToD1(newPoem);
+
+      if (result.ok) {
+        form.reset();
+        charCount.textContent = '0 / 1200';
+        showPoemFeedback(t('poems.successMsg'), false);
+        showToast('Saved to cloud database', 'cloud');
+        setSaveStatus('Poem saved to cloud database');
+        renderWall();
+      } else if (result.status === 401 || result.status === 403) {
+        const errText = `Unable to publish (${result.status}): ${result.error}`;
+        showPoemFeedback(errText, true);
+        showToast(errText, 'offline');
+        setSaveStatus(errText);
+      } else if (!result.offline) {
+        const errText = `Cloud save failed (${result.status || 'Error'}): ${result.error}`;
+        showPoemFeedback(errText, true);
+        showToast(errText, 'offline');
+        setSaveStatus(errText);
+      } else {
+        siteData.userPoems.unshift(newPoem);
+        writeStorage(STORAGE_KEYS.siteData, siteData);
+        writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
+        form.reset();
+        charCount.textContent = '0 / 1200';
+        showPoemFeedback(`${t('poems.successMsg')} (Saved locally — offline)`, false);
+        showToast('Saved locally (offline)', 'offline');
+        renderWall();
+      }
     });
 
     addBtn.addEventListener('click', () => {
+      if (!canEditPoems()) return;
       openItemEditor({
-        kicker: `Poem Showcase (${currentLang})`,
-        title: 'Add Curated Poem',
-        fields: poemFields,
+        kicker: 'Poem Showcase',
+        title: 'Submit New Poem',
+        fields: isFullAdmin() ? poemAdminFields : poemEditorFields,
         initialValues: { approved: true, featured: false },
-        onSubmit: (vals) => {
-          getLocaleData().starterPoems.unshift({ id: `poem-${Date.now()}`, ...vals });
-          renderWall();
+        skipSiteSave: true,
+        onSubmit: async (vals) => {
+          const newPoem = {
+            id: `user-${Date.now()}`,
+            title: vals.title,
+            author: vals.author,
+            language: vals.language,
+            body: vals.body,
+            isUser: true,
+            featured: isFullAdmin() ? Boolean(vals.featured) : false,
+            approved: isFullAdmin() ? vals.approved !== false : true
+          };
+          const result = await submitPoemToD1(newPoem);
+          if (result.ok) {
+            showToast('Poem saved to cloud database', 'cloud');
+            setSaveStatus('Poem saved to cloud database');
+            renderWall();
+          } else if (result.status === 401 || result.status === 403) {
+            const errText = `Permission denied (${result.status}): ${result.error}`;
+            showToast(errText, 'offline');
+            setSaveStatus(errText);
+            showPoemFeedback(errText, true);
+          } else if (!result.offline) {
+            const errText = `Save failed (${result.status || 'Error'}): ${result.error}`;
+            showToast(errText, 'offline');
+            setSaveStatus(errText);
+            showPoemFeedback(errText, true);
+          } else {
+            siteData.userPoems.unshift(newPoem);
+            writeStorage(STORAGE_KEYS.siteData, siteData);
+            writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
+            showToast('Saved locally (offline)', 'offline');
+            renderWall();
+          }
         }
       });
     });
@@ -3148,11 +3457,67 @@
   /* --------------------------------------------------------------------------
      Inline Editing & Admin Mode Lifecycle
      -------------------------------------------------------------------------- */
+  function applyBrandLogo() {
+    const brandLink = document.getElementById('site-brand');
+    const logoImg = document.getElementById('brand-logo-img');
+    const brandMark = document.getElementById('brand-mark');
+    const brandTextWrap = document.getElementById('brand-text');
+    const brandName = document.getElementById('brand-name');
+    const brandSub = document.getElementById('brand-sub');
+    if (!brandLink || !brandName || !brandSub) return;
+
+    const customLogo = siteData.logo;
+    if (customLogo && typeof customLogo === 'object') {
+      const hasImage = Boolean(customLogo.imageUrl);
+      const textVal = typeof customLogo.text === 'string' ? customLogo.text.trim() : '';
+      const taglineVal = typeof customLogo.tagline === 'string' ? customLogo.tagline.trim() : '';
+
+      if (hasImage && logoImg && brandMark) {
+        logoImg.src = customLogo.imageUrl;
+        logoImg.alt = textVal || 'Site logo';
+        logoImg.hidden = false;
+        brandMark.hidden = true;
+
+        const showText = customLogo.showTextWithImage !== false && Boolean(textVal || taglineVal);
+        if (brandTextWrap) brandTextWrap.hidden = !showText;
+        brandName.hidden = !textVal;
+        brandName.textContent = textVal;
+        brandSub.hidden = !taglineVal;
+        brandSub.textContent = taglineVal;
+      } else {
+        if (logoImg) logoImg.hidden = true;
+        if (brandMark) brandMark.hidden = false;
+        if (brandTextWrap) brandTextWrap.hidden = false;
+        brandName.hidden = false;
+        brandName.textContent = textVal || t('brand.name');
+        brandSub.hidden = !taglineVal;
+        brandSub.textContent = taglineVal;
+      }
+    } else {
+      if (logoImg) logoImg.hidden = true;
+      if (brandMark) brandMark.hidden = false;
+      if (brandTextWrap) brandTextWrap.hidden = false;
+      brandName.hidden = false;
+      brandName.textContent = t('brand.name');
+      brandSub.hidden = false;
+      brandSub.textContent = t('brand.sub');
+    }
+
+    if (isFullAdmin()) {
+      brandLink.title = 'Click to edit header logo';
+    } else {
+      brandLink.removeAttribute('title');
+    }
+  }
+
   function syncInlineEditableState() {
     document.body.classList.toggle('is-cms-logged-in', isLoggedIn());
     document.body.classList.toggle('is-admin', isFullAdmin());
     document.body.classList.toggle('can-edit-all-sections', canEditCurrentLanguageSections());
     document.body.classList.toggle('is-editor-user1', currentRole === 'user1');
+    document.body.classList.toggle('can-edit-poems', canEditPoems());
+
+    applyBrandLogo();
 
     const toolbar = document.getElementById('admin-toolbar');
     const roleBadge = document.getElementById('admin-role-badge');
@@ -3216,6 +3581,40 @@
     const importInput = document.getElementById('admin-import-input');
     const resetBtn = document.getElementById('admin-reset-btn');
     const logoutBtn = document.getElementById('admin-logout-btn');
+
+    const brandLink = document.getElementById('site-brand');
+    if (brandLink) {
+      brandLink.addEventListener('click', (e) => {
+        if (!isFullAdmin()) return;
+        e.preventDefault();
+        const curLogo = siteData.logo || {};
+        openItemEditor({
+          kicker: 'Admin Brand Settings',
+          title: 'Edit Header Logo',
+          fields: [
+            { name: 'text', label: 'Logo Text (default: MaFolio)', placeholder: 'MaFolio' },
+            { name: 'tagline', label: 'Optional Tagline Underneath (e.g. മ.com)', placeholder: 'Leave blank to hide tagline' },
+            { name: 'imageUrl', label: 'Optional Logo Image URL or Upload', type: 'image', placeholder: 'https://...' },
+            { name: 'showTextWithImage', label: 'Show logo text alongside image (if image is set)', type: 'checkbox' }
+          ],
+          initialValues: {
+            text: typeof curLogo.text === 'string' ? curLogo.text : t('brand.name'),
+            tagline: typeof curLogo.tagline === 'string' ? curLogo.tagline : t('brand.sub'),
+            imageUrl: curLogo.imageUrl || '',
+            showTextWithImage: curLogo.showTextWithImage !== false
+          },
+          onSubmit: (vals) => {
+            siteData.logo = {
+              text: vals.text,
+              tagline: vals.tagline,
+              imageUrl: vals.imageUrl,
+              showTextWithImage: Boolean(vals.showTextWithImage)
+            };
+            applyBrandLogo();
+          }
+        });
+      });
+    }
 
     document.querySelectorAll('[data-close-modal]').forEach((el) => {
       el.addEventListener('click', () => closeModal(el.dataset.closeModal));
@@ -3317,7 +3716,7 @@
       }
     });
 
-    itemForm.addEventListener('submit', (e) => {
+    itemForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!activeModalSubmit) return;
 
@@ -3327,9 +3726,10 @@
         values[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
       });
 
-      activeModalSubmit(values);
+      const handler = activeModalSubmit;
       activeModalSubmit = null;
       closeModal('admin-item-modal');
+      await handler(values);
     });
 
     saveBtn.addEventListener('click', async () => {

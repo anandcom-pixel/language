@@ -1,9 +1,12 @@
 /**
- * Cloudflare Worker for FOLIO — Literary, Language & Culture Hub
+ * Cloudflare Worker for MaFolio — Literary, Language & Culture Hub
  * Endpoints:
- *   GET  /api/data  -> Fetch siteData JSON from Cloudflare D1 (id = 'main')
- *   POST /api/login -> Authenticate role-based editors & issue signed HMAC token
- *   POST /api/save  -> Verify auth & enforce server-side role scoping before saving to D1
+ *   GET  /api/data       -> Fetch siteData JSON from Cloudflare D1 (id = 'main')
+ *   POST /api/login      -> Authenticate role-based editors & issue signed HMAC token
+ *   POST /api/save       -> Verify auth & enforce server-side role scoping before saving to D1
+ *   GET  /api/poems      -> Fetch poems from D1 poems table
+ *   POST /api/poems      -> Submit a new poem (allowed for all 4 roles & visitors)
+ *   PUT/PATCH /api/poems/:id -> Edit an existing poem (allowed for admin, user1, sreegovind, gayathri)
  */
 
 const ROLE_CREDENTIALS = {
@@ -14,14 +17,17 @@ const ROLE_CREDENTIALS = {
 };
 
 const VALID_LANGS = ['ml', 'hi', 'de', 'en', 'fr'];
+const EDITOR_ROLES = ['admin', 'user1', 'sreegovind', 'gayathri'];
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
   'Access-Control-Max-Age': '86400'
 };
+
+let schemaInitialized = false;
 
 function jsonResponse(payload, status = 200) {
   return new Response(JSON.stringify(payload), {
@@ -31,6 +37,33 @@ function jsonResponse(payload, status = 200) {
       ...CORS_HEADERS
     }
   });
+}
+
+async function ensureSchema(db) {
+  if (schemaInitialized) return;
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS site_data (
+      id TEXT PRIMARY KEY,
+      data_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      updated_by TEXT
+    )`
+  ).run();
+  await db.prepare(
+    `CREATE TABLE IF NOT EXISTS poems (
+      id TEXT PRIMARY KEY,
+      title TEXT NOT NULL,
+      author TEXT NOT NULL,
+      language TEXT NOT NULL,
+      body TEXT NOT NULL,
+      featured INTEGER NOT NULL DEFAULT 0,
+      approved INTEGER NOT NULL DEFAULT 1,
+      created_by TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`
+  ).run();
+  schemaInitialized = true;
 }
 
 function toBase64Url(bytes) {
@@ -107,6 +140,48 @@ function authenticateCredentials(username, password) {
   return null;
 }
 
+async function resolveAuthRole(request, body, secret) {
+  const authHeader = request.headers.get('Authorization') || '';
+  if (authHeader.startsWith('Bearer ')) {
+    const tokenPayload = await verifyToken(authHeader.slice(7).trim(), secret);
+    if (tokenPayload) return { role: tokenPayload.role, invalidToken: false };
+    return { role: null, invalidToken: true };
+  }
+  if (body && body.username && body.password) {
+    const role = authenticateCredentials(body.username, body.password);
+    return { role, invalidToken: !role };
+  }
+  return { role: null, invalidToken: false };
+}
+
+function normalizePoemRow(row) {
+  if (!row) return null;
+  return {
+    id: row.id,
+    title: row.title,
+    author: row.author,
+    language: row.language,
+    body: row.body,
+    featured: Boolean(row.featured),
+    approved: row.approved !== 0,
+    created_by: row.created_by || 'visitor',
+    created_at: row.created_at,
+    updated_at: row.updated_at,
+    isUser: true
+  };
+}
+
+async function listPoems(db) {
+  const result = await db
+    .prepare(
+      `SELECT id, title, author, language, body, featured, approved, created_by, created_at, updated_at
+       FROM poems
+       ORDER BY featured DESC, created_at DESC`
+    )
+    .all();
+  return (result.results || []).map(normalizePoemRow);
+}
+
 function applyScopedMerge(role, existingData, incomingData) {
   if (role === 'admin') {
     return incomingData;
@@ -115,8 +190,20 @@ function applyScopedMerge(role, existingData, incomingData) {
   // If DB is empty on first save, bootstrap base structure from incomingData
   const base = existingData && existingData.locales ? existingData : JSON.parse(JSON.stringify(incomingData));
 
+  // Restricted editors cannot alter admin-only logo settings
+  if (existingData && Object.prototype.hasOwnProperty.call(existingData, 'logo')) {
+    base.logo = existingData.logo;
+  } else if (role !== 'admin') {
+    delete base.logo;
+  }
+
+  // Restricted editors are explicitly permitted to submit/edit userPoems
+  if (Array.isArray(incomingData.userPoems)) {
+    base.userPoems = incomingData.userPoems;
+  }
+
   if (role === 'user1') {
-    // user1 can ONLY update Section 02 (learnCards + learn.kicker / learn.title)
+    // user1 can ONLY update Section 02 (learnCards + learn.kicker / learn.title) and poems
     VALID_LANGS.forEach((lang) => {
       const incLocale = incomingData.locales && incomingData.locales[lang];
       const baseLocale = base.locales && base.locales[lang];
@@ -138,7 +225,7 @@ function applyScopedMerge(role, existingData, incomingData) {
   }
 
   if (role === 'sreegovind') {
-    // sreegovind can ONLY update Hindi ('hi') content
+    // sreegovind can ONLY update Hindi ('hi') content and poems
     if (incomingData.locales && incomingData.locales.hi) {
       base.locales.hi = incomingData.locales.hi;
     }
@@ -146,7 +233,7 @@ function applyScopedMerge(role, existingData, incomingData) {
   }
 
   if (role === 'gayathri') {
-    // gayathri can ONLY update English ('en') content
+    // gayathri can ONLY update English ('en') content and poems
     if (incomingData.locales && incomingData.locales.en) {
       base.locales.en = incomingData.locales.en;
     }
@@ -171,6 +258,10 @@ export default {
         return jsonResponse({ ok: false, error: 'D1 database binding "DB" is not configured.' }, 500);
       }
 
+      if (pathname.startsWith('/api/')) {
+        await ensureSchema(env.DB);
+      }
+
       // 1. GET /api/data
       if (pathname === '/api/data' && request.method === 'GET') {
         const row = await env.DB.prepare(
@@ -179,13 +270,17 @@ export default {
           .bind('main')
           .first();
 
+        const dbPoems = await listPoems(env.DB);
+
         if (!row) {
-          return jsonResponse({ ok: true, data: null });
+          return jsonResponse({ ok: true, data: null, poems: dbPoems });
         }
 
+        const parsedData = JSON.parse(row.data_json);
         return jsonResponse({
           ok: true,
-          data: JSON.parse(row.data_json),
+          data: parsedData,
+          poems: dbPoems,
           updated_at: row.updated_at,
           updated_by: row.updated_by
         });
@@ -208,33 +303,209 @@ export default {
         return jsonResponse({ ok: true, user: role, role, token });
       }
 
-      // 3. POST /api/save
+      // 3. GET /api/poems
+      if (pathname === '/api/poems' && request.method === 'GET') {
+        const poems = await listPoems(env.DB);
+        return jsonResponse({ ok: true, poems });
+      }
+
+      // 4. POST /api/poems (Submit new poem — allowed for admin, user1, sreegovind, gayathri, and visitors)
+      if (pathname === '/api/poems' && request.method === 'POST') {
+        const body = await request.json().catch(() => null);
+        if (!body || typeof body !== 'object') {
+          return jsonResponse({ ok: false, error: 'Invalid JSON body.' }, 400);
+        }
+
+        const { role: authRole, invalidToken } = await resolveAuthRole(request, body, secret);
+        if (invalidToken) {
+          return jsonResponse({ ok: false, error: 'Session expired or invalid credentials. Please sign in again.' }, 401);
+        }
+        if (authRole && !EDITOR_ROLES.includes(authRole)) {
+          return jsonResponse({ ok: false, error: 'You do not have permission to submit poems.' }, 403);
+        }
+
+        const title = String(body.title || '').trim();
+        const author = String(body.author || '').trim();
+        const language = String(body.language || '').trim();
+        const poemBody = String(body.body ?? body.content ?? '').trim();
+
+        if (title.length < 2 || author.length < 2 || language.length < 2 || poemBody.length < 10) {
+          return jsonResponse({
+            ok: false,
+            error: 'Title, author, language, and poem body (at least 10 characters) are required.'
+          }, 400);
+        }
+
+        const id = String(body.id || `user-${Date.now()}`).trim();
+        const now = new Date().toISOString();
+        const featured = authRole === 'admin' && body.featured ? 1 : 0;
+        const approved = authRole === 'admin' && body.approved === false ? 0 : 1;
+        const createdBy = authRole || 'visitor';
+
+        await env.DB.prepare(
+          `INSERT INTO poems (id, title, author, language, body, featured, approved, created_by, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        )
+          .bind(id, title, author, language, poemBody, featured, approved, createdBy, now, now)
+          .run();
+
+        const newPoem = {
+          id,
+          title,
+          author,
+          language,
+          body: poemBody,
+          featured: Boolean(featured),
+          approved: Boolean(approved),
+          created_by: createdBy,
+          created_at: now,
+          updated_at: now,
+          isUser: true
+        };
+
+        // Keep site_data.userPoems synced if site_data exists
+        const existingRow = await env.DB.prepare('SELECT data_json FROM site_data WHERE id = ?').bind('main').first();
+        if (existingRow) {
+          const siteData = JSON.parse(existingRow.data_json);
+          siteData.userPoems = [newPoem, ...(Array.isArray(siteData.userPoems) ? siteData.userPoems : [])];
+          await env.DB.prepare(
+            'UPDATE site_data SET data_json = ?, updated_at = ?, updated_by = ? WHERE id = ?'
+          )
+            .bind(JSON.stringify(siteData), now, createdBy, 'main')
+            .run();
+        }
+
+        const poems = await listPoems(env.DB);
+        return jsonResponse({ ok: true, poem: newPoem, poems }, 201);
+      }
+
+      // 5. PUT / PATCH /api/poems/:id (Edit existing poem — explicit permission for all 4 roles)
+      if (pathname.startsWith('/api/poems/') && (request.method === 'PUT' || request.method === 'PATCH')) {
+        const poemId = decodeURIComponent(pathname.slice('/api/poems/'.length)).trim();
+        if (!poemId) {
+          return jsonResponse({ ok: false, error: 'Missing poem ID.' }, 400);
+        }
+
+        const body = await request.json().catch(() => null);
+        if (!body || typeof body !== 'object') {
+          return jsonResponse({ ok: false, error: 'Invalid JSON body.' }, 400);
+        }
+
+        const { role: authRole } = await resolveAuthRole(request, body, secret);
+        if (!authRole) {
+          return jsonResponse({ ok: false, error: 'Authentication required to edit poems. Please sign in.' }, 401);
+        }
+        if (!EDITOR_ROLES.includes(authRole)) {
+          return jsonResponse({ ok: false, error: 'You do not have permission to edit poems.' }, 403);
+        }
+
+        const title = String(body.title || '').trim();
+        const author = String(body.author || '').trim();
+        const language = String(body.language || '').trim();
+        const poemBody = String(body.body ?? body.content ?? '').trim();
+
+        if (title.length < 2 || author.length < 2 || language.length < 2 || poemBody.length < 10) {
+          return jsonResponse({
+            ok: false,
+            error: 'Title, author, language, and poem body (at least 10 characters) are required.'
+          }, 400);
+        }
+
+        const now = new Date().toISOString();
+        const existingPoemRow = await env.DB.prepare(
+          'SELECT id, featured, approved, created_by, created_at FROM poems WHERE id = ?'
+        )
+          .bind(poemId)
+          .first();
+
+        // Only full admin can change featured/approved status flags
+        const featured = authRole === 'admin' && typeof body.featured === 'boolean'
+          ? (body.featured ? 1 : 0)
+          : (existingPoemRow ? existingPoemRow.featured : 0);
+        const approved = authRole === 'admin' && typeof body.approved === 'boolean'
+          ? (body.approved ? 1 : 0)
+          : (existingPoemRow ? existingPoemRow.approved : 1);
+
+        if (existingPoemRow) {
+          await env.DB.prepare(
+            `UPDATE poems SET title = ?, author = ?, language = ?, body = ?, featured = ?, approved = ?, updated_at = ?
+             WHERE id = ?`
+          )
+            .bind(title, author, language, poemBody, featured, approved, now, poemId)
+            .run();
+        } else {
+          await env.DB.prepare(
+            `INSERT INTO poems (id, title, author, language, body, featured, approved, created_by, created_at, updated_at)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          )
+            .bind(poemId, title, author, language, poemBody, featured, approved, authRole, now, now)
+            .run();
+        }
+
+        const updatedPoem = {
+          id: poemId,
+          title,
+          author,
+          language,
+          body: poemBody,
+          featured: Boolean(featured),
+          approved: Boolean(approved),
+          created_by: existingPoemRow ? existingPoemRow.created_by : authRole,
+          created_at: existingPoemRow ? existingPoemRow.created_at : now,
+          updated_at: now,
+          isUser: !poemId.startsWith('seed-')
+        };
+
+        // Sync matching poem inside site_data (userPoems or starterPoems) if present
+        const existingRow = await env.DB.prepare('SELECT data_json FROM site_data WHERE id = ?').bind('main').first();
+        if (existingRow) {
+          const siteData = JSON.parse(existingRow.data_json);
+          if (Array.isArray(siteData.userPoems)) {
+            const uIdx = siteData.userPoems.findIndex((p) => p.id === poemId);
+            if (uIdx !== -1) {
+              siteData.userPoems[uIdx] = { ...siteData.userPoems[uIdx], ...updatedPoem };
+            }
+          }
+          if (siteData.locales) {
+            VALID_LANGS.forEach((lang) => {
+              const list = siteData.locales[lang] && siteData.locales[lang].starterPoems;
+              if (Array.isArray(list)) {
+                const sIdx = list.findIndex((p) => p.id === poemId);
+                if (sIdx !== -1) {
+                  list[sIdx] = { ...list[sIdx], title, author, language, body: poemBody, featured: Boolean(featured), approved: Boolean(approved) };
+                }
+              }
+            });
+          }
+          await env.DB.prepare(
+            'UPDATE site_data SET data_json = ?, updated_at = ?, updated_by = ? WHERE id = ?'
+          )
+            .bind(JSON.stringify(siteData), now, authRole, 'main')
+            .run();
+        }
+
+        const poems = await listPoems(env.DB);
+        return jsonResponse({ ok: true, poem: updatedPoem, poems });
+      }
+
+      // 6. POST /api/save
       if (pathname === '/api/save' && request.method === 'POST') {
         const body = await request.json().catch(() => null);
         if (!body || typeof body !== 'object') {
           return jsonResponse({ ok: false, error: 'Invalid JSON body.' }, 400);
         }
 
-        // Authenticate via Bearer token OR username/password payload
-        let authRole = null;
-        const authHeader = request.headers.get('Authorization') || '';
-        if (authHeader.startsWith('Bearer ')) {
-          const tokenPayload = await verifyToken(authHeader.slice(7).trim(), secret);
-          if (tokenPayload) authRole = tokenPayload.role;
-        }
-        if (!authRole && body.username && body.password) {
-          authRole = authenticateCredentials(body.username, body.password);
-        }
-
+        const { role: authRole } = await resolveAuthRole(request, body, secret);
         if (!authRole) {
-          return jsonResponse({ ok: false, error: 'Unauthorized.' }, 401);
+          return jsonResponse({ ok: false, error: 'Unauthorized. Please sign in again.' }, 401);
         }
 
         if (body.reset === true) {
           if (authRole !== 'admin') {
-            return jsonResponse({ ok: false, error: 'Forbidden.' }, 403);
+            return jsonResponse({ ok: false, error: 'Forbidden: Only admin can reset site data.' }, 403);
           }
           await env.DB.prepare('DELETE FROM site_data WHERE id = ?').bind('main').run();
+          await env.DB.prepare('DELETE FROM poems').run();
           return jsonResponse({ ok: true, reset: true, updated_by: authRole });
         }
 

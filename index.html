@@ -22,11 +22,12 @@
   <!-- 1. Minimal Sticky Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="MaFolio Home">
-        <span class="brand-mark" aria-hidden="true">§</span>
-        <span class="brand-text">
-          <span class="brand-name" id="brand-name" data-i18n="brand.name" data-editable-key="brand.name">MaFolio</span>
-          <span class="brand-sub" data-i18n="brand.sub" data-editable-key="brand.sub">ഭാഷയും സാഹിത്യവും</span>
+      <a href="#top" class="brand" id="site-brand" aria-label="MaFolio Home">
+        <img id="brand-logo-img" class="brand-logo-img" alt="MaFolio logo" hidden />
+        <span class="brand-mark" id="brand-mark" aria-hidden="true">§</span>
+        <span class="brand-text" id="brand-text">
+          <span class="brand-name" id="brand-name" data-i18n="brand.name">MaFolio</span>
+          <span class="brand-sub" id="brand-sub" data-i18n="brand.sub">ഭാഷയും സാഹിത്യവും</span>
         </span>
       </a>
 
@@ -303,7 +304,7 @@
             <p class="section-intro" data-i18n="poems.intro" data-editable-key="poems.intro">
               ഞങ്ങളുടെ ശേഖരത്തിലെ കവിതകൾ വായിക്കുക, അല്ലെങ്കിൽ നിങ്ങളുടെ സ്വന്തം കവിത ഇവിടെ ചേർക്കുക. രചനകൾ ബ്രൗസറിൽ സുരക്ഷിതമായി സൂക്ഷിക്കപ്പെടും.
             </p>
-            <button type="button" class="admin-btn admin-btn-add admin-only" id="add-poem-btn">+ Add Poem</button>
+            <button type="button" class="admin-btn admin-btn-add admin-only poem-editor-only" id="add-poem-btn">+ Add Poem</button>
           </div>
         </div>
 

@@ -396,6 +396,21 @@ a {
   transition: background-color var(--transition), color var(--transition);
 }
 
+.brand-logo-img {
+  height: 36px;
+  max-width: 140px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.brand-logo-img[hidden],
+.brand-mark[hidden],
+.brand-name[hidden],
+.brand-sub[hidden],
+.brand-text[hidden] {
+  display: none;
+}
+
 .brand-text {
   display: flex;
   flex-direction: column;
@@ -1172,6 +1187,9 @@ textarea {
   color: var(--accent);
   min-height: 1.2em;
 }
+.form-feedback.is-error {
+  color: #C62828;
+}
 
 .poem-wall-header {
   display: flex;
@@ -1909,6 +1927,21 @@ body.is-admin .admin-full-only {
 
 body.is-editor-user1 .editor-learn-only {
   display: inline-flex !important;
+}
+
+body.can-edit-poems .poem-editor-only {
+  display: inline-flex !important;
+}
+
+body.is-admin #site-brand {
+  border-radius: 8px;
+  transition: outline-color 180ms ease;
+}
+
+body.is-admin #site-brand:hover {
+  outline: 1.5px dashed var(--accent);
+  outline-offset: 4px;
+  cursor: pointer;
 }
 
 /* Subtle Dashed Outline for Inline Contenteditable Elements */
