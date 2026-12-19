@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FOLIO — Literary, Language & Culture Hub
+   മ.com — Literary, Language & Culture Hub
    5-Language i18n (Malayalam default) + 4-Theme Pill Switcher + Admin CMS Mode
    ========================================================================== */
 
@@ -48,7 +48,7 @@
       ui: {
         'a11y.skip': 'ഉള്ളടക്കത്തിലേക്ക് കടക്കുക',
         'a11y.langLabel': 'ഭാഷ തിരഞ്ഞെടുക്കുക',
-        'brand.name': 'FOLIO',
+        'brand.name': 'മ.com',
         'brand.sub': 'ഭാഷയും സാഹിത്യവും',
         'nav.histories': 'ചരിത്രം',
         'nav.learn': 'പഠനം',
@@ -158,7 +158,7 @@
         'photos.intro': 'വായനാമുറികൾ, അച്ചടിയച്ചുകൾ, മഷിക്കൂടുകൾ, ശാന്തമായ ലൈബ്രറികൾ എന്നിവയുടെ ദൃശ്യപഠനങ്ങൾ. വലുതാക്കി കാണാൻ ക്ലിക്ക് ചെയ്യുക.',
         'photos.prev': '← മുൻപത്തേത്',
         'photos.next': 'അടുത്തത് →',
-        'footer.name': 'FOLIO — സാഹിത്യം, ഭാഷ, സംസ്കാരം',
+        'footer.name': 'മ.com — സാഹിത്യം, ഭാഷ, സംസ്കാരം',
         'footer.note': 'മലയാളം, ഹിന്ദി, ജർമ്മൻ, ഇംഗ്ലീഷ്, ഫ്രഞ്ച് ഭാഷകളിൽ ലഭ്യം.',
         'footer.top': 'മുകളിലേക്ക് ↑'
       },
@@ -267,7 +267,7 @@
       ui: {
         'a11y.skip': 'मुख्य सामग्री पर जाएँ',
         'a11y.langLabel': 'भाषा चुनें',
-        'brand.name': 'FOLIO',
+        'brand.name': 'മ.com',
         'brand.sub': 'भाषा और साहित्य',
         'nav.histories': 'इतिहास',
         'nav.learn': 'सीखें',
@@ -377,7 +377,7 @@
         'photos.intro': 'पठन कक्षों, मुद्रण ब्लॉकों, दावातों और शांत पुस्तकालयों के दृश्य अध्ययन। बड़ा देखने के लिए क्लिक करें।',
         'photos.prev': '← पिछला',
         'photos.next': 'अगला →',
-        'footer.name': 'FOLIO — साहित्य, भाषा और संस्कृति केंद्र',
+        'footer.name': 'മ.com — साहित्य, भाषा और संस्कृति केंद्र',
         'footer.note': 'मलयालम, हिन्दी, जर्मन, अंग्रेज़ी और फ़्रेंच में उपलब्ध।',
         'footer.top': 'ऊपर जाएँ ↑'
       },
@@ -486,7 +486,7 @@
       ui: {
         'a11y.skip': 'Zum Inhalt springen',
         'a11y.langLabel': 'Sprache wählen',
-        'brand.name': 'FOLIO',
+        'brand.name': 'മ.com',
         'brand.sub': 'Sprache & Literatur',
         'nav.histories': 'Geschichte',
         'nav.learn': 'Lernen',
@@ -596,7 +596,7 @@
         'photos.intro': 'Visuelle Studien von Lesesälen, Bleisatz, Tuschsteinen und stillen Bibliotheken. Zum Vergrößern anklicken.',
         'photos.prev': '← Zurück',
         'photos.next': 'Weiter →',
-        'footer.name': 'FOLIO — Zentrum für Literatur, Sprache & Kultur',
+        'footer.name': 'മ.com — Zentrum für Literatur, Sprache & Kultur',
         'footer.note': 'Verfügbar auf Malayalam, Hindi, Deutsch, Englisch & Französisch.',
         'footer.top': 'Nach oben ↑'
       },
@@ -696,7 +696,7 @@
         { title: 'Tuschstein & Rohrfeder', location: 'Kalligrafie-Pult', tag: 'Handwerk', desc: 'Handgeschnittene Bambusfeder neben einem Schiefer-Tintenfass.', wide: false, imageUrl: '' },
         { title: 'Bewegliche Bleilettern', location: 'Mainzer Druckerei', tag: 'Typografie', desc: 'Buchdrucklettern im Setzkasten, bereit für frische Druckerschwärze.', wide: false, imageUrl: '' },
         { title: 'Buchladen im Regen von Kyoto', location: 'Teramachi-Straße', tag: 'Kultur', desc: 'Warme Papierlaternen erhellen Zedernregale an einem stillen Abend.', wide: true, imageUrl: '' },
-        { title: 'Sonnenlicht, Folio & Kaffee', location: 'Morgentisch', tag: 'Ritual', desc: 'Eine aufgeschlagene Gedichtsammlung mit Bleistiftnotizen neben einer Steinguttasse.', wide: true, imageUrl: '' },
+        { title: 'Sonnenlicht, Buch & Kaffee', location: 'Morgentisch', tag: 'Ritual', desc: 'Eine aufgeschlagene Gedichtsammlung mit Bleistiftnotizen neben einer Steinguttasse.', wide: true, imageUrl: '' },
         { title: 'Ägäische Steininschrift', location: 'Epigrafik-Saal', tag: 'Geschichte', desc: 'Gemeißelte klassische Majuskeln im schrägen Licht auf Kalkstein.', wide: false, imageUrl: '' }
       ]
     },
@@ -705,7 +705,7 @@
       ui: {
         'a11y.skip': 'Skip to content',
         'a11y.langLabel': 'Select language',
-        'brand.name': 'FOLIO',
+        'brand.name': 'മ.com',
         'brand.sub': 'Language & Letters',
         'nav.histories': 'Histories',
         'nav.learn': 'Learn',
@@ -815,7 +815,7 @@
         'photos.intro': 'Visual studies of reading rooms, movable type, inkstones, and quiet libraries. Click any frame to inspect.',
         'photos.prev': '← Prev',
         'photos.next': 'Next →',
-        'footer.name': 'FOLIO — Literary, Language & Culture Hub',
+        'footer.name': 'മ.com — Literary, Language & Culture Hub',
         'footer.note': 'Available in Malayalam, Hindi, German, English & French.',
         'footer.top': 'Back to top ↑'
       },
@@ -911,11 +911,11 @@
         { quote: '“Every language is a window onto life.”', author: 'Frank Smith', book: 'Invisible Cities · Italo Calvino' }
       ],
       plates: [
-        { title: 'The Quiet Reading Arch', location: 'Alexandria Study', tag: 'Architecture', desc: 'Warm afternoon light crossing tall arched library alcoves and stacked folio shelves.', wide: true, imageUrl: '' },
+        { title: 'The Quiet Reading Arch', location: 'Alexandria Study', tag: 'Architecture', desc: 'Warm afternoon light crossing tall arched library alcoves and stacked book shelves.', wide: true, imageUrl: '' },
         { title: 'Inkstone & Reed Nib', location: 'Calligraphy Desk', tag: 'Craft', desc: 'Hand-cut bamboo reed pen resting beside a slate inkwell on raw cotton paper.', wide: false, imageUrl: '' },
         { title: 'Movable Metal Type', location: 'Mainz Pressroom', tag: 'Typography', desc: 'Lead letterpress blocks arranged in an editorial tray waiting for warm ink.', wide: false, imageUrl: '' },
         { title: 'Kyoto Rainy Bookshop', location: 'Teramachi Street', tag: 'Culture', desc: 'Warm paper lanterns illuminating cedar bookshelves on a quiet evening.', wide: true, imageUrl: '' },
-        { title: 'Sunlit Folio & Coffee', location: 'Morning Desk', tag: 'Ritual', desc: 'An open anthology marked with pencil brackets beside a warm stoneware cup.', wide: true, imageUrl: '' },
+        { title: 'Sunlit Pages & Coffee', location: 'Morning Desk', tag: 'Ritual', desc: 'An open anthology marked with pencil brackets beside a warm stoneware cup.', wide: true, imageUrl: '' },
         { title: 'Aegean Stone Inscription', location: 'Epigraphy Room', tag: 'History', desc: 'Chiseled classical capitals catching oblique shadow along limestone grain.', wide: false, imageUrl: '' }
       ]
     },
@@ -924,7 +924,7 @@
       ui: {
         'a11y.skip': 'Aller au contenu',
         'a11y.langLabel': 'Choisir la langue',
-        'brand.name': 'FOLIO',
+        'brand.name': 'മ.com',
         'brand.sub': 'Langues & Lettres',
         'nav.histories': 'Histoires',
         'nav.learn': 'Apprendre',
@@ -1034,7 +1034,7 @@
         'photos.intro': 'Études visuelles de salles de lecture, caractères mobiles, encriers et bibliothèques calmes. Cliquez pour agrandir.',
         'photos.prev': '← Précédent',
         'photos.next': 'Suivant →',
-        'footer.name': 'FOLIO — Carrefour littéraire, linguistique et culturel',
+        'footer.name': 'മ.com — Carrefour littéraire, linguistique et culturel',
         'footer.note': 'Disponible en malayalam, hindi, allemand, anglais et français.',
         'footer.top': 'Haut de page ↑'
       },
@@ -1130,11 +1130,11 @@
         { quote: '« Chaque langue est une fenêtre ouverte sur la vie. »', author: 'Frank Smith', book: 'Les Villes invisibles · Italo Calvino' }
       ],
       plates: [
-        { title: 'L’Arche de lecture silencieuse', location: 'Salle d’Alexandrie', tag: 'Architecture', desc: 'Lumière dorée traversant de hautes voûtes de bibliothèque et des rayons de folios.', wide: true, imageUrl: '' },
+        { title: 'L’Arche de lecture silencieuse', location: 'Salle d’Alexandrie', tag: 'Architecture', desc: 'Lumière dorée traversant de hautes voûtes de bibliothèque et des rayons de livres.', wide: true, imageUrl: '' },
         { title: 'Pierre à encre & Calame', location: 'Table de calligraphie', tag: 'Artisanat', desc: 'Plume de bambou taillée à la main près d’un encrier d’ardoise.', wide: false, imageUrl: '' },
         { title: 'Caractères mobiles en plomb', location: 'Atelier de Mayence', tag: 'Typographie', desc: 'Casse typographique prête à recevoir l’encre tiède.', wide: false, imageUrl: '' },
         { title: 'Librairie sous la pluie à Kyoto', location: 'Rue Teramachi', tag: 'Culture', desc: 'Lanternes de papier éclairant les étagères en cèdre un soir d’automne.', wide: true, imageUrl: '' },
-        { title: 'Folio au soleil & Café', location: 'Bureau du matin', tag: 'Rituel', desc: 'Une anthologie annotée au crayon près d’une tasse en grès.', wide: true, imageUrl: '' },
+        { title: 'Pages au soleil & Café', location: 'Bureau du matin', tag: 'Rituel', desc: 'Une anthologie annotée au crayon près d’une tasse en grès.', wide: true, imageUrl: '' },
         { title: 'Inscription égéenne sur pierre', location: 'Salle d’épigraphie', tag: 'Histoire', desc: 'Capitales grecques gravées dans le grain du calcaire.', wide: false, imageUrl: '' }
       ]
     }
@@ -1358,7 +1358,7 @@
 
     if (isPlaceholderApiBase()) {
       const msg = `Placeholder API_BASE (${base}) — replace with live Worker URL`;
-      console.error(`[FOLIO /api/data] ${msg}`);
+      console.error(`[മ.com /api/data] ${msg}`);
       if (isLoggedIn()) setSaveStatus(msg);
       return;
     }
@@ -1368,7 +1368,7 @@
       const res = await fetchWithTimeout(endpoint, { method: 'GET' });
       if (!res.ok) {
         const errMsg = await readErrorMessage(res);
-        console.error('[FOLIO /api/data failed]', {
+        console.error('[മ.com /api/data failed]', {
           url: endpoint,
           status: res.status,
           statusText: res.statusText,
@@ -1379,7 +1379,7 @@
       }
       const json = await res.json();
       if (!json || !json.ok) {
-        console.error('[FOLIO /api/data invalid response]', { url: endpoint, body: json });
+        console.error('[മ.com /api/data invalid response]', { url: endpoint, body: json });
         if (isLoggedIn()) setSaveStatus(`Load Error: ${(json && json.error) || 'Invalid JSON'}`);
         return;
       }
@@ -1393,7 +1393,7 @@
       const reason = err && err.name === 'AbortError'
         ? 'Request timed out (check Worker URL)'
         : ((err && err.message) || String(err));
-      console.error('[FOLIO /api/data network error]', {
+      console.error('[മ.com /api/data network error]', {
         url: endpoint,
         name: err && err.name,
         message: reason
@@ -1408,7 +1408,7 @@
     const base = getApiBase();
     if (isPlaceholderApiBase()) {
       const diag = `Placeholder API_BASE (${base}) — set live Worker URL in script.js`;
-      console.error(`[FOLIO /api/save] ${diag}`);
+      console.error(`[മ.com /api/save] ${diag}`);
       setSaveStatus(diag);
       if (showFeedback) showToast(diag, 'offline');
       return false;
@@ -1439,7 +1439,7 @@
       if (!res.ok) {
         const errMsg = await readErrorMessage(res);
         const diag = `Save Error ${res.status}: ${errMsg}`;
-        console.error('[FOLIO /api/save failed]', {
+        console.error('[മ.com /api/save failed]', {
           url: endpoint,
           status: res.status,
           statusText: res.statusText,
@@ -1454,7 +1454,7 @@
       if (!json || !json.ok) {
         const errMsg = (json && json.error) || 'Unexpected response from /api/save';
         const diag = `Save Error (${res.status}): ${errMsg}`;
-        console.error('[FOLIO /api/save failed]', {
+        console.error('[മ.com /api/save failed]', {
           url: endpoint,
           status: res.status,
           error: errMsg
@@ -1478,7 +1478,7 @@
         ? 'Request timed out (check Worker URL)'
         : ((err && err.message) || String(err));
       const diag = `Network/CORS Error: ${reason}`;
-      console.error('[FOLIO /api/save network error]', {
+      console.error('[മ.com /api/save network error]', {
         url: endpoint,
         name: err && err.name,
         message: reason
@@ -3256,7 +3256,7 @@
             authenticatedRole = json.role;
             receivedToken = json.token || null;
           } else if (res.status === 401 || (json && json.ok === false)) {
-            console.error('[FOLIO /api/login failed]', {
+            console.error('[മ.com /api/login failed]', {
               url: endpoint,
               status: res.status,
               error: (json && json.error) || res.statusText
@@ -3265,21 +3265,21 @@
             pwInput.focus();
             return;
           } else {
-            console.error('[FOLIO /api/login failed]', {
+            console.error('[മ.com /api/login failed]', {
               url: endpoint,
               status: res.status,
               statusText: res.statusText
             });
           }
         } catch (err) {
-          console.error('[FOLIO /api/login network error]', {
+          console.error('[മ.com /api/login network error]', {
             url: endpoint,
             name: err && err.name,
             message: (err && err.message) || String(err)
           });
         }
       } else {
-        console.warn(`[FOLIO /api/login] API_BASE is placeholder "${base}"; authenticating locally.`);
+        console.warn(`[മ.com /api/login] API_BASE is placeholder "${base}"; authenticating locally.`);
       }
 
       if (!authenticatedRole) {
