@@ -6,7 +6,17 @@
 (() => {
   'use strict';
 
+  // Set this to your live Cloudflare Worker URL (no trailing slash)
   const API_BASE = "https://YOUR-WORKER-URL.workers.dev";
+
+  function getApiBase() {
+    return (API_BASE || '').trim().replace(/\/+$/, '');
+  }
+
+  function isPlaceholderApiBase() {
+    const base = getApiBase();
+    return !base || base.includes('YOUR-WORKER-URL');
+  }
 
   const STORAGE_KEYS = {
     lang: 'folio_lang',
@@ -1327,25 +1337,73 @@
     }
   }
 
-  async function fetchRemoteSiteData() {
-    if (!API_BASE) return;
+  async function readErrorMessage(res) {
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/api/data`, { method: 'GET' });
-      if (!res.ok) return;
+      const text = await res.text();
+      if (!text) return res.statusText || `HTTP ${res.status}`;
+      try {
+        const parsed = JSON.parse(text);
+        return parsed.error || parsed.message || text;
+      } catch {
+        return text;
+      }
+    } catch {
+      return res.statusText || `HTTP ${res.status}`;
+    }
+  }
+
+  async function fetchRemoteSiteData() {
+    const base = getApiBase();
+    if (!base) return;
+
+    if (isPlaceholderApiBase()) {
+      console.error(`[FOLIO /api/data] API_BASE is still set to placeholder "${base}". Set API_BASE in script.js to your live Cloudflare Worker URL (no trailing slash).`);
+      return;
+    }
+
+    const endpoint = `${base}/api/data`;
+    try {
+      const res = await fetchWithTimeout(endpoint, { method: 'GET' });
+      if (!res.ok) {
+        const errMsg = await readErrorMessage(res);
+        console.error('[FOLIO /api/data failed]', {
+          url: endpoint,
+          status: res.status,
+          statusText: res.statusText,
+          error: errMsg
+        });
+        return;
+      }
       const json = await res.json();
-      if (json && json.ok && json.data && json.data.locales) {
+      if (!json || !json.ok) {
+        console.error('[FOLIO /api/data invalid response]', { url: endpoint, body: json });
+        return;
+      }
+      if (json.data && json.data.locales) {
         siteData = mergeSiteData(json.data);
         writeStorage(STORAGE_KEYS.siteData, siteData);
         writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
         applyLanguage(currentLang);
       }
-    } catch {
-      // Gracefully fall back to localStorage / DEFAULT_TRANSLATIONS when API is unreachable
+    } catch (err) {
+      console.error('[FOLIO /api/data network error]', {
+        url: endpoint,
+        name: err && err.name,
+        message: (err && err.message) || String(err)
+      });
     }
   }
 
   async function saveToCloud({ reset = false, showFeedback = true } = {}) {
     if (!isLoggedIn()) return false;
+
+    const base = getApiBase();
+    if (isPlaceholderApiBase()) {
+      console.error(`[FOLIO /api/save] API_BASE is still set to placeholder "${base}". Falling back to localStorage. Set API_BASE in script.js to your live Cloudflare Worker URL (no trailing slash).`);
+      setSaveStatus('Saved locally (configure API_BASE)');
+      if (showFeedback) showToast('Saved locally (offline)', 'offline');
+      return false;
+    }
 
     const headers = { 'Content-Type': 'application/json' };
     if (authToken) {
@@ -1361,26 +1419,45 @@
       payload.password = ROLE_CREDENTIALS[currentRole];
     }
 
+    const endpoint = `${base}/api/save`;
     try {
-      const res = await fetchWithTimeout(`${API_BASE}/api/save`, {
+      const res = await fetchWithTimeout(endpoint, {
         method: 'POST',
         headers,
         body: JSON.stringify(payload)
       });
 
-      if (res.status === 401 || res.status === 403) {
-        setSaveStatus('Unauthorized — please sign in again');
-        if (showFeedback) showToast('Unauthorized — please sign in again', 'offline');
-        return false;
-      }
-
       if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
+        const errMsg = await readErrorMessage(res);
+        console.error('[FOLIO /api/save failed]', {
+          url: endpoint,
+          status: res.status,
+          statusText: res.statusText,
+          error: errMsg
+        });
+
+        if (res.status === 401 || res.status === 403) {
+          setSaveStatus(`Unauthorized (${res.status}) — sign in again`);
+          if (showFeedback) showToast(`Save blocked (${res.status}): ${errMsg}`, 'offline');
+          return false;
+        }
+
+        setSaveStatus(`Saved locally (API ${res.status})`);
+        if (showFeedback) showToast('Saved locally (offline)', 'offline');
+        return false;
       }
 
       const json = await res.json();
       if (!json || !json.ok) {
-        throw new Error('Save failed');
+        const errMsg = (json && json.error) || 'Unexpected response from /api/save';
+        console.error('[FOLIO /api/save failed]', {
+          url: endpoint,
+          status: res.status,
+          error: errMsg
+        });
+        setSaveStatus('Saved locally (offline)');
+        if (showFeedback) showToast('Saved locally (offline)', 'offline');
+        return false;
       }
 
       if (json.data && json.data.locales) {
@@ -1392,7 +1469,12 @@
       setSaveStatus('Saved to cloud database');
       if (showFeedback) showToast('Saved to cloud database', 'cloud');
       return true;
-    } catch {
+    } catch (err) {
+      console.error('[FOLIO /api/save network error]', {
+        url: endpoint,
+        name: err && err.name,
+        message: (err && err.message) || String(err)
+      });
       setSaveStatus('Saved locally (offline)');
       if (showFeedback) showToast('Saved locally (offline)', 'offline');
       return false;
@@ -3152,23 +3234,47 @@
       let authenticatedRole = null;
       let receivedToken = null;
 
-      try {
-        const res = await fetchWithTimeout(`${API_BASE}/api/login`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ username, password })
-        });
-        const json = await res.json().catch(() => null);
-        if (res.ok && json && json.ok && VALID_ROLES.includes(json.role)) {
-          authenticatedRole = json.role;
-          receivedToken = json.token || null;
-        } else if (res.status === 401 || (json && json.ok === false)) {
-          loginErr.textContent = 'Invalid username or password. Please try again.';
-          pwInput.focus();
-          return;
+      const base = getApiBase();
+      if (!isPlaceholderApiBase()) {
+        const endpoint = `${base}/api/login`;
+        try {
+          const res = await fetchWithTimeout(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, password })
+          });
+          const json = await res.json().catch(() => null);
+          if (res.ok && json && json.ok && VALID_ROLES.includes(json.role)) {
+            authenticatedRole = json.role;
+            receivedToken = json.token || null;
+          } else if (res.status === 401 || (json && json.ok === false)) {
+            console.error('[FOLIO /api/login failed]', {
+              url: endpoint,
+              status: res.status,
+              error: (json && json.error) || res.statusText
+            });
+            loginErr.textContent = 'Invalid username or password. Please try again.';
+            pwInput.focus();
+            return;
+          } else {
+            console.error('[FOLIO /api/login failed]', {
+              url: endpoint,
+              status: res.status,
+              statusText: res.statusText
+            });
+          }
+        } catch (err) {
+          console.error('[FOLIO /api/login network error]', {
+            url: endpoint,
+            name: err && err.name,
+            message: (err && err.message) || String(err)
+          });
         }
-      } catch {
-        // Offline / unconfigured Worker fallback
+      } else {
+        console.warn(`[FOLIO /api/login] API_BASE is placeholder "${base}"; authenticating locally.`);
+      }
+
+      if (!authenticatedRole) {
         if (Object.prototype.hasOwnProperty.call(ROLE_CREDENTIALS, username) && ROLE_CREDENTIALS[username] === password) {
           authenticatedRole = username;
         }

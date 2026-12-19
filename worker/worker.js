@@ -19,7 +19,8 @@ const TOKEN_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization'
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  'Access-Control-Max-Age': '86400'
 };
 
 function jsonResponse(payload, status = 200) {
@@ -157,16 +158,19 @@ function applyScopedMerge(role, existingData, incomingData) {
 
 export default {
   async fetch(request, env) {
-    const url = new URL(request.url);
-    const { pathname } = url;
-
     if (request.method === 'OPTIONS') {
       return new Response(null, { status: 204, headers: CORS_HEADERS });
     }
 
-    const secret = env.AUTH_SECRET || 'folio-hub-hmac-secret-change-me';
-
     try {
+      const url = new URL(request.url);
+      const pathname = url.pathname.replace(/\/+$/, '') || '/';
+      const secret = env.AUTH_SECRET || 'folio-hub-hmac-secret-change-me';
+
+      if (!env || !env.DB) {
+        return jsonResponse({ ok: false, error: 'D1 database binding "DB" is not configured.' }, 500);
+      }
+
       // 1. GET /api/data
       if (pathname === '/api/data' && request.method === 'GET') {
         const row = await env.DB.prepare(
