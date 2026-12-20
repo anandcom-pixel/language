@@ -1444,8 +1444,7 @@
   }
 
   function canEditLearn() {
-    const { role } = getSessionAuth();
-    return canEditCurrentLanguageSections() || role === 'user1';
+    return canEditCurrentLanguageSections();
   }
 
   function canEditBooks() {
@@ -1460,7 +1459,7 @@
   function canEditElement(el) {
     const { role } = getSessionAuth();
     if (canEditCurrentLanguageSections()) return true;
-    if (role === 'user1') return Boolean(el.closest('#learn') || el.closest('#books'));
+    if (role === 'user1') return Boolean(el.closest('#books'));
     return false;
   }
 
@@ -2339,7 +2338,7 @@
 
         if (canEditLearn()) {
           const adminBar = document.createElement('div');
-          adminBar.className = 'admin-card-actions admin-only editor-learn-only';
+          adminBar.className = 'admin-card-actions admin-only';
 
           const eBtn = document.createElement('button');
           eBtn.type = 'button';
@@ -3679,7 +3678,7 @@
       if (currentRole === 'admin') {
         roleBadge.innerHTML = `Edit Mode Active (<strong id="admin-lang-badge">${currentLang}</strong>)`;
       } else if (currentRole === 'user1') {
-        roleBadge.innerHTML = `Editor Mode: user1 (Sections 02 &amp; 03) · <strong id="admin-lang-badge">${currentLang}</strong>`;
+        roleBadge.innerHTML = `Editor Mode: user1 (Section 03: പുസ്തകങ്ങളും വായനാമുറിയും only) · <strong id="admin-lang-badge">${currentLang}</strong>`;
       } else if (currentRole === 'sreegovind') {
         roleBadge.textContent = 'Editor Mode: Sreegovind (Hindi only)';
         setSaveStatus(currentLang === 'hi' ? 'Editing hi' : 'Read-only (switch to Hindi to edit)');

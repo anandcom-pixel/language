@@ -1927,7 +1927,6 @@ body.is-admin .admin-full-only {
   display: inline-flex !important;
 }
 
-body.is-editor-user1 .editor-learn-only,
 body.is-editor-user1 .editor-books-only {
   display: inline-flex !important;
 }
