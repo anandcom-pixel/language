@@ -229,7 +229,7 @@ function applyScopedMerge(role, existingData, incomingData) {
   }
 
   if (role === 'user1') {
-    // user1 can ONLY update Section 02 (learnCards + learn.kicker / learn.title) and poems
+    // user1 can ONLY update Section 02 (learnCards + learn.kicker / learn.title), Section 03 (books + books.kicker / books.title), and poems
     VALID_LANGS.forEach((lang) => {
       const incLocale = incomingData.locales && incomingData.locales[lang];
       const baseLocale = base.locales && base.locales[lang];
@@ -238,12 +238,21 @@ function applyScopedMerge(role, existingData, incomingData) {
       if (Array.isArray(incLocale.learnCards)) {
         baseLocale.learnCards = incLocale.learnCards;
       }
+      if (Array.isArray(incLocale.books)) {
+        baseLocale.books = incLocale.books;
+      }
       if (incLocale.ui && baseLocale.ui) {
         if (typeof incLocale.ui['learn.kicker'] === 'string') {
           baseLocale.ui['learn.kicker'] = incLocale.ui['learn.kicker'];
         }
         if (typeof incLocale.ui['learn.title'] === 'string') {
           baseLocale.ui['learn.title'] = incLocale.ui['learn.title'];
+        }
+        if (typeof incLocale.ui['books.kicker'] === 'string') {
+          baseLocale.ui['books.kicker'] = incLocale.ui['books.kicker'];
+        }
+        if (typeof incLocale.ui['books.title'] === 'string') {
+          baseLocale.ui['books.title'] = incLocale.ui['books.title'];
         }
       }
     });

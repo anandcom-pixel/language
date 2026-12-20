@@ -61,8 +61,8 @@
         'theme.green': 'പച്ച',
         'theme.cream': 'ക്രീം',
         'theme.mint': 'നീല',
-        'hero.eyebrow': 'ലക്കം 14 · ശീതകാല സമാഹാരം',
-        'hero.eyebrowSub': 'ബഹുഭാഷാ ശേഖരം',
+        'hero.eyebrow': 'മലയാളം · ബഹുഭാഷാ വേദി',
+        'hero.eyebrowSub': 'പഠനവും സാഹിത്യവും',
         'hero.title': 'ജീവിക്കുന്ന ഭാഷകളും പഴയ ലിപികളും ശാന്തമായ കവിതകളും സംഗമിക്കുന്നിടം.',
         'hero.tagline': 'ഭാഷാചരിത്രങ്ങൾ, ശാന്തമായ വായന, പദോല്പത്തി കൗതുകങ്ങൾ, ലോകമെമ്പാടുമുള്ള മൗലിക കവിതകൾ എന്നിവയ്ക്കായുള്ള ഒരു എഡിറ്റോറിയൽ സങ്കേതം.',
         'hero.ctaHistories': 'ചരിത്രം കാണുക',
@@ -280,8 +280,8 @@
         'theme.green': 'हरा',
         'theme.cream': 'क्रीम',
         'theme.mint': 'नीला',
-        'hero.eyebrow': 'अंक 14 · शीतकालीन संकलन',
-        'hero.eyebrowSub': 'बहुभाषी अभिलेखागार',
+        'hero.eyebrow': 'मलयालम · बहुभाषी मंच',
+        'hero.eyebrowSub': 'अध्ययन और साहित्य',
         'hero.title': 'जहाँ जीवित भाषाएँ, प्राचीन लिपियाँ और शांत कविताएँ मिलती हैं।',
         'hero.tagline': 'भाषाओं के इतिहास, सहज पठन, शब्द-व्युत्पत्ति और विश्व भर की मौलिक कविताओं के लिए एक संपादकीय मंच।',
         'hero.ctaHistories': 'इतिहास देखें',
@@ -499,8 +499,8 @@
         'theme.green': 'Grün',
         'theme.cream': 'Creme',
         'theme.mint': 'Minze',
-        'hero.eyebrow': 'Ausgabe 14 · Winter-Anthologie',
-        'hero.eyebrowSub': 'Mehrsprachiges Archiv',
+        'hero.eyebrow': 'Malayalam · Mehrsprachige Plattform',
+        'hero.eyebrowSub': 'Lernen & Literatur',
         'hero.title': 'Wo lebendige Sprachen, alte Schriften und stille Verse sich begegnen.',
         'hero.tagline': 'Ein redaktioneller Zufluchtsort für Sprachgeschichte, langsames Lesen, Etymologie und Gedichte aus aller Welt.',
         'hero.ctaHistories': 'Geschichte entdecken',
@@ -718,8 +718,8 @@
         'theme.green': 'Forest',
         'theme.cream': 'Cream',
         'theme.mint': 'Mint',
-        'hero.eyebrow': 'Issue No. 14 · Winter Anthology',
-        'hero.eyebrowSub': 'Multilingual Archive',
+        'hero.eyebrow': 'Malayalam · Multilingual Platform',
+        'hero.eyebrowSub': 'Learning & Literature',
         'hero.title': 'Where living tongues, old scripts, and quiet verses meet.',
         'hero.tagline': 'An editorial sanctuary for linguistic histories, slow reading, etymological curiosity, and original poetry gathered from every corner of the world.',
         'hero.ctaHistories': 'Explore Histories',
@@ -937,8 +937,8 @@
         'theme.green': 'Forêt',
         'theme.cream': 'Crème',
         'theme.mint': 'Menthe',
-        'hero.eyebrow': 'Numéro 14 · Anthologie d’hiver',
-        'hero.eyebrowSub': 'Archive multilingue',
+        'hero.eyebrow': 'Malayalam · Plateforme multilingue',
+        'hero.eyebrowSub': 'Apprentissage & Littérature',
         'hero.title': 'Là où les langues vivantes, les écritures anciennes et les vers calmes se rencontrent.',
         'hero.tagline': 'Un sanctuaire éditorial dédié à l’histoire des langues, à la lecture lente, à l’étymologie et à la poésie du monde entier.',
         'hero.ctaHistories': 'Explorer l’histoire',
@@ -1294,15 +1294,33 @@
       };
     }
 
+    const legacyHeroEyebrows = {
+      ml: { eyebrow: 'ലക്കം 14 · ശീതകാല സമാഹാരം', sub: 'ബഹുഭാഷാ ശേഖരം' },
+      hi: { eyebrow: 'अंक 14 · शीतकालीन संकलन', sub: 'बहुभाषी अभिलेखागार' },
+      de: { eyebrow: 'Ausgabe 14 · Winter-Anthologie', sub: 'Mehrsprachiges Archiv' },
+      en: { eyebrow: 'Issue No. 14 · Winter Anthology', sub: 'Multilingual Archive' },
+      fr: { eyebrow: 'Numéro 14 · Anthologie d’hiver', sub: 'Archive multilingue' }
+    };
+
     VALID_LANGS.forEach((lang) => {
       if (incoming.locales[lang]) {
+        const mergedUi = {
+          ...base.locales[lang].ui,
+          ...(incoming.locales[lang].ui || {})
+        };
+        const legacy = legacyHeroEyebrows[lang];
+        if (legacy) {
+          if (mergedUi['hero.eyebrow'] === legacy.eyebrow) {
+            mergedUi['hero.eyebrow'] = base.locales[lang].ui['hero.eyebrow'];
+          }
+          if (mergedUi['hero.eyebrowSub'] === legacy.sub) {
+            mergedUi['hero.eyebrowSub'] = base.locales[lang].ui['hero.eyebrowSub'];
+          }
+        }
         const mergedLocale = {
           ...base.locales[lang],
           ...incoming.locales[lang],
-          ui: {
-            ...base.locales[lang].ui,
-            ...(incoming.locales[lang].ui || {})
-          }
+          ui: mergedUi
         };
         // Preserve saved plates list verbatim (including empty array if user deleted demo photos)
         const sourcePlates = Array.isArray(incoming.locales[lang].plates)
@@ -1430,6 +1448,11 @@
     return canEditCurrentLanguageSections() || role === 'user1';
   }
 
+  function canEditBooks() {
+    const { role } = getSessionAuth();
+    return canEditCurrentLanguageSections() || role === 'user1';
+  }
+
   function canEditPoems() {
     return isLoggedIn();
   }
@@ -1437,7 +1460,7 @@
   function canEditElement(el) {
     const { role } = getSessionAuth();
     if (canEditCurrentLanguageSections()) return true;
-    if (role === 'user1') return Boolean(el.closest('#learn'));
+    if (role === 'user1') return Boolean(el.closest('#learn') || el.closest('#books'));
     return false;
   }
 
@@ -2495,9 +2518,9 @@
 
         card.append(cover, meta, review, saveBtn);
 
-        if (canEditCurrentLanguageSections()) {
+        if (canEditBooks()) {
           const adminBar = document.createElement('div');
-          adminBar.className = 'admin-card-actions admin-only';
+          adminBar.className = 'admin-card-actions admin-only editor-books-only';
 
           const eBtn = document.createElement('button');
           eBtn.type = 'button';
@@ -3024,9 +3047,9 @@
           }
         }
 
-        if (canEditCurrentLanguageSections()) {
+        if (canEditBooks()) {
           const adminBar = document.createElement('div');
-          adminBar.className = 'admin-card-actions admin-only';
+          adminBar.className = 'admin-card-actions admin-only editor-books-only';
 
           const eBtn = document.createElement('button');
           eBtn.type = 'button';
@@ -3472,9 +3495,9 @@
         caption.append(title, loc);
         figure.append(frame, caption);
 
-        if (canEditCurrentLanguageSections()) {
+        if (canEditBooks()) {
           const adminBar = document.createElement('div');
-          adminBar.className = 'admin-card-actions admin-only';
+          adminBar.className = 'admin-card-actions admin-only editor-books-only';
           adminBar.style.padding = '0.55rem 1.15rem 0.9rem';
           adminBar.style.marginTop = '0';
 
@@ -3656,7 +3679,7 @@
       if (currentRole === 'admin') {
         roleBadge.innerHTML = `Edit Mode Active (<strong id="admin-lang-badge">${currentLang}</strong>)`;
       } else if (currentRole === 'user1') {
-        roleBadge.innerHTML = `Editor Mode: user1 (Section 02: പഠനകേന്ദ്രവും പദോല്പത്തിയും only) · <strong id="admin-lang-badge">${currentLang}</strong>`;
+        roleBadge.innerHTML = `Editor Mode: user1 (Sections 02 &amp; 03) · <strong id="admin-lang-badge">${currentLang}</strong>`;
       } else if (currentRole === 'sreegovind') {
         roleBadge.textContent = 'Editor Mode: Sreegovind (Hindi only)';
         setSaveStatus(currentLang === 'hi' ? 'Editing hi' : 'Read-only (switch to Hindi to edit)');
