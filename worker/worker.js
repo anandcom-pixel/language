@@ -184,6 +184,30 @@ async function listPoems(db) {
   return (result.results || []).map(normalizePoemRow);
 }
 
+function mergePoemsPreservingExisting(existingList = [], incomingList = [], isUserFlag = true) {
+  const existingById = new Map((existingList || []).map((p) => [p.id, p]));
+  const mergedMap = new Map();
+
+  (incomingList || []).forEach((inc) => {
+    if (!inc || !inc.id) return;
+    const prev = existingById.get(inc.id);
+    mergedMap.set(inc.id, {
+      ...inc,
+      ...(isUserFlag ? { isUser: true } : {}),
+      featured: prev ? Boolean(prev.featured) : false,
+      approved: prev ? prev.approved !== false : true
+    });
+  });
+
+  (existingList || []).forEach((prev) => {
+    if (prev && prev.id && !mergedMap.has(prev.id)) {
+      mergedMap.set(prev.id, prev);
+    }
+  });
+
+  return Array.from(mergedMap.values());
+}
+
 function applyScopedMerge(role, existingData, incomingData) {
   if (role === 'admin') {
     return incomingData;
@@ -199,30 +223,9 @@ function applyScopedMerge(role, existingData, incomingData) {
     delete base.logo;
   }
 
-  // Restricted editors are explicitly permitted to submit/edit userPoems without dropping existing ones
+  // Restricted editors can submit/edit userPoems but cannot delete existing ones
   if (Array.isArray(incomingData.userPoems)) {
-    const existingList = Array.isArray(base.userPoems) ? base.userPoems : [];
-    const existingById = new Map(existingList.map((p) => [p.id, p]));
-    const mergedMap = new Map();
-
-    incomingData.userPoems.forEach((inc) => {
-      if (!inc || !inc.id) return;
-      const prev = existingById.get(inc.id);
-      mergedMap.set(inc.id, {
-        ...inc,
-        isUser: true,
-        featured: prev ? Boolean(prev.featured) : false,
-        approved: prev ? prev.approved !== false : true
-      });
-    });
-
-    existingList.forEach((prev) => {
-      if (prev && prev.id && !mergedMap.has(prev.id)) {
-        mergedMap.set(prev.id, prev);
-      }
-    });
-
-    base.userPoems = Array.from(mergedMap.values());
+    base.userPoems = mergePoemsPreservingExisting(base.userPoems, incomingData.userPoems, true);
   }
 
   if (role === 'user1') {
@@ -248,17 +251,33 @@ function applyScopedMerge(role, existingData, incomingData) {
   }
 
   if (role === 'sreegovind') {
-    // sreegovind can ONLY update Hindi ('hi') content and poems
+    // sreegovind can ONLY update Hindi ('hi') content and poems (cannot delete existing starterPoems)
     if (incomingData.locales && incomingData.locales.hi) {
-      base.locales.hi = incomingData.locales.hi;
+      const prevStarter = (base.locales.hi && base.locales.hi.starterPoems) || [];
+      base.locales.hi = {
+        ...incomingData.locales.hi,
+        starterPoems: mergePoemsPreservingExisting(
+          prevStarter,
+          incomingData.locales.hi.starterPoems,
+          false
+        )
+      };
     }
     return base;
   }
 
   if (role === 'gayathri') {
-    // gayathri can ONLY update English ('en') content and poems
+    // gayathri can ONLY update English ('en') content and poems (cannot delete existing starterPoems)
     if (incomingData.locales && incomingData.locales.en) {
-      base.locales.en = incomingData.locales.en;
+      const prevStarter = (base.locales.en && base.locales.en.starterPoems) || [];
+      base.locales.en = {
+        ...incomingData.locales.en,
+        starterPoems: mergePoemsPreservingExisting(
+          prevStarter,
+          incomingData.locales.en.starterPoems,
+          false
+        )
+      };
     }
     return base;
   }

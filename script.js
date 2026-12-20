@@ -2554,19 +2554,6 @@
         authorEl.textContent = `— ${poem.author}`;
         footer.appendChild(authorEl);
 
-        if (source === 'user' && !canEditPoems()) {
-          const removeBtn = document.createElement('button');
-          removeBtn.type = 'button';
-          removeBtn.className = 'poem-remove-btn';
-          removeBtn.textContent = t('poems.removeBtn');
-          removeBtn.addEventListener('click', () => {
-            siteData.userPoems.splice(idx, 1);
-            persistSiteData('Poem removed');
-            renderWall();
-          });
-          footer.appendChild(removeBtn);
-        }
-
         card.append(top, footer);
 
         const allowCardEdit = source === 'user' ? canEditPoems() : canEditCurrentLanguageSections();
