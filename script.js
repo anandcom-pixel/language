@@ -1143,33 +1143,81 @@
   /* --------------------------------------------------------------------------
      Image Upload / Optimization Helper (for Photo Gallery & Book Covers)
      -------------------------------------------------------------------------- */
+  function getPlateImageSrc(meta) {
+    if (!meta || typeof meta !== 'object') return '';
+    return String(meta.imageUrl || meta.image || meta.src || meta.url || meta.dataUrl || '').trim();
+  }
+
+  function normalizePlateItem(meta) {
+    return {
+      title: String((meta && meta.title) || '').trim(),
+      location: String((meta && meta.location) || '').trim(),
+      tag: String((meta && meta.tag) || 'Archive').trim() || 'Archive',
+      imageUrl: getPlateImageSrc(meta),
+      desc: String((meta && meta.desc) || '').trim(),
+      wide: Boolean(meta && meta.wide)
+    };
+  }
+
+  function compressImageToCanvasDataUrl(img, maxDim, quality) {
+    let width = img.naturalWidth || img.width;
+    let height = img.naturalHeight || img.height;
+    if (!width || !height) {
+      throw new Error('Invalid image dimensions');
+    }
+
+    if (width > maxDim || height > maxDim) {
+      const ratio = Math.min(maxDim / width, maxDim / height);
+      width = Math.max(1, Math.round(width * ratio));
+      height = Math.max(1, Math.round(height * ratio));
+    }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      throw new Error('Canvas 2D context unavailable');
+    }
+
+    // Paint white background first so transparent PNG/WebP images export cleanly to JPEG
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, width, height);
+    ctx.drawImage(img, 0, 0, width, height);
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
   function readImageFileAsDataUrl(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onerror = () => reject(new Error('Failed to read image file'));
       reader.onload = () => {
         const rawDataUrl = String(reader.result || '');
-        if (file.size <= 450000) {
+        if (!rawDataUrl) {
+          reject(new Error('Empty image file'));
+          return;
+        }
+        if (file.type === 'image/svg+xml' && rawDataUrl.length <= 200000) {
           resolve(rawDataUrl);
           return;
         }
+
         const img = new Image();
         img.onload = () => {
-          const maxDim = 1400;
-          let { width, height } = img;
-          if (width > maxDim || height > maxDim) {
-            const ratio = Math.min(maxDim / width, maxDim / height);
-            width = Math.round(width * ratio);
-            height = Math.round(height * ratio);
+          try {
+            let compressed = compressImageToCanvasDataUrl(img, 1200, 0.75);
+            if (compressed.length > 260000) {
+              compressed = compressImageToCanvasDataUrl(img, 960, 0.65);
+            }
+            if (compressed.length > 360000) {
+              compressed = compressImageToCanvasDataUrl(img, 800, 0.55);
+            }
+            resolve(compressed);
+          } catch (err) {
+            reject(err);
           }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.85));
         };
-        img.onerror = () => resolve(rawDataUrl);
+        img.onerror = () => reject(new Error('Unsupported or unreadable image format. Please use JPG, PNG, or WebP.'));
         img.src = rawDataUrl;
       };
       reader.readAsDataURL(file);
@@ -1230,7 +1278,7 @@
 
     VALID_LANGS.forEach((lang) => {
       if (incoming.locales[lang]) {
-        base.locales[lang] = {
+        const mergedLocale = {
           ...base.locales[lang],
           ...incoming.locales[lang],
           ui: {
@@ -1238,6 +1286,10 @@
             ...(incoming.locales[lang].ui || {})
           }
         };
+        if (Array.isArray(mergedLocale.plates)) {
+          mergedLocale.plates = mergedLocale.plates.map(normalizePlateItem);
+        }
+        base.locales[lang] = mergedLocale;
       }
     });
 
@@ -1631,7 +1683,7 @@
         method: 'POST',
         headers,
         body: JSON.stringify(payload)
-      });
+      }, 15000);
 
       if (!res.ok) {
         const errMsg = await readErrorMessage(res);
@@ -1644,7 +1696,7 @@
         });
         setSaveStatus(diag);
         if (showFeedback) showToast(diag, 'offline');
-        return { ok: false, status: res.status, error: errMsg };
+        return { ok: false, status: res.status, error: diag };
       }
 
       const json = await res.json();
@@ -1658,7 +1710,7 @@
         });
         setSaveStatus(diag);
         if (showFeedback) showToast(diag, 'offline');
-        return { ok: false, status: res.status, error: errMsg };
+        return { ok: false, status: res.status, error: diag };
       }
 
       if (json.data && json.data.locales) {
@@ -1667,6 +1719,7 @@
         writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
       }
 
+      refreshGallery();
       setSaveStatus('Saved to cloud database');
       if (showFeedback) showToast('Saved to cloud database', 'cloud');
       return { ok: true, data: json.data || siteData };
@@ -1682,17 +1735,19 @@
       });
       setSaveStatus(diag);
       if (showFeedback) showToast(diag, 'offline');
-      return { ok: false, offline: true, error: reason };
+      return { ok: false, offline: true, error: diag };
     }
   }
 
-  function persistSiteData(msg = 'Saved locally') {
+  async function persistSiteData(msg = 'Saved locally') {
     writeStorage(STORAGE_KEYS.siteData, siteData);
     writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
-    setSaveStatus(msg);
-    if (isLoggedIn()) {
-      saveToCloud({ showFeedback: true });
+    if (!isLoggedIn()) {
+      setSaveStatus(msg);
+      return { ok: true, localOnly: true };
     }
+    setSaveStatus('Saving to cloud database...');
+    return await saveToCloud({ showFeedback: true });
   }
 
   /* --------------------------------------------------------------------------
@@ -1714,10 +1769,19 @@
     const kickerEl = document.getElementById('admin-item-kicker');
     const titleEl = document.getElementById('admin-item-title');
     const fieldsEl = document.getElementById('admin-item-fields');
+    const itemFormEl = document.getElementById('admin-item-form');
+    const itemErrorEl = document.getElementById('admin-item-error');
+    const submitBtnEl = document.getElementById('admin-item-submit-btn');
 
     kickerEl.textContent = kicker;
     titleEl.textContent = title;
     fieldsEl.innerHTML = '';
+    if (itemErrorEl) itemErrorEl.textContent = '';
+    if (itemFormEl) itemFormEl.dataset.imageProcessing = 'false';
+    if (submitBtnEl) {
+      submitBtnEl.disabled = false;
+      submitBtnEl.textContent = 'Apply Changes';
+    }
 
     fields.forEach((f) => {
       const wrap = document.createElement('div');
@@ -1792,13 +1856,25 @@
         fileInput.addEventListener('change', async (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
-          preview.textContent = 'Loading photo...';
+          if (itemErrorEl) itemErrorEl.textContent = '';
+          if (itemFormEl) itemFormEl.dataset.imageProcessing = 'true';
+          if (submitBtnEl) {
+            submitBtnEl.disabled = true;
+            submitBtnEl.textContent = 'Compressing photo...';
+          }
+          preview.textContent = 'Compressing photo...';
           try {
             const dataUrl = await readImageFileAsDataUrl(file);
             urlInput.value = dataUrl;
             syncPreview();
-          } catch {
-            preview.textContent = 'Could not load image file.';
+          } catch (err) {
+            preview.textContent = (err && err.message) || 'Could not load image file.';
+          } finally {
+            if (itemFormEl) itemFormEl.dataset.imageProcessing = 'false';
+            if (submitBtnEl) {
+              submitBtnEl.disabled = false;
+              submitBtnEl.textContent = 'Apply Changes';
+            }
           }
         });
 
@@ -1847,10 +1923,27 @@
     });
 
     activeModalSubmit = async (values) => {
-      await onSubmit(values);
-      if (!skipSiteSave) {
-        persistSiteData('Updated & Saved');
+      const beforeData = skipSiteSave ? null : deepClone(siteData);
+      const submitResult = await onSubmit(values);
+      if (submitResult && submitResult.ok === false) {
+        return submitResult;
       }
+      if (!skipSiteSave) {
+        const saveRes = await persistSiteData('Updated & Saved');
+        if (isLoggedIn() && (!saveRes || !saveRes.ok)) {
+          if (beforeData) {
+            siteData = beforeData;
+            writeStorage(STORAGE_KEYS.siteData, siteData);
+            writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
+            applyLanguage(currentLang);
+          }
+          return {
+            ok: false,
+            error: (saveRes && saveRes.error) || 'Failed to save changes to cloud database.'
+          };
+        }
+      }
+      return { ok: true };
     };
 
     openModal('admin-item-modal');
@@ -3288,12 +3381,13 @@
 
     function renderPlateVisual(container, meta) {
       container.innerHTML = '';
-      if (meta.imageUrl) {
+      const imgSrc = getPlateImageSrc(meta);
+      if (imgSrc) {
         const img = document.createElement('img');
-        img.src = meta.imageUrl;
-        img.alt = meta.title;
-        img.loading = 'lazy';
+        img.alt = meta.title || 'Gallery photo';
+        img.decoding = 'async';
         img.onerror = () => renderEmptyFrame(container, meta);
+        img.src = imgSrc;
         container.appendChild(img);
       } else {
         renderEmptyFrame(container, meta);
@@ -3370,9 +3464,10 @@
               kicker: `Photo Gallery (${currentLang})`,
               title: 'Edit Gallery Photo',
               fields: photoFields,
-              initialValues: meta,
+              initialValues: { ...meta, imageUrl: getPlateImageSrc(meta) },
               onSubmit: (vals) => {
-                plates[idx] = { ...meta, ...vals };
+                const currentPlates = getLocaleData().plates;
+                currentPlates[idx] = normalizePlateItem({ ...meta, ...vals });
                 renderGrid();
               }
             });
@@ -3382,11 +3477,17 @@
           dBtn.type = 'button';
           dBtn.className = 'admin-btn admin-btn-danger';
           dBtn.textContent = 'Delete';
-          dBtn.addEventListener('click', (e) => {
+          dBtn.addEventListener('click', async (e) => {
             e.stopPropagation();
             if (!confirm('Delete this gallery entry?')) return;
-            plates.splice(idx, 1);
-            persistSiteData('Photo deleted');
+            const prevPlates = deepClone(getLocaleData().plates);
+            getLocaleData().plates.splice(idx, 1);
+            renderGrid();
+            const res = await persistSiteData('Photo deleted');
+            if (isLoggedIn() && (!res || !res.ok)) {
+              getLocaleData().plates = prevPlates;
+              writeStorage(STORAGE_KEYS.siteData, siteData);
+            }
             renderGrid();
           });
 
@@ -3417,7 +3518,7 @@
         fields: photoFields,
         initialValues: { tag: 'Archive', wide: false },
         onSubmit: (vals) => {
-          getLocaleData().plates.push(vals);
+          getLocaleData().plates.push(normalizePlateItem(vals));
           renderGrid();
         }
       });
@@ -3705,16 +3806,47 @@
       e.preventDefault();
       if (!activeModalSubmit) return;
 
+      const itemErrorEl = document.getElementById('admin-item-error');
+      const submitBtnEl = document.getElementById('admin-item-submit-btn');
+
+      if (itemForm.dataset.imageProcessing === 'true') {
+        if (itemErrorEl) itemErrorEl.textContent = 'Please wait for the photo to finish compressing.';
+        return;
+      }
+
+      if (itemErrorEl) itemErrorEl.textContent = '';
+
       const values = {};
       Array.from(itemForm.elements).forEach((el) => {
         if (!el.name) return;
         values[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
       });
 
-      const handler = activeModalSubmit;
-      activeModalSubmit = null;
-      closeModal('admin-item-modal');
-      await handler(values);
+      if (submitBtnEl) {
+        submitBtnEl.disabled = true;
+        submitBtnEl.textContent = 'Saving...';
+      }
+
+      try {
+        const result = await activeModalSubmit(values);
+        if (result && result.ok === false) {
+          if (itemErrorEl) {
+            itemErrorEl.textContent = result.error || 'Could not save changes to cloud database.';
+          }
+          return;
+        }
+        activeModalSubmit = null;
+        closeModal('admin-item-modal');
+      } catch (err) {
+        if (itemErrorEl) {
+          itemErrorEl.textContent = (err && err.message) || 'Could not save changes.';
+        }
+      } finally {
+        if (submitBtnEl) {
+          submitBtnEl.disabled = false;
+          submitBtnEl.textContent = 'Apply Changes';
+        }
+      }
     });
 
     saveBtn.addEventListener('click', async () => {

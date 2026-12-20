@@ -1623,6 +1623,8 @@ textarea {
 .lightbox-art {
   aspect-ratio: 4 / 3;
   background: var(--surface-muted);
+  overflow: hidden;
+  max-height: 520px;
 }
 .lightbox-art svg {
   width: 100%;

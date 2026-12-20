@@ -569,6 +569,14 @@ export default {
           return jsonResponse({ ok: false, error: 'Forbidden.' }, 403);
         }
 
+        const serializedData = JSON.stringify(mergedData);
+        if (serializedData.length > 950000) {
+          return jsonResponse({
+            ok: false,
+            error: `Site data too large (${Math.round(serializedData.length / 1024)} KB) for D1 row limit. Please use smaller compressed images or external image URLs.`
+          }, 413);
+        }
+
         const now = new Date().toISOString();
         await env.DB.prepare(
           `INSERT INTO site_data (id, data_json, updated_at, updated_by)
@@ -578,7 +586,7 @@ export default {
              updated_at = excluded.updated_at,
              updated_by = excluded.updated_by`
         )
-          .bind('main', JSON.stringify(mergedData), now, authRole)
+          .bind('main', serializedData, now, authRole)
           .run();
 
         return jsonResponse({
