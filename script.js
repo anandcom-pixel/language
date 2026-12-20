@@ -1438,7 +1438,7 @@
 
     const endpoint = `${base}/api/data`;
     try {
-      const res = await fetchWithTimeout(endpoint, { method: 'GET' });
+      const res = await fetchWithTimeout(endpoint, { method: 'GET', cache: 'no-store' });
       if (!res.ok) {
         const errMsg = await readErrorMessage(res);
         console.error('[MaFolio /api/data failed]', {
@@ -1484,7 +1484,7 @@
     const base = getApiBase();
     if (!base || isPlaceholderApiBase()) return false;
     try {
-      const res = await fetchWithTimeout(`${base}/api/poems`, { method: 'GET' });
+      const res = await fetchWithTimeout(`${base}/api/poems`, { method: 'GET', cache: 'no-store' });
       if (!res.ok) return false;
       const json = await res.json();
       if (json && json.ok && Array.isArray(json.poems)) {
@@ -1608,7 +1608,9 @@
   }
 
   async function saveToCloud({ reset = false, showFeedback = true } = {}) {
-    if (!isLoggedIn()) return false;
+    if (!isLoggedIn()) {
+      return { ok: false, status: 401, error: 'Authentication required. Please sign in.' };
+    }
 
     const base = getApiBase();
     if (isPlaceholderApiBase()) {
@@ -1616,7 +1618,7 @@
       console.error(`[MaFolio /api/save] ${diag}`);
       setSaveStatus(diag);
       if (showFeedback) showToast(diag, 'offline');
-      return false;
+      return { ok: false, offline: true, error: diag };
     }
 
     const { headers, payload } = buildAuthHeadersAndCreds(
@@ -1642,7 +1644,7 @@
         });
         setSaveStatus(diag);
         if (showFeedback) showToast(diag, 'offline');
-        return false;
+        return { ok: false, status: res.status, error: errMsg };
       }
 
       const json = await res.json();
@@ -1656,7 +1658,7 @@
         });
         setSaveStatus(diag);
         if (showFeedback) showToast(diag, 'offline');
-        return false;
+        return { ok: false, status: res.status, error: errMsg };
       }
 
       if (json.data && json.data.locales) {
@@ -1667,7 +1669,7 @@
 
       setSaveStatus('Saved to cloud database');
       if (showFeedback) showToast('Saved to cloud database', 'cloud');
-      return true;
+      return { ok: true, data: json.data || siteData };
     } catch (err) {
       const reason = err && err.name === 'AbortError'
         ? 'Request timed out (check Worker URL)'
@@ -1680,7 +1682,7 @@
       });
       setSaveStatus(diag);
       if (showFeedback) showToast(diag, 'offline');
-      return false;
+      return { ok: false, offline: true, error: reason };
     }
   }
 
@@ -2567,7 +2569,8 @@
 
         card.append(top, footer);
 
-        if (canEditPoems()) {
+        const allowCardEdit = source === 'user' ? canEditPoems() : canEditCurrentLanguageSections();
+        if (allowCardEdit || isFullAdmin()) {
           const adminBar = document.createElement('div');
           adminBar.className = 'admin-card-actions admin-only poem-editor-only';
           const targetArr = source === 'user' ? siteData.userPoems : getLocaleData().starterPoems;
@@ -2595,60 +2598,49 @@
             adminBar.append(featBtn, appBtn);
           }
 
-          const eBtn = document.createElement('button');
-          eBtn.type = 'button';
-          eBtn.className = 'admin-btn';
-          eBtn.textContent = 'Edit';
-          eBtn.addEventListener('click', () => {
-            openItemEditor({
-              kicker: 'Poem Showcase',
-              title: 'Edit Poem',
-              fields: isFullAdmin() ? poemAdminFields : poemEditorFields,
-              initialValues: { approved: isApproved, featured: Boolean(poem.featured), ...poem },
-              skipSiteSave: true,
-              onSubmit: async (vals) => {
-                const updatedPayload = {
-                  ...targetArr[idx],
-                  title: vals.title,
-                  author: vals.author,
-                  language: vals.language,
-                  body: vals.body,
-                  featured: isFullAdmin() ? Boolean(vals.featured) : Boolean(poem.featured),
-                  approved: isFullAdmin() ? Boolean(vals.approved) : isApproved
-                };
+          if (allowCardEdit) {
+            const eBtn = document.createElement('button');
+            eBtn.type = 'button';
+            eBtn.className = 'admin-btn';
+            eBtn.textContent = 'Edit';
+            eBtn.addEventListener('click', () => {
+              openItemEditor({
+                kicker: 'Poem Showcase',
+                title: 'Edit Poem',
+                fields: isFullAdmin() ? poemAdminFields : poemEditorFields,
+                initialValues: { approved: isApproved, featured: Boolean(poem.featured), ...poem },
+                skipSiteSave: true,
+                onSubmit: async (vals) => {
+                  const prevItem = deepClone(targetArr[idx]);
+                  const updatedPayload = {
+                    ...targetArr[idx],
+                    title: vals.title,
+                    author: vals.author,
+                    language: vals.language,
+                    body: vals.body,
+                    featured: isFullAdmin() ? Boolean(vals.featured) : Boolean(poem.featured),
+                    approved: isFullAdmin() ? Boolean(vals.approved) : isApproved
+                  };
 
-                const result = await editPoemInD1(poem.id, updatedPayload);
-                if (result.ok) {
-                  if (source === 'starter') {
-                    targetArr[idx] = { ...targetArr[idx], ...updatedPayload };
-                    writeStorage(STORAGE_KEYS.siteData, siteData);
-                  }
-                  showToast('Poem updated in cloud database', 'cloud');
-                  setSaveStatus('Poem saved to cloud database');
-                  showPoemFeedback('Poem updated and synced to cloud database.', false);
-                  renderWall();
-                } else if (result.status === 401 || result.status === 403) {
-                  const errText = `Permission denied (${result.status}): ${result.error}`;
-                  showToast(errText, 'offline');
-                  setSaveStatus(errText);
-                  showPoemFeedback(errText, true);
-                } else if (!result.offline) {
-                  const errText = `Save failed (${result.status || 'Error'}): ${result.error}`;
-                  showToast(errText, 'offline');
-                  setSaveStatus(errText);
-                  showPoemFeedback(errText, true);
-                } else {
                   targetArr[idx] = updatedPayload;
-                  writeStorage(STORAGE_KEYS.siteData, siteData);
-                  writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
-                  showToast('Saved locally (offline)', 'offline');
-                  setSaveStatus('Saved locally (offline)');
-                  renderWall();
+                  const result = await saveToCloud({ showFeedback: true });
+
+                  if (result.ok) {
+                    showPoemFeedback('Poem updated and saved to cloud database.', false);
+                    renderWall();
+                  } else {
+                    targetArr[idx] = prevItem;
+                    const errText = result.status
+                      ? `Save Error ${result.status}: ${result.error}`
+                      : `Network/CORS Error: ${result.error}`;
+                    showPoemFeedback(errText, true);
+                    renderWall();
+                  }
                 }
-              }
+              });
             });
-          });
-          adminBar.appendChild(eBtn);
+            adminBar.appendChild(eBtn);
+          }
 
           if (isFullAdmin()) {
             const dBtn = document.createElement('button');
@@ -2726,25 +2718,38 @@
       };
 
       showPoemFeedback('Publishing poem...', false);
-      const result = await submitPoemToD1(newPoem);
 
+      if (isLoggedIn()) {
+        const prevUserPoems = deepClone(siteData.userPoems);
+        siteData.userPoems.unshift(newPoem);
+        const result = await saveToCloud({ showFeedback: true });
+
+        if (result.ok) {
+          form.reset();
+          charCount.textContent = '0 / 1200';
+          showPoemFeedback(t('poems.successMsg'), false);
+          renderWall();
+        } else {
+          siteData.userPoems = prevUserPoems;
+          const errText = result.status
+            ? `Unable to publish (${result.status}): ${result.error}`
+            : `Unable to publish (Network/CORS): ${result.error}`;
+          showPoemFeedback(errText, true);
+        }
+        return;
+      }
+
+      const result = await submitPoemToD1(newPoem);
       if (result.ok) {
         form.reset();
         charCount.textContent = '0 / 1200';
         showPoemFeedback(t('poems.successMsg'), false);
         showToast('Saved to cloud database', 'cloud');
-        setSaveStatus('Poem saved to cloud database');
         renderWall();
-      } else if (result.status === 401 || result.status === 403) {
-        const errText = `Unable to publish (${result.status}): ${result.error}`;
-        showPoemFeedback(errText, true);
-        showToast(errText, 'offline');
-        setSaveStatus(errText);
       } else if (!result.offline) {
-        const errText = `Cloud save failed (${result.status || 'Error'}): ${result.error}`;
+        const errText = `Unable to publish (${result.status || 'Error'}): ${result.error}`;
         showPoemFeedback(errText, true);
         showToast(errText, 'offline');
-        setSaveStatus(errText);
       } else {
         siteData.userPoems.unshift(newPoem);
         writeStorage(STORAGE_KEYS.siteData, siteData);
@@ -2776,26 +2781,19 @@
             featured: isFullAdmin() ? Boolean(vals.featured) : false,
             approved: isFullAdmin() ? vals.approved !== false : true
           };
-          const result = await submitPoemToD1(newPoem);
+          const prevUserPoems = deepClone(siteData.userPoems);
+          siteData.userPoems.unshift(newPoem);
+          const result = await saveToCloud({ showFeedback: true });
+
           if (result.ok) {
-            showToast('Poem saved to cloud database', 'cloud');
-            setSaveStatus('Poem saved to cloud database');
+            showPoemFeedback(t('poems.successMsg'), false);
             renderWall();
-          } else if (result.status === 401 || result.status === 403) {
-            const errText = `Permission denied (${result.status}): ${result.error}`;
-            showToast(errText, 'offline');
-            setSaveStatus(errText);
-            showPoemFeedback(errText, true);
-          } else if (!result.offline) {
-            const errText = `Save failed (${result.status || 'Error'}): ${result.error}`;
-            showToast(errText, 'offline');
-            setSaveStatus(errText);
-            showPoemFeedback(errText, true);
           } else {
-            siteData.userPoems.unshift(newPoem);
-            writeStorage(STORAGE_KEYS.siteData, siteData);
-            writeStorage(STORAGE_KEYS.legacyPoems, siteData.userPoems);
-            showToast('Saved locally (offline)', 'offline');
+            siteData.userPoems = prevUserPoems;
+            const errText = result.status
+              ? `Unable to publish (${result.status}): ${result.error}`
+              : `Unable to publish (Network/CORS): ${result.error}`;
+            showPoemFeedback(errText, true);
             renderWall();
           }
         }

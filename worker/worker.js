@@ -34,6 +34,8 @@ function jsonResponse(payload, status = 200) {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store, no-cache, must-revalidate',
+      Pragma: 'no-cache',
       ...CORS_HEADERS
     }
   });
@@ -197,9 +199,30 @@ function applyScopedMerge(role, existingData, incomingData) {
     delete base.logo;
   }
 
-  // Restricted editors are explicitly permitted to submit/edit userPoems
+  // Restricted editors are explicitly permitted to submit/edit userPoems without dropping existing ones
   if (Array.isArray(incomingData.userPoems)) {
-    base.userPoems = incomingData.userPoems;
+    const existingList = Array.isArray(base.userPoems) ? base.userPoems : [];
+    const existingById = new Map(existingList.map((p) => [p.id, p]));
+    const mergedMap = new Map();
+
+    incomingData.userPoems.forEach((inc) => {
+      if (!inc || !inc.id) return;
+      const prev = existingById.get(inc.id);
+      mergedMap.set(inc.id, {
+        ...inc,
+        isUser: true,
+        featured: prev ? Boolean(prev.featured) : false,
+        approved: prev ? prev.approved !== false : true
+      });
+    });
+
+    existingList.forEach((prev) => {
+      if (prev && prev.id && !mergedMap.has(prev.id)) {
+        mergedMap.set(prev.id, prev);
+      }
+    });
+
+    base.userPoems = Array.from(mergedMap.values());
   }
 
   if (role === 'user1') {
