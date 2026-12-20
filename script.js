@@ -254,12 +254,12 @@
         { quote: '“ഓരോ ഭാഷയും ജീവിതത്തെ കാണാനുള്ള ഓരോ ജാലകമാണ്.”', author: 'ഫ്രാങ്ക് സ്മിത്ത്', book: 'അദൃശ്യ നഗരങ്ങൾ · ഇറ്റാലോ കാൽവിനോ' }
       ],
       plates: [
-        { title: 'ശാന്തമായ വായനാ കമാനം', location: 'അലക്സാണ്ട്രിയ പഠനമുറി', tag: 'വാസ്തുവിദ്യ', desc: 'വലിയ ലൈബ്രറി കമാനങ്ങളിലൂടെയും പുസ്തകത്തട്ടുകളിലൂടെയും കടന്നുവരുന്ന ഉച്ചവെയിൽ.', wide: true, imageUrl: '' },
-        { title: 'മഷിക്കൂടും ഈറ്റപ്പേനയും', location: 'കാലിഗ്രഫി മേശ', tag: 'കല', desc: 'കൈകൊണ്ട് ചെത്തിയെടുത്ത മുളന്തൂലികയും കറുത്ത മഷിക്കൂടും.', wide: false, imageUrl: '' },
-        { title: 'ചലിക്കുന്ന ലോഹ അച്ചുകൾ', location: 'മൈൻസ് പ്രസ്സ്', tag: 'അച്ചടി', desc: 'മഷി പുരട്ടാൻ തയ്യാറാക്കി വച്ചിരിക്കുന്ന അച്ചടി ബ്ലോക്കുകൾ.', wide: false, imageUrl: '' },
-        { title: 'ക്യോട്ടോയിലെ മഴക്കാല പുസ്തകശാല', location: 'തെരമാച്ചി തെരുവ്', tag: 'സംസ്കാരം', desc: 'ശാന്തമായ സന്ധ്യയിൽ പുസ്തകത്തട്ടുകൾക്ക് വെളിച്ചമേകുന്ന കടലാസ് റാന്തൽ.', wide: true, imageUrl: '' },
-        { title: 'പ്രഭാതവെളിച്ചവും തുറന്ന പുസ്തകവും', location: 'വായനാമേശ', tag: 'ശീലം', desc: 'പെൻസിൽ കുറിപ്പുകളുള്ള ഒരു കവിതാസമാഹാരവും ചൂടുള്ള കാപ്പിക്കപ്പും.', wide: true, imageUrl: '' },
-        { title: 'ഈജിയൻ ശിലാലിഖിതം', location: 'ലിഖിത ശേഖരം', tag: 'ചരിത്രം', desc: 'ചുണ്ണാമ്പുകല്ലിൽ കൊത്തിയെടുത്ത പുരാതന ഗ്രീക്ക് അക്ഷരങ്ങൾ.', wide: false, imageUrl: '' }
+        { id: 'photo-ml-1', title: 'ശാന്തമായ വായനാ കമാനം', location: 'അലക്സാണ്ട്രിയ പഠനമുറി', tag: 'വാസ്തുവിദ്യ', desc: 'വലിയ ലൈബ്രറി കമാനങ്ങളിലൂടെയും പുസ്തകത്തട്ടുകളിലൂടെയും കടന്നുവരുന്ന ഉച്ചവെയിൽ.', wide: true, imageUrl: '' },
+        { id: 'photo-ml-2', title: 'മഷിക്കൂടും ഈറ്റപ്പേനയും', location: 'കാലിഗ്രഫി മേശ', tag: 'കല', desc: 'കൈകൊണ്ട് ചെത്തിയെടുത്ത മുളന്തൂലികയും കറുത്ത മഷിക്കൂടും.', wide: false, imageUrl: '' },
+        { id: 'photo-ml-3', title: 'ചലിക്കുന്ന ലോഹ അച്ചുകൾ', location: 'മൈൻസ് പ്രസ്സ്', tag: 'അച്ചടി', desc: 'മഷി പുരട്ടാൻ തയ്യാറാക്കി വച്ചിരിക്കുന്ന അച്ചടി ബ്ലോക്കുകൾ.', wide: false, imageUrl: '' },
+        { id: 'photo-ml-4', title: 'ക്യോട്ടോയിലെ മഴക്കാല പുസ്തകശാല', location: 'തെരമാച്ചി തെരുവ്', tag: 'സംസ്കാരം', desc: 'ശാന്തമായ സന്ധ്യയിൽ പുസ്തകത്തട്ടുകൾക്ക് വെളിച്ചമേകുന്ന കടലാസ് റാന്തൽ.', wide: true, imageUrl: '' },
+        { id: 'photo-ml-5', title: 'പ്രഭാതവെളിച്ചവും തുറന്ന പുസ്തകവും', location: 'വായനാമേശ', tag: 'ശീലം', desc: 'പെൻസിൽ കുറിപ്പുകളുള്ള ഒരു കവിതാസമാഹാരവും ചൂടുള്ള കാപ്പിക്കപ്പും.', wide: true, imageUrl: '' },
+        { id: 'photo-ml-6', title: 'ഈജിയൻ ശിലാലിഖിതം', location: 'ലിഖിത ശേഖരം', tag: 'ചരിത്രം', desc: 'ചുണ്ണാമ്പുകല്ലിൽ കൊത്തിയെടുത്ത പുരാതന ഗ്രീക്ക് അക്ഷരങ്ങൾ.', wide: false, imageUrl: '' }
       ]
     },
 
@@ -473,12 +473,12 @@
         { quote: '“हर भाषा दुनिया को देखने का एक नया झरोखा है।”', author: 'फ़्रैंक स्मिथ', book: 'अदृश्य शहर · इतालो काल्विनो' }
       ],
       plates: [
-        { title: 'शांत पठन मेहराब', location: 'अलेक्ज़ान्द्रिया कक्ष', tag: 'वास्तुकला', desc: 'ऊँची मेहराबों और पुस्तकों की अलमारियों पर पड़ती दोपहर की सुनहरी धूप।', wide: true, imageUrl: '' },
-        { title: 'दावात और सरकंडे की कलम', location: 'सुलेख मेज़', tag: 'शिल्प', desc: 'हाथ से तराशी गई बांस की कलम और स्लेट की दावात।', wide: false, imageUrl: '' },
-        { title: 'चल धातु टाइप', location: 'मोंज़ मुद्रणालय', tag: 'मुद्रण', desc: 'ताज़ी स्याही की प्रतीक्षा में सजे सीसे के अक्षर ब्लॉक।', wide: false, imageUrl: '' },
-        { title: 'क्योटो की बरसाती किताबों की दुकान', location: 'तेरामाची गली', tag: 'संस्कृति', desc: 'शांत शाम में देवदार की अलमारियों को रोशन करती कागज़ की लालटेन।', wide: true, imageUrl: '' },
-        { title: 'सुबह की धूप और खुली किताब', location: 'प्रातः मेज़', tag: 'दैनिकी', desc: 'पेंसिल के निशानों से सजी कविता की किताब और कॉफ़ी का प्याला।', wide: true, imageUrl: '' },
-        { title: 'ईजियन शिलालेख', location: 'अभिलेख कक्ष', tag: 'इतिहास', desc: 'चूना पत्थर पर उकेरे गए प्राचीन यूनानी अक्षर।', wide: false, imageUrl: '' }
+        { id: 'photo-hi-1', title: 'शांत पठन मेहराब', location: 'अलेक्ज़ान्द्रिया कक्ष', tag: 'वास्तुकला', desc: 'ऊँची मेहराबों और पुस्तकों की अलमारियों पर पड़ती दोपहर की सुनहरी धूप।', wide: true, imageUrl: '' },
+        { id: 'photo-hi-2', title: 'दावात और सरकंडे की कलम', location: 'सुलेख मेज़', tag: 'शिल्प', desc: 'हाथ से तराशी गई बांस की कलम और स्लेट की दावात।', wide: false, imageUrl: '' },
+        { id: 'photo-hi-3', title: 'चल धातु टाइप', location: 'मोंज़ मुद्रणालय', tag: 'मुद्रण', desc: 'ताज़ी स्याही की प्रतीक्षा में सजे सीसे के अक्षर ब्लॉक।', wide: false, imageUrl: '' },
+        { id: 'photo-hi-4', title: 'क्योटो की बरसाती किताबों की दुकान', location: 'तेरामाची गली', tag: 'संस्कृति', desc: 'शांत शाम में देवदार की अलमारियों को रोशन करती कागज़ की लालटेन।', wide: true, imageUrl: '' },
+        { id: 'photo-hi-5', title: 'सुबह की धूप और खुली किताब', location: 'प्रातः मेज़', tag: 'दैनिकी', desc: 'पेंसिल के निशानों से सजी कविता की किताब और कॉफ़ी का प्याला।', wide: true, imageUrl: '' },
+        { id: 'photo-hi-6', title: 'ईजियन शिलालेख', location: 'अभिलेख कक्ष', tag: 'इतिहास', desc: 'चूना पत्थर पर उकेरे गए प्राचीन यूनानी अक्षर।', wide: false, imageUrl: '' }
       ]
     },
 
@@ -692,12 +692,12 @@
         { quote: '„Jede Sprache ist ein eigenes Fenster zur Welt.“', author: 'Frank Smith', book: 'Die unsichtbaren Städte · Italo Calvino' }
       ],
       plates: [
-        { title: 'Der stille Lesebogen', location: 'Studienraum Alexandria', tag: 'Architektur', desc: 'Warmes Nachmittagslicht fällt durch hohe Bibliotheksbögen auf gestapelte Folianten.', wide: true, imageUrl: '' },
-        { title: 'Tuschstein & Rohrfeder', location: 'Kalligrafie-Pult', tag: 'Handwerk', desc: 'Handgeschnittene Bambusfeder neben einem Schiefer-Tintenfass.', wide: false, imageUrl: '' },
-        { title: 'Bewegliche Bleilettern', location: 'Mainzer Druckerei', tag: 'Typografie', desc: 'Buchdrucklettern im Setzkasten, bereit für frische Druckerschwärze.', wide: false, imageUrl: '' },
-        { title: 'Buchladen im Regen von Kyoto', location: 'Teramachi-Straße', tag: 'Kultur', desc: 'Warme Papierlaternen erhellen Zedernregale an einem stillen Abend.', wide: true, imageUrl: '' },
-        { title: 'Sonnenlicht, Buch & Kaffee', location: 'Morgentisch', tag: 'Ritual', desc: 'Eine aufgeschlagene Gedichtsammlung mit Bleistiftnotizen neben einer Steinguttasse.', wide: true, imageUrl: '' },
-        { title: 'Ägäische Steininschrift', location: 'Epigrafik-Saal', tag: 'Geschichte', desc: 'Gemeißelte klassische Majuskeln im schrägen Licht auf Kalkstein.', wide: false, imageUrl: '' }
+        { id: 'photo-de-1', title: 'Der stille Lesebogen', location: 'Studienraum Alexandria', tag: 'Architektur', desc: 'Warmes Nachmittagslicht fällt durch hohe Bibliotheksbögen auf gestapelte Folianten.', wide: true, imageUrl: '' },
+        { id: 'photo-de-2', title: 'Tuschstein & Rohrfeder', location: 'Kalligrafie-Pult', tag: 'Handwerk', desc: 'Handgeschnittene Bambusfeder neben einem Schiefer-Tintenfass.', wide: false, imageUrl: '' },
+        { id: 'photo-de-3', title: 'Bewegliche Bleilettern', location: 'Mainzer Druckerei', tag: 'Typografie', desc: 'Buchdrucklettern im Setzkasten, bereit für frische Druckerschwärze.', wide: false, imageUrl: '' },
+        { id: 'photo-de-4', title: 'Buchladen im Regen von Kyoto', location: 'Teramachi-Straße', tag: 'Kultur', desc: 'Warme Papierlaternen erhellen Zedernregale an einem stillen Abend.', wide: true, imageUrl: '' },
+        { id: 'photo-de-5', title: 'Sonnenlicht, Buch & Kaffee', location: 'Morgentisch', tag: 'Ritual', desc: 'Eine aufgeschlagene Gedichtsammlung mit Bleistiftnotizen neben einer Steinguttasse.', wide: true, imageUrl: '' },
+        { id: 'photo-de-6', title: 'Ägäische Steininschrift', location: 'Epigrafik-Saal', tag: 'Geschichte', desc: 'Gemeißelte klassische Majuskeln im schrägen Licht auf Kalkstein.', wide: false, imageUrl: '' }
       ]
     },
 
@@ -911,12 +911,12 @@
         { quote: '“Every language is a window onto life.”', author: 'Frank Smith', book: 'Invisible Cities · Italo Calvino' }
       ],
       plates: [
-        { title: 'The Quiet Reading Arch', location: 'Alexandria Study', tag: 'Architecture', desc: 'Warm afternoon light crossing tall arched library alcoves and stacked book shelves.', wide: true, imageUrl: '' },
-        { title: 'Inkstone & Reed Nib', location: 'Calligraphy Desk', tag: 'Craft', desc: 'Hand-cut bamboo reed pen resting beside a slate inkwell on raw cotton paper.', wide: false, imageUrl: '' },
-        { title: 'Movable Metal Type', location: 'Mainz Pressroom', tag: 'Typography', desc: 'Lead letterpress blocks arranged in an editorial tray waiting for warm ink.', wide: false, imageUrl: '' },
-        { title: 'Kyoto Rainy Bookshop', location: 'Teramachi Street', tag: 'Culture', desc: 'Warm paper lanterns illuminating cedar bookshelves on a quiet evening.', wide: true, imageUrl: '' },
-        { title: 'Sunlit Pages & Coffee', location: 'Morning Desk', tag: 'Ritual', desc: 'An open anthology marked with pencil brackets beside a warm stoneware cup.', wide: true, imageUrl: '' },
-        { title: 'Aegean Stone Inscription', location: 'Epigraphy Room', tag: 'History', desc: 'Chiseled classical capitals catching oblique shadow along limestone grain.', wide: false, imageUrl: '' }
+        { id: 'photo-en-1', title: 'The Quiet Reading Arch', location: 'Alexandria Study', tag: 'Architecture', desc: 'Warm afternoon light crossing tall arched library alcoves and stacked book shelves.', wide: true, imageUrl: '' },
+        { id: 'photo-en-2', title: 'Inkstone & Reed Nib', location: 'Calligraphy Desk', tag: 'Craft', desc: 'Hand-cut bamboo reed pen resting beside a slate inkwell on raw cotton paper.', wide: false, imageUrl: '' },
+        { id: 'photo-en-3', title: 'Movable Metal Type', location: 'Mainz Pressroom', tag: 'Typography', desc: 'Lead letterpress blocks arranged in an editorial tray waiting for warm ink.', wide: false, imageUrl: '' },
+        { id: 'photo-en-4', title: 'Kyoto Rainy Bookshop', location: 'Teramachi Street', tag: 'Culture', desc: 'Warm paper lanterns illuminating cedar bookshelves on a quiet evening.', wide: true, imageUrl: '' },
+        { id: 'photo-en-5', title: 'Sunlit Pages & Coffee', location: 'Morning Desk', tag: 'Ritual', desc: 'An open anthology marked with pencil brackets beside a warm stoneware cup.', wide: true, imageUrl: '' },
+        { id: 'photo-en-6', title: 'Aegean Stone Inscription', location: 'Epigraphy Room', tag: 'History', desc: 'Chiseled classical capitals catching oblique shadow along limestone grain.', wide: false, imageUrl: '' }
       ]
     },
 
@@ -1130,12 +1130,12 @@
         { quote: '« Chaque langue est une fenêtre ouverte sur la vie. »', author: 'Frank Smith', book: 'Les Villes invisibles · Italo Calvino' }
       ],
       plates: [
-        { title: 'L’Arche de lecture silencieuse', location: 'Salle d’Alexandrie', tag: 'Architecture', desc: 'Lumière dorée traversant de hautes voûtes de bibliothèque et des rayons de livres.', wide: true, imageUrl: '' },
-        { title: 'Pierre à encre & Calame', location: 'Table de calligraphie', tag: 'Artisanat', desc: 'Plume de bambou taillée à la main près d’un encrier d’ardoise.', wide: false, imageUrl: '' },
-        { title: 'Caractères mobiles en plomb', location: 'Atelier de Mayence', tag: 'Typographie', desc: 'Casse typographique prête à recevoir l’encre tiède.', wide: false, imageUrl: '' },
-        { title: 'Librairie sous la pluie à Kyoto', location: 'Rue Teramachi', tag: 'Culture', desc: 'Lanternes de papier éclairant les étagères en cèdre un soir d’automne.', wide: true, imageUrl: '' },
-        { title: 'Pages au soleil & Café', location: 'Bureau du matin', tag: 'Rituel', desc: 'Une anthologie annotée au crayon près d’une tasse en grès.', wide: true, imageUrl: '' },
-        { title: 'Inscription égéenne sur pierre', location: 'Salle d’épigraphie', tag: 'Histoire', desc: 'Capitales grecques gravées dans le grain du calcaire.', wide: false, imageUrl: '' }
+        { id: 'photo-fr-1', title: 'L’Arche de lecture silencieuse', location: 'Salle d’Alexandrie', tag: 'Architecture', desc: 'Lumière dorée traversant de hautes voûtes de bibliothèque et des rayons de livres.', wide: true, imageUrl: '' },
+        { id: 'photo-fr-2', title: 'Pierre à encre & Calame', location: 'Table de calligraphie', tag: 'Artisanat', desc: 'Plume de bambou taillée à la main près d’un encrier d’ardoise.', wide: false, imageUrl: '' },
+        { id: 'photo-fr-3', title: 'Caractères mobiles en plomb', location: 'Atelier de Mayence', tag: 'Typographie', desc: 'Casse typographique prête à recevoir l’encre tiède.', wide: false, imageUrl: '' },
+        { id: 'photo-fr-4', title: 'Librairie sous la pluie à Kyoto', location: 'Rue Teramachi', tag: 'Culture', desc: 'Lanternes de papier éclairant les étagères en cèdre un soir d’automne.', wide: true, imageUrl: '' },
+        { id: 'photo-fr-5', title: 'Pages au soleil & Café', location: 'Bureau du matin', tag: 'Rituel', desc: 'Une anthologie annotée au crayon près d’une tasse en grès.', wide: true, imageUrl: '' },
+        { id: 'photo-fr-6', title: 'Inscription égéenne sur pierre', location: 'Salle d’épigraphie', tag: 'Histoire', desc: 'Capitales grecques gravées dans le grain du calcaire.', wide: false, imageUrl: '' }
       ]
     }
   };
@@ -1143,13 +1143,19 @@
   /* --------------------------------------------------------------------------
      Image Upload / Optimization Helper (for Photo Gallery & Book Covers)
      -------------------------------------------------------------------------- */
+  function createPhotoId() {
+    return `photo-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+  }
+
   function getPlateImageSrc(meta) {
     if (!meta || typeof meta !== 'object') return '';
     return String(meta.imageUrl || meta.image || meta.src || meta.url || meta.dataUrl || '').trim();
   }
 
-  function normalizePlateItem(meta) {
+  function normalizePlateItem(meta, fallbackId = '') {
+    const rawId = meta && meta.id ? String(meta.id).trim() : '';
     return {
+      id: rawId || fallbackId || createPhotoId(),
       title: String((meta && meta.title) || '').trim(),
       location: String((meta && meta.location) || '').trim(),
       tag: String((meta && meta.tag) || 'Archive').trim() || 'Archive',
@@ -1157,6 +1163,18 @@
       desc: String((meta && meta.desc) || '').trim(),
       wide: Boolean(meta && meta.wide)
     };
+  }
+
+  function findPlateIndex(plates, targetId, fallbackIdx) {
+    if (!Array.isArray(plates)) return -1;
+    if (targetId) {
+      const byId = plates.findIndex((p) => p && p.id === targetId);
+      if (byId !== -1) return byId;
+    }
+    if (typeof fallbackIdx === 'number' && fallbackIdx >= 0 && fallbackIdx < plates.length) {
+      return fallbackIdx;
+    }
+    return -1;
   }
 
   function compressImageToCanvasDataUrl(img, maxDim, quality) {
@@ -1286,9 +1304,15 @@
             ...(incoming.locales[lang].ui || {})
           }
         };
-        if (Array.isArray(mergedLocale.plates)) {
-          mergedLocale.plates = mergedLocale.plates.map(normalizePlateItem);
-        }
+        // Preserve saved plates list verbatim (including empty array if user deleted demo photos)
+        const sourcePlates = Array.isArray(incoming.locales[lang].plates)
+          ? incoming.locales[lang].plates
+          : base.locales[lang].plates;
+        mergedLocale.plates = Array.isArray(sourcePlates)
+          ? sourcePlates.map((plate, idx) =>
+            normalizePlateItem(plate, plate && plate.id ? plate.id : `photo-${lang}-${idx + 1}`)
+          )
+          : [];
         base.locales[lang] = mergedLocale;
       }
     });
@@ -3454,20 +3478,33 @@
           adminBar.style.padding = '0.55rem 1.15rem 0.9rem';
           adminBar.style.marginTop = '0';
 
+          const targetId = meta.id;
+
           const eBtn = document.createElement('button');
           eBtn.type = 'button';
           eBtn.className = 'admin-btn';
           eBtn.textContent = 'Edit';
           eBtn.addEventListener('click', (e) => {
             e.stopPropagation();
+            const currentPlates = getLocaleData().plates;
+            const liveIdx = findPlateIndex(currentPlates, targetId, idx);
+            const targetMeta = liveIdx !== -1 ? currentPlates[liveIdx] : meta;
             openItemEditor({
               kicker: `Photo Gallery (${currentLang})`,
               title: 'Edit Gallery Photo',
               fields: photoFields,
-              initialValues: { ...meta, imageUrl: getPlateImageSrc(meta) },
+              initialValues: { ...targetMeta, imageUrl: getPlateImageSrc(targetMeta) },
               onSubmit: (vals) => {
-                const currentPlates = getLocaleData().plates;
-                currentPlates[idx] = normalizePlateItem({ ...meta, ...vals });
+                const platesNow = getLocaleData().plates;
+                const matchIdx = findPlateIndex(platesNow, targetId, idx);
+                if (matchIdx === -1) {
+                  return { ok: false, error: 'Photo entry could not be found.' };
+                }
+                const existing = platesNow[matchIdx];
+                platesNow[matchIdx] = normalizePlateItem(
+                  { ...existing, ...vals },
+                  (existing && existing.id) || targetId || createPhotoId()
+                );
                 renderGrid();
               }
             });
@@ -3480,8 +3517,14 @@
           dBtn.addEventListener('click', async (e) => {
             e.stopPropagation();
             if (!confirm('Delete this gallery entry?')) return;
-            const prevPlates = deepClone(getLocaleData().plates);
-            getLocaleData().plates.splice(idx, 1);
+            const platesNow = getLocaleData().plates;
+            const matchIdx = findPlateIndex(platesNow, targetId, idx);
+            if (matchIdx === -1) return;
+            const prevPlates = deepClone(platesNow);
+            platesNow.splice(matchIdx, 1);
+            if (!platesNow.length && !lightbox.hidden) {
+              closeLightbox();
+            }
             renderGrid();
             const res = await persistSiteData('Photo deleted');
             if (isLoggedIn() && (!res || !res.ok)) {
@@ -3518,7 +3561,7 @@
         fields: photoFields,
         initialValues: { tag: 'Archive', wide: false },
         onSubmit: (vals) => {
-          getLocaleData().plates.push(normalizePlateItem(vals));
+          getLocaleData().plates.push(normalizePlateItem(vals, createPhotoId()));
           renderGrid();
         }
       });

@@ -254,8 +254,10 @@ function applyScopedMerge(role, existingData, incomingData) {
     // sreegovind can ONLY update Hindi ('hi') content and poems (cannot delete existing starterPoems)
     if (incomingData.locales && incomingData.locales.hi) {
       const prevStarter = (base.locales.hi && base.locales.hi.starterPoems) || [];
+      const prevPlates = (base.locales.hi && base.locales.hi.plates) || [];
       base.locales.hi = {
         ...incomingData.locales.hi,
+        plates: Array.isArray(incomingData.locales.hi.plates) ? incomingData.locales.hi.plates : prevPlates,
         starterPoems: mergePoemsPreservingExisting(
           prevStarter,
           incomingData.locales.hi.starterPoems,
@@ -270,8 +272,10 @@ function applyScopedMerge(role, existingData, incomingData) {
     // gayathri can ONLY update English ('en') content and poems (cannot delete existing starterPoems)
     if (incomingData.locales && incomingData.locales.en) {
       const prevStarter = (base.locales.en && base.locales.en.starterPoems) || [];
+      const prevPlates = (base.locales.en && base.locales.en.plates) || [];
       base.locales.en = {
         ...incomingData.locales.en,
+        plates: Array.isArray(incomingData.locales.en.plates) ? incomingData.locales.en.plates : prevPlates,
         starterPoems: mergePoemsPreservingExisting(
           prevStarter,
           incomingData.locales.en.starterPoems,
