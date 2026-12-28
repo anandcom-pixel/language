@@ -510,9 +510,9 @@ async function callGroqMafolioApp(env, appType, text, lang) {
       Authorization: `Bearer ${env.GROQ_API_KEY}`
     },
     body: JSON.stringify({
-      model: env.GROQ_MODEL || 'llama-3.1-8b-instant',
+      model: env.GROQ_MODEL || 'qwen/qwen3.8-27b',
       temperature: 0.4,
-      max_tokens: 450,
+      max_tokens: 700,
       messages: [
         {
           role: 'system',
