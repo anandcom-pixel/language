@@ -291,6 +291,14 @@ function applyScopedMerge(role, existingData, incomingData) {
   return null;
 }
 
+const LANG_NAMES = {
+  ml: 'Malayalam',
+  en: 'English',
+  hi: 'Hindi',
+  de: 'German',
+  fr: 'French'
+};
+
 function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
   const text = String(rawText || '').trim();
   const activeLang = VALID_LANGS.includes(lang) ? lang : 'ml';
@@ -299,75 +307,141 @@ function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
       jargon: 'ലളിതവും സൗഹൃദപരവുമായ രൂപം:',
       jargonTail: '• പ്രധാന കാര്യം: കടുപ്പമുള്ള വാക്കുകൾ ലളിതമായ ഭാഷയിലേക്ക് മാറ്റി.',
       poem: 'സൗമ്യമായ കവിതാ പരിശോധന:',
+      poemCap: '• വ്യാകരണ കുറിപ്പ്: വരിയുടെ തുടക്കത്തിലെ ചെറിയ അക്ഷരം വലിയ അക്ഷരമാക്കാം.',
+      poemSpell: '• അക്ഷരശുദ്ധി: ചെറിയൊരു ടൈപ്പിംഗ് പിശക് ശ്രദ്ധയിൽപ്പെട്ടു.',
+      poemClean: '• വ്യാകരണവും അക്ഷരശുദ്ധിയും: വരികൾ വളരെ വൃത്തിയുള്ളതാണ്.',
+      poemFlow: (n) => `• താളവും ഒഴുക്കും: ${n} വരികളിൽ സ്വാഭാവികമായ ഒഴുക്കുണ്ട്.`,
+      poemVoice: '• കവിയുടെ ശൈലി: നിങ്ങളുടെ ശൈലിയും ഭാവനയും അതേപടി കാത്തുസൂക്ഷിച്ചിരിക്കുന്നു.',
       roots: (w) => `പദവേരുകൾ: ${w}`,
-      coir: 'മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
-      saudade: 'ലാറ്റിൻ "solitas" എന്നതിൽ നിന്ന് പോർച്ചുഗീസ് "Saudade" ഉണ്ടായി.',
-      rootsHint: 'കൂടുതൽ വിവരങ്ങൾക്ക് env.GROQ_API_KEY ബന്ധിപ്പിക്കാവുന്നതാണ്.'
+      coir: 'ഉത്ഭവം: മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
+      chakka: 'ഉത്ഭവം: മലയാളം "ചക്ക" (chakka) പോർച്ചുഗീസ് "jaca" വഴി ഇംഗ്ലീഷിൽ "Jackfruit" ആയി.',
+      jugad: 'ഉത്ഭവം: ഹിന്ദി/ഉർദു "जुगाड़" — ലളിതമായ വഴികളിലൂടെയുള്ള ബുദ്ധിപരമായ പരിഹാരം.',
+      saudade: 'ഉത്ഭവം: ലാറ്റിൻ "solitas" എന്നതിൽ നിന്ന് പോർച്ചുഗീസ് "Saudade" ഉണ്ടായി.',
+      fernweh: 'ഉത്ഭവം: ജർമ്മൻ "fern" (ദൂരം) + "weh" (വേദന) — യാത്രാകൊതി.',
+      flaneur: 'ഉത്ഭവം: ഫ്രഞ്ച് "flâner" — നഗരക്കാഴ്ചകൾ സാവധാനം ആസ്വദിക്കുന്ന സഞ്ചാരി.',
+      rootsHint: 'കൂടുതൽ വിവരങ്ങൾക്ക് env.GROQ_API_KEY ബന്ധിപ്പിക്കാവുന്നതാണ്.',
+      rules: [
+        ['പ്രസ്തുത വിഷയവുമായി ബന്ധപ്പെട്ട്,', 'ഈ വിഷയത്തിൽ,'],
+        ['താങ്കളുടെ അപേക്ഷ പരിശോധിച്ചതിനുശേഷം മാത്രമേ തുടർനടപടികൾ സ്വീകരിക്കുവാൻ സാധിക്കുകയുള്ളൂ എന്ന് ഇതിനാൽ അറിയിച്ചുകൊള്ളുന്നു.', 'നിങ്ങളുടെ അപേക്ഷ പരിശോധിച്ച ശേഷമേ അടുത്ത പടി എടുക്കാൻ കഴിയൂ.'],
+        ['മേൽപ്പറഞ്ഞ കാരണങ്ങളാൽ,', 'ഇതിനാൽ,'],
+        ['പ്രസ്തുത രേഖകൾ നിശ്ചിത സമയപരിധിക്കുള്ളിൽ സമർപ്പിക്കുവാൻ കഴിയാത്തപക്ഷം പ്രവേശനം താൽക്കാലികമായി നിർത്തിവയ്ക്കുന്നതായിരിക്കും.', 'ആവശ്യമായ രേഖകൾ സമയത്ത് നൽകിയില്ലെങ്കിൽ പ്രവേശനം താൽക്കാലികമായി നിർത്തിവച്ചേക്കാം.']
+      ]
     },
     en: {
       jargon: 'Friendly Plain English:',
       jargonTail: '• Clearer wording: Stiff phrases were swapped for natural everyday English.',
       poem: 'Gentle Poem Review:',
+      poemCap: '• Grammar note: Capitalize lowercase line starts ("i" / "ich" / "j’ai") unless intentional.',
+      poemSpell: '• Spelling note: Spotted a small typo (such as "recieve" or "untill") worth fixing.',
+      poemClean: '• Grammar & spelling: Clean and readable with no distracting typos.',
+      poemFlow: (n) => `• Flow & pacing: ${n} ${n === 1 ? 'line' : 'lines'} with natural breathing room at line breaks.`,
+      poemVoice: '• Voice preserved: Keeps your phrasing and imagery completely yours.',
       roots: (w) => `Word Roots: ${w}`,
-      coir: 'From Malayalam "kayar" (കയർ), meaning twisted cord or rope spun from coconut husk.',
-      saudade: 'From Latin "solitas" (solitude), becoming Portuguese "saudade" for bittersweet longing.',
-      rootsHint: 'Plug in env.GROQ_API_KEY in worker/worker.js for live dictionary lookups.'
+      coir: 'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope spun from coconut husk.',
+      chakka: 'Origin: From Malayalam "chakka" (ചക്ക) -> Portuguese "jaca" -> English "jackfruit."',
+      jugad: 'Origin: From Hindi/Urdu "जुगाड़" — resourceful, everyday creative problem-solving.',
+      saudade: 'Origin: From Latin "solitas" (solitude), becoming Portuguese "saudade" for bittersweet longing.',
+      fernweh: 'Origin: German "fern" (far) + "weh" (ache) — a longing to see faraway places.',
+      flaneur: 'Origin: French "flâner" — a leisurely observer wandering city streets.',
+      rootsHint: 'Plug in env.GROQ_API_KEY in worker/worker.js for live multi-language dictionary lookups.',
+      rules: [
+        ['pursuant to', 'following'],
+        ['please be advised that', 'just so you know,'],
+        ['we are unable to', 'we cannot'],
+        ['expedite', 'speed up'],
+        ['reimbursement request', 'refund request'],
+        ['prior to', 'before'],
+        ['conclusion of', 'end of'],
+        ['quarterly fiscal audit', 'end-of-quarter check'],
+        ['failure to remit', 'if you do not send'],
+        ['requisite documentation', 'needed forms'],
+        ['within the stipulated timeframe', 'on time'],
+        ['may result in', 'could lead to'],
+        ['temporary suspension of portal privileges', 'a short pause on your account access'],
+        ['utilize', 'use']
+      ]
     },
     hi: {
       jargon: 'सरल और सहज रूप:',
       jargonTail: '• मुख्य बात: कठिन वाक्यांशों को सरल बोलचाल की भाषा में बदला गया।',
       poem: 'कविता की कोमल समीक्षा:',
+      poemCap: '• व्याकरण संकेत: पंक्ति की शुरुआत का छोटा अक्षर बड़ा किया जा सकता है।',
+      poemSpell: '• वर्तनी संकेत: एक छोटी वर्तनी चूक दिखी जिसे सुधारा जा सकता है।',
+      poemClean: '• व्याकरण और वर्तनी: रचना साफ-सुथरी और स्वाभाविक है।',
+      poemFlow: (n) => `• लय और प्रवाह: ${n} पंक्तियाँ पढ़ने में शांत और सहज गति बनाती हैं।`,
+      poemVoice: '• आपकी आवाज़ सुरक्षित: आपके बिंब और कहने का अंदाज़ पूरी तरह सुरक्षित हैं।',
       roots: (w) => `शब्द मूल: ${w}`,
-      coir: 'मलयालम शब्द "कयर" (കയർ) से अंग्रेज़ी "Coir" बना है।',
-      saudade: 'लैटिन "solitas" से पुर्तगाली शब्द "Saudade" बना।',
-      rootsHint: 'लाइव शब्दकोश के लिए worker/worker.js में env.GROQ_API_KEY जोड़ें।'
+      coir: 'मूल: मलयालम शब्द "कयर" (കയർ) से अंग्रेज़ी "Coir" बना है।',
+      chakka: 'मूल: मलयालम "ചക്ക" से पुर्तगाली "jaca" होते हुए अंग्रेज़ी "Jackfruit" बना।',
+      jugad: 'मूल: हिन्दी/उर्दू "जुगाड़" — कम साधनों में सूझबूझ से सरल उपाय निकालना।',
+      saudade: 'मूल: लैटिन "solitas" से पुर्तगाली शब्द "Saudade" बना।',
+      fernweh: 'मूल: जर्मन "fern" (दूर) + "weh" (पीड़ा) — दूर घूमने की चाह।',
+      flaneur: 'मूल: फ़्रेंच "flâner" — बिना जल्दी के शहर निहारने वाला यात्री।',
+      rootsHint: 'लाइव शब्दकोश के लिए worker/worker.js में env.GROQ_API_KEY जोड़ें।',
+      rules: [
+        ['उपर्युक्त संदर्भ में आपको सूचित किया जाता है कि', 'इस विषय में,'],
+        ['निर्धारित समय-सीमा के भीतर अपेक्षित दस्तावेज़ प्रस्तुत न करने पर आवेदन निरस्त किया जा सकता है।', 'समय पर ज़रूरी कागज़ात न देने पर आपका आवेदन रद्द हो सकता है।'],
+        ['संबंधित अधिकारी की पूर्वानुमति के पश्चात् ही प्रतिपूर्ति अनुरोध पर अग्रिम कार्यवाही संभव हो सकेगी।', 'अधिकारी की मंज़ूरी के बाद ही रिफंड पर अगली कार्रवाई हो पाएगी।']
+      ]
     },
     de: {
-      jargon: 'Herzliches Alltagsdeutsch / Klartext:',
+      jargon: 'Herzliches Alltagsdeutsch:',
       jargonTail: '• Klarere Worte: Steife Wendungen wurden in freundliches Alltagsdeutsch übertragen.',
       poem: 'Sanfte Gedicht-Rückmeldung:',
+      poemCap: '• Grammatikhinweis: Eine kleingeschriebene Zeile (z. B. „ich“) kann großgeschrieben werden, sofern kein Stilmittel.',
+      poemSpell: '• Rechtschreibhinweis: Ein kleiner Tippfehler lässt sich leicht korrigieren.',
+      poemClean: '• Grammatik & Rechtschreibung: Sauber und stimmig—keine störenden Fehler gefunden.',
+      poemFlow: (n) => `• Rhythmus & Fluss: ${n} ${n === 1 ? 'Zeile' : 'Zeilen'} mit ruhigem Lesetempo.`,
+      poemVoice: '• Stimme bewahrt: Ihre Bilder und Sprache bleiben vollständig erhalten.',
       roots: (w) => `Wortwurzeln: ${w}`,
-      coir: 'Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur aus Kokosfasern.',
-      saudade: 'Vom Lateinischen „solitas“ (Einsamkeit) zum portugiesischen „Saudade“.',
-      rootsHint: 'Für Live-Etymologie env.GROQ_API_KEY in worker/worker.js aktivieren.'
+      coir: 'Herkunft: Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur aus Kokosfasern.',
+      chakka: 'Herkunft: Von Malayalam „chakka“ (ചക്ക) über Portugiesisch „jaca“ zu „Jackfruit“.',
+      jugad: 'Herkunft: Aus Hindi/Urdu „जुगाड़“ — erfinderische Lösung mit einfachen Mitteln.',
+      saudade: 'Herkunft: Vom Lateinischen „solitas“ (Einsamkeit) zum portugiesischen „Saudade“.',
+      fernweh: 'Herkunft: Deutsch aus „fern“ + „weh“ — die Sehnsucht nach fernen Orten.',
+      flaneur: 'Herkunft: Französisch „flâner“ — gemächlicher Stadtspaziergänger.',
+      rootsHint: 'Für Live-Etymologie env.GROQ_API_KEY in worker/worker.js aktivieren.',
+      rules: [
+        ['Gemäß unserer vorherigen Mitteilung möchten wir Sie darüber in Kenntnis setzen, dass', 'Wie schon besprochen:'],
+        ['eine Bearbeitung Ihres Antrags erst nach Abschluss der Prüfung erfolgen kann.', 'Wir können Ihren Antrag erst bearbeiten, wenn die Prüfung fertig ist.'],
+        ['Bei Nichteinreichung der erforderlichen Unterlagen innerhalb der festgelegten Frist behalten wir uns eine vorübergehende Sperrung vor.', 'Wenn die nötigen Unterlagen nicht pünktlich eingehen, pausieren wir den Zugang kurzzeitig.']
+      ]
     },
     fr: {
       jargon: 'Version simple et chaleureuse :',
       jargonTail: '• Mots plus clairs : Les formules figées ont été allégées.',
       poem: 'Relecture douce du poème :',
+      poemCap: '• Grammaire : Une minuscule en début de vers (« j’ai » / « i ») peut prendre une majuscule sauf choix stylistique.',
+      poemSpell: '• Orthographe : Petite coquille repérée, facile à corriger.',
+      poemClean: '• Grammaire & orthographe : Texte propre et fluide, sans faute gênante.',
+      poemFlow: (n) => `• Rythme : ${n} vers offrant une cadence posée.`,
+      poemVoice: '• Voix préservée : Vos images et votre style restent entièrement les vôtres.',
       roots: (w) => `Racines du mot : ${w}`,
-      coir: 'Du malayalam « kayar » (കയർ), corde en fibres de noix de coco.',
-      saudade: 'Du latin « solitas » (solitude) vers le portugais « Saudade ».',
-      rootsHint: 'Ajoutez env.GROQ_API_KEY dans worker/worker.js pour les recherches en direct.'
+      coir: 'Origine : Du malayalam « kayar » (കയർ), corde en fibres de noix de coco.',
+      chakka: 'Origine : Du malayalam « chakka » (ചക്ക) -> portugais « jaca » -> « jacquier / jackfruit ».',
+      jugad: 'Origine : Du hindi/ourdou « जुगाड़ » — solution astucieuse avec peu de moyens.',
+      saudade: 'Origine : Du latin « solitas » (solitude) vers le portugais « Saudade ».',
+      fernweh: 'Origine : De l’allemand « fern » (loin) + « weh » (douleur) — envie de grands voyages.',
+      flaneur: 'Origine : Du français « flâner » — promeneur curieux qui observe la ville.',
+      rootsHint: 'Ajoutez env.GROQ_API_KEY dans worker/worker.js pour les recherches en direct.',
+      rules: [
+        ['Suite à notre précédent échange, nous vous informons qu’il ne nous est pas possible d’accélérer votre demande avant la clôture de l’audit trimestriel.', 'Comme convenu, nous ne pouvons pas traiter votre demande plus vite avant la fin de la vérification trimestrielle.'],
+        ['À défaut de transmission des pièces justificatives requises dans les délais impartis, l’accès au portail pourra être suspendu.', 'Si vous n’envoyez pas les documents demandés à temps, votre accès au portail pourra être mis en pause.']
+      ]
     }
   };
   const t = labels[activeLang] || labels.ml;
 
   if (appType === 'jargon') {
-    const replacements = [
-      [/\bpursuant to\b/gi, 'following'],
-      [/\bplease be advised that\b/gi, 'just so you know,'],
-      [/\bwe are unable to\b/gi, 'we cannot'],
-      [/\bexpedite\b/gi, 'speed up'],
-      [/\breimbursement request\b/gi, 'refund request'],
-      [/\bprior to\b/gi, 'before'],
-      [/\bconclusion of\b/gi, 'end of'],
-      [/\bquarterly fiscal audit\b/gi, 'end-of-quarter check'],
-      [/\bfailure to remit\b/gi, 'if you do not send'],
-      [/\brequisite documentation\b/gi, 'needed forms'],
-      [/\bwithin the stipulated timeframe\b/gi, 'on time'],
-      [/\bmay result in\b/gi, 'could lead to'],
-      [/\btemporary suspension of portal privileges\b/gi, 'a short pause on your account access'],
-      [/\butilize\b/gi, 'use'],
-      [/\bfacilitate\b/gi, 'help with'],
-      [/\bin order to\b/gi, 'to']
-    ];
     let plain = text;
-    replacements.forEach(([pattern, next]) => {
-      plain = plain.replace(pattern, next);
+    (t.rules || []).forEach(([from, next]) => {
+      const escaped = String(from).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const startB = /^[A-Za-z0-9]/.test(from) ? '\\b' : '';
+      const endB = /[A-Za-z0-9]$/.test(from) ? '\\b' : '';
+      plain = plain.replace(new RegExp(`${startB}${escaped}${endB}`, 'gi'), next);
     });
     plain = plain.replace(/\s+/g, ' ').trim();
-    if (plain) plain = plain.charAt(0).toUpperCase() + plain.slice(1);
+    if (plain && /^[a-zà-ÿ]/.test(plain)) plain = plain.charAt(0).toUpperCase() + plain.slice(1);
 
     return `${t.jargon}\n${plain}\n\n${t.jargonTail}`;
   }
@@ -375,30 +449,79 @@ function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
   if (appType === 'poem') {
     const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     const notes = [];
-    if (/(?:^|\s)i(?:\s|$)/m.test(text)) {
-      notes.push('• Grammar note: Capitalize standalone "i" to "I" unless lowercase is an intentional style choice.');
+    if (/(?:^|\s)i(?:\s|$)/m.test(text) || /^(?:ich|j['’]ai)\b/m.test(text)) {
+      notes.push(t.poemCap);
     }
     if (/\b(teh|recieve|seperate|untill|occured)\b/i.test(text)) {
-      notes.push('• Spelling note: Spotted a small typo (like "recieve" or "untill") worth fixing.');
+      notes.push(t.poemSpell);
     }
     if (!notes.length) {
-      notes.push('• Grammar & spelling: Clean and readable with no distracting typos.');
+      notes.push(t.poemClean);
     }
-    notes.push(`• Flow & pacing: ${lines.length} ${lines.length === 1 ? 'line' : 'lines'} with natural breathing room at line breaks.`);
-    notes.push('• Voice check: Keeps your phrasing and imagery completely yours.');
+    notes.push(t.poemFlow(lines.length));
+    notes.push(t.poemVoice);
 
     return [t.poem, ...notes].join('\n');
   }
 
   const normalized = text.toLowerCase();
-  if (normalized.includes('കയർ') || normalized.startsWith('coir')) {
-    return `${t.roots('Coir (കയർ)')}\n${t.coir}`;
+  if (normalized.includes('കയർ') || normalized.includes('कयर') || normalized.startsWith('coir')) {
+    return `${t.roots(text)}\n${t.coir}`;
+  }
+  if (normalized.includes('ചക്ക') || normalized === 'chakka') {
+    return `${t.roots(text)}\n${t.chakka}`;
+  }
+  if (normalized.includes('जुगाड़') || normalized === 'jugaad' || normalized === 'jugad') {
+    return `${t.roots(text)}\n${t.jugad}`;
   }
   if (normalized === 'saudade') {
     return `${t.roots('Saudade')}\n${t.saudade}`;
   }
+  if (normalized === 'fernweh') {
+    return `${t.roots('Fernweh')}\n${t.fernweh}`;
+  }
+  if (normalized === 'flâneur' || normalized === 'flaneur') {
+    return `${t.roots(text)}\n${t.flaneur}`;
+  }
 
   return `${t.roots(text)}\n• ${t.rootsHint}`;
+}
+
+async function callGroqMafolioApp(env, appType, text, lang) {
+  const langName = LANG_NAMES[lang] || 'Malayalam';
+  const taskInstructions = {
+    jargon: `Rewrite stiff or complicated text into warm, friendly everyday ${langName}, followed by a concise 3-bullet summary in ${langName}.`,
+    poem: `Gently review the writer's poem for spelling, grammar, and rhythm in ${langName}, keeping the writer's original poem lines and voice intact.`,
+    roots: `Explain the origin and etymology of the given word in warm, everyday ${langName}, keeping the word itself intact and ending with one simple memory tip in ${langName}.`
+  };
+
+  const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${env.GROQ_API_KEY}`
+    },
+    body: JSON.stringify({
+      model: env.GROQ_MODEL || 'llama-3.1-8b-instant',
+      temperature: 0.4,
+      max_tokens: 450,
+      messages: [
+        {
+          role: 'system',
+          content: `You are a helpful literary & language assistant for MaFolio. Always reply entirely in ${langName} (${lang}), in warm everyday language with zero jargon. ${taskInstructions[appType]}`
+        },
+        { role: 'user', content: text }
+      ]
+    })
+  });
+
+  if (!groqRes.ok) {
+    const errText = await groqRes.text().catch(() => '');
+    throw new Error(`Groq API error (${groqRes.status}): ${errText || groqRes.statusText}`);
+  }
+
+  const groqData = await groqRes.json();
+  return (groqData && groqData.choices && groqData.choices[0] && groqData.choices[0].message && groqData.choices[0].message.content || '').trim();
 }
 
 export default {
@@ -440,33 +563,18 @@ export default {
           return jsonResponse({ ok: false, error: 'Please keep your text under 4,000 characters.' }, 400);
         }
 
-        /*
-         * Optional Groq API integration (plug in your Worker secret: `wrangler secret put GROQ_API_KEY`):
-         *
-         * if (env && env.GROQ_API_KEY) {
-         *   const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-         *     method: 'POST',
-         *     headers: {
-         *       'Content-Type': 'application/json',
-         *       Authorization: `Bearer ${env.GROQ_API_KEY}`
-         *     },
-         *     body: JSON.stringify({
-         *       model: env.GROQ_MODEL || 'llama-3.1-8b-instant',
-         *       temperature: 0.4,
-         *       messages: [
-         *         { role: 'system', content: `Respond warmly in language "${lang}" for MaFolio Mini Apps.` },
-         *         { role: 'user', content: `[${appType}] ${text}` }
-         *       ]
-         *     })
-         *   });
-         *   const groqData = await groqRes.json();
-         *   const aiText = groqData?.choices?.[0]?.message?.content?.trim();
-         *   if (aiText) return jsonResponse({ ok: true, result: aiText });
-         * }
-         */
+        // Groq AI integration (enabled automatically once `wrangler secret put GROQ_API_KEY` is configured)
+        if (env && env.GROQ_API_KEY) {
+          const aiText = await callGroqMafolioApp(env, appType, text, lang);
+          if (aiText) {
+            return jsonResponse({ ok: true, source: 'groq', lang, result: aiText });
+          }
+        }
 
         return jsonResponse({
           ok: true,
+          source: 'mock',
+          lang,
           result: buildMafolioAppStubResult(appType, text, lang)
         });
       }

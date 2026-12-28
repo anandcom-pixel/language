@@ -177,10 +177,10 @@
         'apps.jargon.label': 'ലളിതമാക്കേണ്ട വാചകം',
         'apps.jargon.placeholder': 'ഒരു ഔദ്യോഗിക ഇമെയിലോ അറിയിപ്പോ സങ്കീർണ്ണ വാചകമോ ഇവിടെ ചേർക്കൂ...',
         'apps.jargon.action': 'ലളിതമാക്കുക',
-        'apps.jargon.sample1Label': 'കോർപ്പറേറ്റ് ഇമെയിൽ വാചകം',
-        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
-        'apps.jargon.sample2Label': 'ഔദ്യോഗിക നോട്ടീസ് വാചകം',
-        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.jargon.sample1Label': 'ഔദ്യോഗിക അറിയിപ്പ്',
+        'apps.jargon.sample1Value': 'പ്രസ്തുത വിഷയവുമായി ബന്ധപ്പെട്ട്, താങ്കളുടെ അപേക്ഷ പരിശോധിച്ചതിനുശേഷം മാത്രമേ തുടർനടപടികൾ സ്വീകരിക്കുവാൻ സാധിക്കുകയുള്ളൂ എന്ന് ഇതിനാൽ അറിയിച്ചുകൊള്ളുന്നു.',
+        'apps.jargon.sample2Label': 'അപേക്ഷാ നിബന്ധന',
+        'apps.jargon.sample2Value': 'മേൽപ്പറഞ്ഞ കാരണങ്ങളാൽ, പ്രസ്തുത രേഖകൾ നിശ്ചിത സമയപരിധിക്കുള്ളിൽ സമർപ്പിക്കുവാൻ കഴിയാത്തപക്ഷം പ്രവേശനം താൽക്കാലികമായി നിർത്തിവയ്ക്കുന്നതായിരിക്കും.',
         'apps.poem.badge': 'സൗമ്യ തിരുത്തൽ',
         'apps.poem.tag': 'കവിയുടെ ശൈലി കാക്കുന്നു',
         'apps.poem.title': 'കവിതാ പരിശോധകൻ',
@@ -190,8 +190,8 @@
         'apps.poem.label': 'നിങ്ങളുടെ കവിതാ വരികൾ',
         'apps.poem.placeholder': 'നിങ്ങളുടെ കവിതയോ വരികളോ ഇവിടെ ചേർക്കൂ...',
         'apps.poem.action': 'കവിത പരിശോധിക്കുക',
-        'apps.poem.sample1Label': '4 വരി ഇംഗ്ലീഷ് കവിത',
-        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample1Label': 'മഴക്കവിത (4 വരി)',
+        'apps.poem.sample1Value': 'മുറ്റത്തെ ചെമ്പകച്ചോട്ടിൽ മഴ വീഴുമ്പോൾ,\nരണ്ടു കുരുവികൾ ചിറകു കുടയുന്നു.\nഞാൻ തുറന്നുവച്ച നോട്ടുബുക്കിൽ\nകാറ്റ് മൂന്നു താളുകൾ മറിച്ചു.',
         'apps.poem.sample2Label': 'ചെറിയ ഈരടി',
         'apps.poem.sample2Value': 'മഴ തോർന്ന വേപ്പുമരച്ചുവട്ടിൽ,\nനനഞ്ഞ മുറ്റം ആകാശത്തിന്റെ ചെറിയൊരു കഷ്ണം കാക്കുന്നു.',
         'apps.roots.badge': '5 ഭാഷകൾ',
@@ -201,12 +201,12 @@
         'apps.roots.open': 'വേരുകൾ കാണുക',
         'apps.roots.modalDesc': 'മലയാളം, ഇംഗ്ലീഷ്, ഫ്രഞ്ച്, ജർമ്മൻ, സ്പാനിഷ് ഭാഷകളിൽ ഏതെങ്കിലും ഒരു വാക്ക് നൽകൂ.',
         'apps.roots.label': 'ഒരു വാക്ക് നൽകുക',
-        'apps.roots.placeholder': 'ഉദാഹരണം: Coir (കയർ), Saudade, Papillon, Fernweh, Sobremesa...',
+        'apps.roots.placeholder': 'ഉദാഹരണം: കയർ, ചക്ക, മലയാളം, Saudade, Fernweh...',
         'apps.roots.action': 'വാക്ക് തിരയുക',
-        'apps.roots.sample1Label': 'Coir (കയർ)',
-        'apps.roots.sample1Value': 'Coir (കയർ)',
-        'apps.roots.sample2Label': 'Saudade',
-        'apps.roots.sample2Value': 'Saudade',
+        'apps.roots.sample1Label': 'കയർ',
+        'apps.roots.sample1Value': 'കയർ',
+        'apps.roots.sample2Label': 'ചക്ക',
+        'apps.roots.sample2Value': 'ചക്ക',
         'apps.modal.trySample': 'മാതൃക പരീക്ഷിക്കൂ:',
         'apps.modal.copy': 'പകർത്തുക',
         'apps.modal.copied': 'പകർത്തി!',
@@ -451,10 +451,10 @@
         'apps.jargon.label': 'सरल करने के लिए पाठ',
         'apps.jargon.placeholder': 'कोई औपचारिक ईमेल, नियम या कठिन वाक्य यहाँ लिखें...',
         'apps.jargon.action': 'पाठ सरल करें',
-        'apps.jargon.sample1Label': 'औपचारिक ईमेल वाक्य',
-        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
-        'apps.jargon.sample2Label': 'नियम सूचना वाक्य',
-        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.jargon.sample1Label': 'औपचारिक पत्र वाक्य',
+        'apps.jargon.sample1Value': 'उपर्युक्त संदर्भ में आपको सूचित किया जाता है कि निर्धारित समय-सीमा के भीतर अपेक्षित दस्तावेज़ प्रस्तुत न करने पर आवेदन निरस्त किया जा सकता है।',
+        'apps.jargon.sample2Label': 'कार्यालय सूचना वाक्य',
+        'apps.jargon.sample2Value': 'संबंधित अधिकारी की पूर्वानुमति के पश्चात् ही प्रतिपूर्ति अनुरोध पर अग्रिम कार्यवाही संभव हो सकेगी।',
         'apps.poem.badge': 'सौम्य संपादक',
         'apps.poem.tag': 'आपकी आवाज़ सुरक्षित',
         'apps.poem.title': 'तुरंत कविता परीक्षक',
@@ -464,8 +464,8 @@
         'apps.poem.label': 'आपकी कविता की पंक्तियाँ',
         'apps.poem.placeholder': 'कविता का एक छंद या पूरी रचना यहाँ लिखें...',
         'apps.poem.action': 'कविता जाँचें',
-        'apps.poem.sample1Label': '4-पंक्ति अंग्रेज़ी छंद',
-        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample1Label': 'सुबह की कविता (4 पंक्तियाँ)',
+        'apps.poem.sample1Value': 'खिड़की की चौखट पर सुबह की धूप उतरती है,\nजहाँ दो गौरैया दानों पर बतियाती हैं।\nरात को खुली छूट गई मेरी कापी के\nतीन पन्ने हवा ने चुपचाप पलट दिए।',
         'apps.poem.sample2Label': 'चिंतनशील दोहा',
         'apps.poem.sample2Value': 'बारिश के बाद नीम की छाँव तले,\nआँगन की बूँदें आसमान का टुकड़ा थामे हैं।',
         'apps.roots.badge': '5 भाषाएँ',
@@ -475,12 +475,12 @@
         'apps.roots.open': 'शब्द जड़ें देखें',
         'apps.roots.modalDesc': 'मलयालम, अंग्रेज़ी, फ़्रेंच, जर्मन या स्पेनिश का कोई भी शब्द लिखें।',
         'apps.roots.label': 'शब्द लिखें',
-        'apps.roots.placeholder': 'जैसे: Coir (കയർ), Saudade, Papillon, Fernweh, Sobremesa...',
+        'apps.roots.placeholder': 'जैसे: जुगाड़, कयर, ചക്ക, Fernweh, flâneur...',
         'apps.roots.action': 'शब्द खोजें',
-        'apps.roots.sample1Label': 'Coir (കയർ)',
-        'apps.roots.sample1Value': 'Coir (കയർ)',
-        'apps.roots.sample2Label': 'Saudade',
-        'apps.roots.sample2Value': 'Saudade',
+        'apps.roots.sample1Label': 'जुगाड़',
+        'apps.roots.sample1Value': 'जुगाड़',
+        'apps.roots.sample2Label': 'कयर (Coir)',
+        'apps.roots.sample2Value': 'कयर',
         'apps.modal.trySample': 'नमूना आज़माएँ:',
         'apps.modal.copy': 'कॉपी करें',
         'apps.modal.copied': 'कॉपी हो गया!',
@@ -725,10 +725,10 @@
         'apps.jargon.label': 'Text zum Vereinfachen',
         'apps.jargon.placeholder': 'E-Mail-Satz, Hinweis oder komplizierten Text hier einfügen...',
         'apps.jargon.action': 'Text vereinfachen',
-        'apps.jargon.sample1Label': 'Büro-E-Mail-Satz',
-        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
-        'apps.jargon.sample2Label': 'Formeller Hinweissatz',
-        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.jargon.sample1Label': 'Behörden-Satz',
+        'apps.jargon.sample1Value': 'Gemäß unserer vorherigen Mitteilung möchten wir Sie darüber in Kenntnis setzen, dass eine Bearbeitung Ihres Antrags erst nach Abschluss der Prüfung erfolgen kann.',
+        'apps.jargon.sample2Label': 'Formeller Hinweis',
+        'apps.jargon.sample2Value': 'Bei Nichteinreichung der erforderlichen Unterlagen innerhalb der festgelegten Frist behalten wir uns eine vorübergehende Sperrung vor.',
         'apps.poem.badge': 'Sanfter Blick',
         'apps.poem.tag': 'Stimme bewahren',
         'apps.poem.title': 'Sofort-Gedichtprüfer',
@@ -739,7 +739,7 @@
         'apps.poem.placeholder': 'Eine Strophe oder ein kurzes Gedicht einfügen...',
         'apps.poem.action': 'Gedicht prüfen',
         'apps.poem.sample1Label': '4-zeilige Strophe',
-        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample1Value': 'Morgenlicht fällt still über das Fensterbrett,\nwo zwei Spatzen um Krümel streiten.\nich vergaß gestern das Notizbuch zu schließen,\nund der Wind blätterte drei Seiten weiter.',
         'apps.poem.sample2Label': 'Ruhiges Verspaar',
         'apps.poem.sample2Value': 'Nach dem Regen unter dem Neembaum\nhält jede Pfütze ein Stück Himmel.',
         'apps.roots.badge': '5 Sprachen',
@@ -749,12 +749,12 @@
         'apps.roots.open': 'Wurzeln entdecken',
         'apps.roots.modalDesc': 'Wählen Sie ein Wort auf Malayalam, Englisch, Französisch, Deutsch oder Spanisch.',
         'apps.roots.label': 'Wort eingeben',
-        'apps.roots.placeholder': 'Zum Beispiel: Coir (കയർ), Saudade, Papillon, Fernweh, Sobremesa...',
+        'apps.roots.placeholder': 'Zum Beispiel: Fernweh, Zeitgeist, കയർ, flâneur, Coir...',
         'apps.roots.action': 'Wort erkunden',
-        'apps.roots.sample1Label': 'Coir (കയർ)',
-        'apps.roots.sample1Value': 'Coir (കയർ)',
-        'apps.roots.sample2Label': 'Saudade',
-        'apps.roots.sample2Value': 'Saudade',
+        'apps.roots.sample1Label': 'Fernweh',
+        'apps.roots.sample1Value': 'Fernweh',
+        'apps.roots.sample2Label': 'Zeitgeist',
+        'apps.roots.sample2Value': 'Zeitgeist',
         'apps.modal.trySample': 'Beispiel testen:',
         'apps.modal.copy': 'Kopieren',
         'apps.modal.copied': 'Kopiert!',
@@ -1023,12 +1023,12 @@
         'apps.roots.open': 'Explore Roots',
         'apps.roots.modalDesc': 'Enter any word in Malayalam, English, French, German, or Spanish to see its origin and a simple memory tip.',
         'apps.roots.label': 'Enter a word',
-        'apps.roots.placeholder': 'Try Coir (കയർ), Saudade, Papillon, Fernweh, or Sobremesa...',
+        'apps.roots.placeholder': 'Try coir, saudade, കയർ, Fernweh, flâneur, or sobremesa...',
         'apps.roots.action': 'Explore Word',
-        'apps.roots.sample1Label': 'Coir (കയർ)',
-        'apps.roots.sample1Value': 'Coir (കയർ)',
-        'apps.roots.sample2Label': 'Saudade',
-        'apps.roots.sample2Value': 'Saudade',
+        'apps.roots.sample1Label': 'coir',
+        'apps.roots.sample1Value': 'coir',
+        'apps.roots.sample2Label': 'saudade',
+        'apps.roots.sample2Value': 'saudade',
         'apps.modal.trySample': 'Try a sample:',
         'apps.modal.copy': 'Copy',
         'apps.modal.copied': 'Copied!',
@@ -1273,10 +1273,10 @@
         'apps.jargon.label': 'Texte à simplifier',
         'apps.jargon.placeholder': 'Collez ici un e-mail formel, un règlement ou une phrase compliquée...',
         'apps.jargon.action': 'Simplifier le texte',
-        'apps.jargon.sample1Label': 'Phrase d’e-mail formel',
-        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
+        'apps.jargon.sample1Label': 'Courriel formel',
+        'apps.jargon.sample1Value': 'Suite à notre précédent échange, nous vous informons qu’il ne nous est pas possible d’accélérer votre demande avant la clôture de l’audit trimestriel.',
         'apps.jargon.sample2Label': 'Notice officielle',
-        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.jargon.sample2Value': 'À défaut de transmission des pièces justificatives requises dans les délais impartis, l’accès au portail pourra être suspendu.',
         'apps.poem.badge': 'Relecture douce',
         'apps.poem.tag': 'Respecte votre voix',
         'apps.poem.title': 'Vérificateur de poème',
@@ -1287,7 +1287,7 @@
         'apps.poem.placeholder': 'Collez ici une strophe ou un poème entier...',
         'apps.poem.action': 'Vérifier le poème',
         'apps.poem.sample1Label': 'Strophe de 4 vers',
-        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample1Value': 'La lumière du matin glisse sur le rebord calme,\noù deux moineaux se disputent des miettes.\nj’ai oublié de refermer le carnet hier soir,\net le vent a tourné trois pages pour moi.',
         'apps.poem.sample2Label': 'Distique méditatif',
         'apps.poem.sample2Value': 'Sous le margousier après la pluie,\nchaque flaque garde un éclat de ciel.',
         'apps.roots.badge': '5 langues',
@@ -1297,12 +1297,12 @@
         'apps.roots.open': 'Explorer les racines',
         'apps.roots.modalDesc': 'Entrez un mot en malayalam, anglais, français, allemand ou espagnol.',
         'apps.roots.label': 'Entrez un mot',
-        'apps.roots.placeholder': 'Ex. : Coir (കയർ), Saudade, Papillon, Fernweh, Sobremesa...',
+        'apps.roots.placeholder': 'Ex. : flâneur, retrouvailles, കയർ, Fernweh, coir...',
         'apps.roots.action': 'Explorer le mot',
-        'apps.roots.sample1Label': 'Coir (കയർ)',
-        'apps.roots.sample1Value': 'Coir (കയർ)',
-        'apps.roots.sample2Label': 'Saudade',
-        'apps.roots.sample2Value': 'Saudade',
+        'apps.roots.sample1Label': 'flâneur',
+        'apps.roots.sample1Value': 'flâneur',
+        'apps.roots.sample2Label': 'retrouvailles',
+        'apps.roots.sample2Value': 'retrouvailles',
         'apps.modal.trySample': 'Essayer un exemple :',
         'apps.modal.copy': 'Copier',
         'apps.modal.copied': 'Copié !',
@@ -4293,28 +4293,73 @@
     const text = String(rawText || '').trim();
     const activeLang = VALID_LANGS.includes(lang) ? lang : DEFAULT_LANG;
 
-    const mockStrings = {
+    const langConfig = {
       ml: {
         jargonHeading: 'ലളിതവും സൗഹൃദപരവുമായ രൂപം:',
         jargonBulletsTitle: '3 ചെറു കുറിപ്പുകൾ:',
         jargonB1: (w, s) => `• വ്യക്തമായ ഭാഷ: കടുപ്പമുള്ള വാക്കുകൾ ലളിതമാക്കി (${w} -> ${s} വാക്കുകൾ).`,
         jargonB2: '• പ്രധാന കാര്യം: വായനക്കാരൻ ചെയ്യേണ്ട പ്രധാന കാര്യം വ്യക്തമായി കാണിക്കുന്നു.',
         jargonB3: '• ശൈലി: സൗമ്യവും നേരിട്ടുള്ളതുമായ സംസാരരീതി.',
+        jargonRules: [
+          ['പ്രസ്തുത വിഷയവുമായി ബന്ധപ്പെട്ട്,', 'ഈ വിഷയത്തിൽ,'],
+          ['താങ്കളുടെ അപേക്ഷ പരിശോധിച്ചതിനുശേഷം മാത്രമേ തുടർനടപടികൾ സ്വീകരിക്കുവാൻ സാധിക്കുകയുള്ളൂ എന്ന് ഇതിനാൽ അറിയിച്ചുകൊള്ളുന്നു.', 'നിങ്ങളുടെ അപേക്ഷ പരിശോധിച്ച ശേഷമേ അടുത്ത പടി എടുക്കാൻ കഴിയൂ.'],
+          ['മേൽപ്പറഞ്ഞ കാരണങ്ങളാൽ,', 'ഇതിനാൽ,'],
+          ['പ്രസ്തുത രേഖകൾ നിശ്ചിത സമയപരിധിക്കുള്ളിൽ സമർപ്പിക്കുവാൻ കഴിയാത്തപക്ഷം പ്രവേശനം താൽക്കാലികമായി നിർത്തിവയ്ക്കുന്നതായിരിക്കും.', 'ആവശ്യമായ രേഖകൾ സമയത്ത് നൽകിയില്ലെങ്കിൽ പ്രവേശനം താൽക്കാലികമായി നിർത്തിവച്ചേക്കാം.'],
+          ['താങ്കളുടെ', 'നിങ്ങളുടെ'],
+          ['പ്രസ്തുത', 'ഈ'],
+          ['ഇതിനാൽ അറിയിച്ചുകൊള്ളുന്നു', 'അറിയിക്കുന്നു']
+        ],
         poemHeading: 'സൗമ്യമായ കവിതാ പരിശോധന:',
         poemIntro: 'നിങ്ങളുടെ വരികൾക്ക് മനോഹരമായ താളവും വ്യക്തതയുമുണ്ട്.',
-        poemGrammarCap: '• വ്യാകരണ കുറിപ്പ്: വരിയിലെ ചെറിയ "i" വലിയ അക്ഷരം "I" ആക്കാവുന്നതാണ് (ശൈലിയായി ഉപയോഗിച്ചതല്ലെങ്കിൽ).',
+        poemGrammarCap: '• വ്യാകരണ കുറിപ്പ്: വരിയുടെ തുടക്കത്തിലെ ചെറിയ അക്ഷരം ("i" / "ich" / "j’ai") ശൈലിയല്ലെങ്കിൽ വലിയ അക്ഷരമാക്കാം.',
         poemSpellingTip: '• അക്ഷരശുദ്ധി: ചെറിയൊരു ടൈപ്പിംഗ് പിശക് ശ്രദ്ധയിൽപ്പെട്ടു ("recieve" / "untill" പോലുള്ളവ).',
         poemClean: '• വ്യാകരണവും അക്ഷരശുദ്ധിയും: വരികൾ വളരെ വൃത്തിയുള്ളതാണ്—പ്രത്യേക പിശകുകളൊന്നുമില്ല.',
         poemFlow: (n, avg) => `• താളവും ഒഴുക്കും: ${n} വരികൾ (വരിയിൽ ശരാശരി ~${avg} വാക്കുകൾ), വായിക്കാൻ സുഖമുള്ള വേഗത.`,
         poemVoice: '• കവിയുടെ ശൈലി: നിങ്ങളുടെ ഭാവനയും വാക്കുകളുടെ തനിമയും അതേപടി കാത്തുസൂക്ഷിച്ചിരിക്കുന്നു.',
         poemTip: 'സൗമ്യ നിർദ്ദേശം: ഈ കവിത ഒരിക്കൽ ഉറക്കെ വായിച്ചുനോക്കൂ—ശ്വാസം നിർത്തുന്നിടം മികച്ച വരിമുറിയാകും.',
         rootHeading: (w) => `പദവേരുകൾ: ${w}`,
-        coirSummary: 'ഉത്ഭവം: മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
-        coirB1: '• ഭാഷാ യാത്ര: മലയാളം "കയർ" -> പോർച്ചുഗീസ് "cairo" -> ഇംഗ്ലീഷ് "coir" (കേരളത്തിലെ കച്ചവട പാതകളിലൂടെ).',
-        coirB2: '• ഓർമ്മക്കുറിപ്പ്: "കയർ" എന്ന പദം തന്നെയാണ് ഇംഗ്ലീഷിൽ "coir" ആയി മാറിയത്.',
-        saudadeSummary: 'ഉത്ഭവം: ലാറ്റിൻ "solitas" (ഏകാന്തത) എന്നതിൽ നിന്ന് പോർച്ചുഗീസ് "Saudade" ഉണ്ടായി.',
-        saudadeB1: '• അർത്ഥം: അകലെയുള്ള ഒരാളെയോ മനോഹരമായ കാലത്തെയോ കുറിച്ചുള്ള മധുരനൊമ്പരമാർന്ന ഓർമ്മ.',
-        saudadeB2: '• ഓർമ്മക്കുറിപ്പ്: "Solitude" എന്ന വാക്കുമായി ബന്ധപ്പെടുത്തി "Saudade" ഓർക്കാം.',
+        roots: {
+          coir: [
+            'ഉത്ഭവം: മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
+            '• ഭാഷാ യാത്ര: മലയാളം "കയർ" -> പോർച്ചുഗീസ് "cairo" -> ഇംഗ്ലീഷ് "coir" (കേരളത്തിലെ കച്ചവട പാതകളിലൂടെ).',
+            '• ഓർമ്മക്കുറിപ്പ്: "കയർ" എന്ന പദം തന്നെയാണ് ഇംഗ്ലീഷിൽ "coir" ആയി മാറിയത്.'
+          ],
+          chakka: [
+            'ഉത്ഭവം: മലയാളം "ചക്ക" (chakka) എന്ന പദത്തിൽ നിന്നാണ് പോർച്ചുഗീസ് "jaca" വഴി ഇംഗ്ലീഷിൽ "Jackfruit" ഉണ്ടായത്.',
+            '• ഭാഷാ യാത്ര: മലയാളം "ചക്ക" -> പോർച്ചുഗീസ് "jaca" -> ഇംഗ്ലീഷ് "jackfruit".',
+            '• ഓർമ്മക്കുറിപ്പ്: "ചക്ക" -> "ജക്ക" -> "ജാക്ക്ഫ്രൂട്ട്" എന്ന് ഓർക്കാം!'
+          ],
+          jugad: [
+            'ഉത്ഭവം: ഹിന്ദി/ഉർദു "जुगाड़" — പരിമിതമായ വിഭവങ്ങൾ കൊണ്ട് ബുദ്ധിപൂർവ്വം കണ്ടെത്തുന്ന എളുപ്പവഴി.',
+            '• സംസ്കാരം: ദൈനംദിന ജീവിതത്തിലെ സർഗ്ഗാത്മകമായ പ്രശ്നപരിഹാരത്തെ കുറിക്കുന്നു.',
+            '• ഓർമ്മക്കുറിപ്പ്: "ജുഗാഡ്" എന്നത് കുഞ്ഞു തന്ത്രങ്ങളിലൂടെ വലിയ കാര്യം നേടുന്ന കലയാണ്.'
+          ],
+          saudade: [
+            'ഉത്ഭവം: ലാറ്റിൻ "solitas" (ഏകാന്തത) എന്നതിൽ നിന്ന് പോർച്ചുഗീസ് "Saudade" ഉണ്ടായി.',
+            '• അർത്ഥം: അകലെയുള്ള ഒരാളെയോ മനോഹരമായ കാലത്തെയോ കുറിച്ചുള്ള മധുരനൊമ്പരമാർന്ന ഓർമ്മ.',
+            '• ഓർമ്മക്കുറിപ്പ്: "Solitude" എന്ന വാക്കുമായി ബന്ധപ്പെടുത്തി "Saudade" ഓർക്കാം.'
+          ],
+          fernweh: [
+            'ഉത്ഭവം: ജർമ്മൻ "fern" (ദൂരം) + "weh" (വേദന) — ദൂരദേശങ്ങളിലേക്കുള്ള യാത്രാദാഹം.',
+            '• താരതമ്യം: ഗൃഹാതുരത്വം ("Heimweh") എന്നതിന്റെ നേർവിപരീതമാണ് "Fernweh".',
+            '• ഓർമ്മക്കുറിപ്പ്: "Fern" എന്നാൽ ദൂരെ—പുതിയ ഇടങ്ങൾ കാണാനുള്ള കൊതി.'
+          ],
+          zeitgeist: [
+            'ഉത്ഭവം: ജർമ്മൻ "Zeit" (കാലം) + "Geist" (ആത്മാവ്) — ഒരു കാലഘട്ടത്തിന്റെ പൊതുഭാവം.',
+            '• ഉപയോഗം: ഇംഗ്ലീഷിലും ലോകഭാഷകളിലും നേരിട്ട് ഉപയോഗിക്കുന്ന ജർമ്മൻ പദം.',
+            '• ഓർമ്മക്കുറിപ്പ്: "കാലത്തിന്റെ ആത്മാവ്" (Time + Spirit) എന്ന് മനസ്സിൽ വയ്ക്കാം.'
+          ],
+          flaneur: [
+            'ഉത്ഭവം: ഫ്രഞ്ച് "flâner" (ലക്ഷ്യമില്ലാതെ അലഞ്ഞുനടക്കുക) — നഗരക്കാഴ്ചകൾ ആസ്വദിക്കുന്ന സാവധാന സഞ്ചാരി.',
+            '• സാഹിത്യബന്ധം: പത്തൊൻപതാം നൂറ്റാണ്ടിലെ പാരീസ് എഴുത്തുകാരുടെ പ്രിയപ്പെട്ട വാക്ക്.',
+            '• ഓർമ്മക്കുറിപ്പ്: തിരക്കില്ലാതെ നഗരം കണ്ടുനടക്കുന്ന ഒരു നിരീക്ഷകനെ സങ്കല്പിക്കൂ.'
+          ],
+          retrouvailles: [
+            'ഉത്ഭവം: ഫ്രഞ്ച് "retrouver" (വീണ്ടും കണ്ടെത്തുക) — നീണ്ട ഇടവേളയ്ക്ക് ശേഷം പ്രിയപ്പെട്ടവരെ വീണ്ടും കാണുന്നതിന്റെ സന്തോഷം.',
+            '• ഭാവം: വെറും കൂടിക്കാഴ്ചയല്ല, ഹൃദയം നിറയുന്ന വീണ്ടുകാണൽ.',
+            '• ഓർമ്മക്കുറിപ്പ്: "Re-trouver" = വീണ്ടും കണ്ടെത്തുന്നതിന്റെ ആഹ്ലാദം.'
+          ]
+        },
         rootFallbackSummary: (w, fam) => `"${w}" എന്ന വാക്ക് ${fam} ഭാഷാ കുടുംബത്തിൽ നിന്നാണ് വരുന്നത്.`,
         rootFallbackB1: '• ഭാഷാ സൂചന: തലമുറകളിലൂടെ സംസാരത്തിലൂടെ രൂപപ്പെട്ട വേരുകൾ ഇതിനുണ്ട്.',
         rootFallbackB2: (w) => `• ഓർമ്മക്കുറിപ്പ്: "${w}" എന്ന് ഉറക്കെ പറഞ്ഞ് ഒരു ചെറിയ ദൃശ്യം മനസ്സിൽ കാണൂ.`
@@ -4325,71 +4370,218 @@
         jargonB1: (w, s) => `• Clearer words: Trimmed stiff phrasing into warm everyday English (${w} -> ${s} words).`,
         jargonB2: '• Main action: Keeps focus on the exact step and timing the reader needs.',
         jargonB3: '• Reader tone: Polite, direct, and easy to understand on the first read.',
+        jargonRules: [
+          ['pursuant to', 'following'],
+          ['please be advised that', 'just so you know,'],
+          ['we are unable to', 'we cannot'],
+          ['expedite', 'speed up'],
+          ['reimbursement request', 'refund request'],
+          ['prior to', 'before'],
+          ['conclusion of', 'end of'],
+          ['quarterly fiscal audit', 'end-of-quarter check'],
+          ['failure to remit', 'if you do not send'],
+          ['requisite documentation', 'needed forms'],
+          ['within the stipulated timeframe', 'on time'],
+          ['may result in', 'could lead to'],
+          ['temporary suspension of portal privileges', 'a short pause on your account access'],
+          ['utilize', 'use'],
+          ['facilitate', 'help with'],
+          ['leverage', 'use'],
+          ['in order to', 'to'],
+          ['commence', 'start'],
+          ['terminate', 'end'],
+          ['subsequent to', 'after'],
+          ['at your earliest convenience', 'when you have a moment']
+        ],
         poemHeading: 'Gentle Poem Review:',
         poemIntro: 'Your piece carries a warm, steady voice and reads smoothly on the page.',
-        poemGrammarCap: '• Grammar note: Lowercase "i" appears in a line—capitalize to "I" unless lowercase is part of your style.',
+        poemGrammarCap: '• Grammar note: A line begins or contains lowercase ("i" / "ich" / "j’ai")—capitalize unless lowercase is intentional.',
         poemSpellingTip: '• Spelling note: Spotted a small slip (such as "recieve" or "untill") that is easy to fix.',
         poemClean: '• Grammar & spelling: Clean and natural—no distracting typos jumped out.',
         poemFlow: (n, avg) => `• Flow & pacing: ${n} ${n === 1 ? 'line' : 'lines'} (~${avg} words per line), giving a calm, readable rhythm.`,
         poemVoice: '• Voice preserved: Your imagery and personal phrasing stay completely yours.',
         poemTip: 'Gentle suggestion: Read your lines aloud once—wherever you naturally pause is usually the best spot for a line break.',
         rootHeading: (w) => `Word Roots: ${w}`,
-        coirSummary: 'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope made from coconut husk fibers.',
-        coirB1: '• Language journey: Malayalam "kayar" -> Portuguese "cairo" -> English "coir" along Kerala sea trade routes.',
-        coirB2: '• Memory tip: Hear "coir" right inside Malayalam "kayar" (കയർ) — golden coconut fibers twisted into strong rope.',
-        saudadeSummary: 'Origin: From Latin "solitas" (solitude), evolving into Portuguese "saudade."',
-        saudadeB1: '• Meaning & story: A bittersweet, grateful longing for a person, place, or time that meant a lot to you.',
-        saudadeB2: '• Memory tip: Link "saudade" with English "solitude" — a quiet, fond ache for someone far away.',
+        roots: {
+          coir: [
+            'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope made from coconut husk fibers.',
+            '• Language journey: Malayalam "kayar" -> Portuguese "cairo" -> English "coir" along Kerala sea trade routes.',
+            '• Memory tip: Hear "coir" right inside Malayalam "kayar" (കയർ) — golden coconut fibers twisted into strong rope.'
+          ],
+          chakka: [
+            'Origin: From Malayalam "chakka" (ചക്ക), borrowed into Portuguese "jaca" and English "jackfruit."',
+            '• Language journey: Malayalam "chakka" -> Portuguese "jaca" -> English "jackfruit."',
+            '• Memory tip: Hear "chakka" turning into "jaca" and then "jackfruit."'
+          ],
+          jugad: [
+            'Origin: From Hindi/Urdu "जुगाड़" (jugaad) — clever, resourceful problem-solving using whatever is on hand.',
+            '• Story: Celebrates flexible everyday ingenuity.',
+            '• Memory tip: Think of "jugaad" as making a smart fix with what you already have.'
+          ],
+          saudade: [
+            'Origin: From Latin "solitas" (solitude), evolving into Portuguese "saudade."',
+            '• Meaning & story: A bittersweet, grateful longing for a person, place, or time that meant a lot to you.',
+            '• Memory tip: Link "saudade" with "solitude" — a quiet, fond ache for someone far away.'
+          ],
+          fernweh: [
+            'Origin: German compound of "fern" (far) + "weh" (ache) — "farsickness."',
+            '• Contrast: Built as the playful opposite of "Heimweh" (homesickness).',
+            '• Memory tip: "Fern" sounds like "far" — missing places you have not visited yet.'
+          ],
+          zeitgeist: [
+            'Origin: German "Zeit" (time) + "Geist" (spirit) — literally "the spirit of the times."',
+            '• Story: Adopted directly into English and philosophy to capture the mood of an era.',
+            '• Memory tip: Picture "time" + "ghost/spirit" shaping an era’s ideas.'
+          ],
+          flaneur: [
+            'Origin: French "flâner" (to stroll without rush) — an unhurried observer walking city streets.',
+            '• Literary note: Made famous by 19th-century Parisian writers and Baudelaire.',
+            '• Memory tip: Picture someone drifting slowly through a sunlit avenue just to notice life.'
+          ],
+          retrouvailles: [
+            'Origin: French "retrouver" (to find again) — the deep joy of reuniting after a long time apart.',
+            '• Cultural note: Captures both the warmth of reunion and the relief of reconnection.',
+            '• Memory tip: "Re-trouver" = finding a dear friend again.'
+          ]
+        },
         rootFallbackSummary: (w, fam) => `"${w}" comes from the ${fam} family, shaped by everyday speakers across generations.`,
-        rootFallbackB1: '• Next step: Switch USE_MOCK_MODE to false after adding your Groq API secret for deep live etymology.',
+        rootFallbackB1: '• Next step: Connect your Groq API secret on the Worker for live multi-language etymology on rare words.',
         rootFallbackB2: (w) => `• Memory tip: Say "${w}" aloud once alongside a quick mental picture from your own day.`
       },
       hi: {
         jargonHeading: 'सरल और सहज रूप:',
         jargonBulletsTitle: '3 मुख्य बिंदु:',
-        jargonB1: (w, s) => `• स्पष्ट शब्द: कठिन वाक्यांशों को सरल भाषा में बदला गया (${w} -> ${s} शब्द)।`,
-        jargonB2: '• मुख्य बात: पाठक के लिए जरूरी कदम और समय साफ दिखाई देता है।',
+        jargonB1: (w, s) => `• स्पष्ट शब्द: कठिन वाक्यांशों को सरल बोलचाल की भाषा में बदला गया (${w} -> ${s} शब्द)।`,
+        jargonB2: '• मुख्य बात: पाठक के लिए ज़रूरी कदम और समय साफ दिखाई देता है।',
         jargonB3: '• लहज़ा: विनम्र, सीधा और पहली बार में ही समझने लायक।',
+        jargonRules: [
+          ['उपर्युक्त संदर्भ में आपको सूचित किया जाता है कि', 'इस विषय में,'],
+          ['निर्धारित समय-सीमा के भीतर अपेक्षित दस्तावेज़ प्रस्तुत न करने पर आवेदन निरस्त किया जा सकता है।', 'समय पर ज़रूरी कागज़ात न देने पर आपका आवेदन रद्द हो सकता है।'],
+          ['संबंधित अधिकारी की पूर्वानुमति के पश्चात् ही प्रतिपूर्ति अनुरोध पर अग्रिम कार्यवाही संभव हो सकेगी।', 'अधिकारी की मंज़ूरी के बाद ही रिफंड पर अगली कार्रवाई हो पाएगी।'],
+          ['के पश्चात्', 'के बाद'],
+          ['पूर्वानुमति', 'मंज़ूरी'],
+          ['अपेक्षित दस्तावेज़', 'ज़रूरी कागज़ात']
+        ],
         poemHeading: 'कविता की कोमल समीक्षा:',
         poemIntro: 'आपकी पंक्तियों में एक सहज लय और साफ भावना झलकती है।',
-        poemGrammarCap: '• व्याकरण संकेत: एक पंक्ति में छोटा "i" है—यदि शैली का हिस्सा न हो तो इसे "I" कर सकते हैं।',
+        poemGrammarCap: '• व्याकरण संकेत: किसी पंक्ति की शुरुआत छोटे अक्षर ("i" / "ich" / "j’ai") से हुई है—शैली का हिस्सा न हो तो बड़ा अक्षर लिखें।',
         poemSpellingTip: '• वर्तनी संकेत: एक छोटी वर्तनी चूक ("recieve" / "untill" जैसी) दिखी जिसे सुधारा जा सकता है।',
         poemClean: '• व्याकरण और वर्तनी: रचना साफ-सुथरी और स्वाभाविक है।',
         poemFlow: (n, avg) => `• लय और प्रवाह: ${n} पंक्तियाँ (औसतन ~${avg} शब्द प्रति पंक्ति) पढ़ने में शांत प्रवाह बनाती हैं।`,
         poemVoice: '• आपकी आवाज़ सुरक्षित: आपके बिंब और कहने का अंदाज़ पूरी तरह सुरक्षित हैं।',
         poemTip: 'सौम्य सुझाव: अपनी कविता को एक बार धीरे से पढ़कर देखें—जहाँ स्वाभाविक विराम आए, वहीं पंक्ति बदलना अच्छा रहता है।',
         rootHeading: (w) => `शब्द मूल: ${w}`,
-        coirSummary: 'मूल: मलयालम शब्द "कयर" (കയർ) से आया, जिसका अर्थ नारियल के रेशे से बनी रस्सी है।',
-        coirB1: '• भाषा यात्रा: मलयालम "kayar" -> पुर्तगाली "cairo" -> अंग्रेज़ी "coir"।',
-        coirB2: '• स्मृति सूत्र: "coir" को मलयालम "kayar" की ध्वनि से जोड़कर याद रखें।',
-        saudadeSummary: 'मूल: लैटिन "solitas" (एकांत) से पुर्तगाली शब्द "Saudade" बना।',
-        saudadeB1: '• अर्थ: किसी प्रिय व्यक्ति या बीते पल की मीठी, भावुक याद।',
-        saudadeB2: '• स्मृति सूत्र: "Saudade" को अंग्रेज़ी शब्द "Solitude" से जोड़कर याद करें।',
+        roots: {
+          coir: [
+            'मूल: मलयालम शब्द "कयर" (കയർ) से अंग्रेज़ी "Coir" बना, जिसका अर्थ नारियल के रेशे से बनी रस्सी है।',
+            '• भाषा यात्रा: मलयालम "kayar" -> पुर्तगाली "cairo" -> अंग्रेज़ी "coir"।',
+            '• स्मृति सूत्र: "coir" को मलयालम "kayar" की ध्वनि से जोड़कर याद रखें।'
+          ],
+          chakka: [
+            'मूल: मलयालम शब्द "ചക്ക" (चक्का) से पुर्तगाली "jaca" होते हुए अंग्रेज़ी "Jackfruit" बना।',
+            '• भाषा यात्रा: मलयालम "chakka" -> पुर्तगाली "jaca" -> अंग्रेज़ी "jackfruit"।',
+            '• स्मृति सूत्र: "चक्का" से "जाका" और फिर "जैकफ्रूट" याद रखें।'
+          ],
+          jugad: [
+            'मूल: हिन्दी/उर्दू "जुगाड़" — सीमित साधनों से सूझबूझ भरा सरल उपाय निकालना।',
+            '• संस्कृति: रोज़मर्रा की रचनात्मक सोच और व्यावहारिक कौशल का प्रतीक।',
+            '• स्मृति सूत्र: कम सामान में काम बन जाए—वही "जुगाड़" है।'
+          ],
+          saudade: [
+            'मूल: लैटिन "solitas" (एकांत) से पुर्तगाली शब्द "Saudade" बना।',
+            '• अर्थ: किसी प्रिय व्यक्ति या बीते पल की मीठी, भावुक याद।',
+            '• स्मृति सूत्र: "Saudade" को अंग्रेज़ी शब्द "Solitude" से जोड़कर याद करें।'
+          ],
+          fernweh: [
+            'मूल: जर्मन "fern" (दूर) + "weh" (पीड़ा) — दूर देश घूमने की गहरी चाह।',
+            '• विशेषता: यह "घर की याद" (Heimweh) का ठीक उल्टा भाव है।',
+            '• स्मृति सूत्र: "Fern" यानी दूर—नई जगहों के लिए मन की पुकार।'
+          ],
+          zeitgeist: [
+            'मूल: जर्मन "Zeit" (समय) + "Geist" (आत्मा) — किसी युग की प्रमुख सोच और भावना।',
+            '• प्रयोग: साहित्य और इतिहास में किसी दौर के मिज़ाज को दर्शाने के लिए प्रयुक्त।',
+            '• स्मृति सूत्र: समय + आत्मा = "युग-चेतना"।'
+          ],
+          flaneur: [
+            'मूल: फ़्रेंच "flâner" (बिना जल्दी के घूमना) — शहर की गलियों को निहारता शांत यात्री।',
+            '• साहित्य: उन्नीसवीं सदी के पेरिस साहित्य में बेहद लोकप्रिय शब्द।',
+            '• स्मृति सूत्र: बिना हड़बड़ी के शहर की रौनक देखने वाला पाठक।'
+          ],
+          retrouvailles: [
+            'मूल: फ़्रेंच "retrouver" (फिर से पाना) — लंबे समय बाद अपनों से मिलने की मधुर खुशी।',
+            '• भाव: बिछड़ने के बाद दोबारा मिलने का दिल छूने वाला अहसास।',
+            '• स्मृति सूत्र: "Re-trouver" यानी खोए हुए अपनेपन को फिर से पाना।'
+          ]
+        },
         rootFallbackSummary: (w, fam) => `"${w}" शब्द ${fam} परिवार से जुड़ा प्रतीत होता है।`,
         rootFallbackB1: '• भाषा संकेत: समय के साथ बोलचाल में इसकी ध्वनि और अर्थ विकसित हुए।',
         rootFallbackB2: (w) => `• स्मृति सूत्र: "${w}" को ज़ोर से बोलकर किसी परिचित दृश्य से जोड़ें।`
       },
       de: {
-        jargonHeading: 'Herzliches Alltagsdeutsch / Klartext:',
+        jargonHeading: 'Herzliches Alltagsdeutsch:',
         jargonBulletsTitle: '3-Punkte-Zusammenfassung:',
         jargonB1: (w, s) => `• Klarere Worte: Steife Wendungen vereinfacht (${w} -> ${s} Wörter).`,
         jargonB2: '• Kernpunkt: Zeigt sofort, was konkret zu tun ist.',
         jargonB3: '• Tonfall: Freundlich, direkt und auf den ersten Blick verständlich.',
+        jargonRules: [
+          ['Gemäß unserer vorherigen Mitteilung möchten wir Sie darüber in Kenntnis setzen, dass', 'Wie schon besprochen:'],
+          ['eine Bearbeitung Ihres Antrags erst nach Abschluss der Prüfung erfolgen kann.', 'Wir können Ihren Antrag erst bearbeiten, wenn die Prüfung fertig ist.'],
+          ['Bei Nichteinreichung der erforderlichen Unterlagen innerhalb der festgelegten Frist behalten wir uns eine vorübergehende Sperrung vor.', 'Wenn die nötigen Unterlagen nicht pünktlich eingehen, pausieren wir den Zugang kurzzeitig.'],
+          ['darüber in Kenntnis setzen', 'Ihnen sagen'],
+          ['innerhalb der festgelegten Frist', 'pünktlich'],
+          ['erforderlichen Unterlagen', 'nötigen Unterlagen']
+        ],
         poemHeading: 'Sanfte Gedicht-Rückmeldung:',
         poemIntro: 'Ihre Zeilen tragen eine ruhige, stimmige Stimme und lesen sich flüssig.',
-        poemGrammarCap: '• Grammatikhinweis: Ein kleingeschriebenes „i“ kann groß („I“) geschrieben werden, sofern Kleinschreibung kein Stilmittel ist.',
+        poemGrammarCap: '• Grammatikhinweis: Eine Zeile beginnt kleingeschrieben (z. B. „ich“ / „i“ / „j’ai“)—großschreiben, sofern Kleinschreibung kein Stilmittel ist.',
         poemSpellingTip: '• Rechtschreibhinweis: Ein kleiner Tippfehler (wie „recieve“ oder „untill“) lässt sich leicht korrigieren.',
         poemClean: '• Grammatik & Rechtschreibung: Sauber und stimmig—keine störenden Fehler gefunden.',
         poemFlow: (n, avg) => `• Rhythmus & Fluss: ${n} ${n === 1 ? 'Zeile' : 'Zeilen'} (~${avg} Wörter pro Zeile) sorgen für ein ruhiges Lesetempo.`,
         poemVoice: '• Stimme bewahrt: Ihre Bilder und Ihre persönliche Sprache bleiben vollständig erhalten.',
         poemTip: 'Kleiner Tipp: Lesen Sie die Strophe einmal laut—natürliche Atempausen zeigen oft den besten Zeilenumbruch.',
         rootHeading: (w) => `Wortwurzeln: ${w}`,
-        coirSummary: 'Herkunft: Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur oder Seil aus Kokosfasern.',
-        coirB1: '• Sprachreise: Malayalam „kayar“ -> Portugiesisch „cairo“ -> Englisch „coir“.',
-        coirB2: '• Merkhilfe: Hören Sie „coir“ direkt im Wort „kayar“ — goldene Kokosfasern als Seil.',
-        saudadeSummary: 'Herkunft: Aus dem Lateinischen „solitas“ (Einsamkeit) ins Portugiesische „Saudade“.',
-        saudadeB1: '• Bedeutung: Eine bittersüße, dankbare Sehnsucht nach einem fernen Menschen oder Moment.',
-        saudadeB2: '• Merkhilfe: Verbinden Sie „Saudade“ mit „Solitude“ (stille Sehnsucht).',
+        roots: {
+          coir: [
+            'Herkunft: Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur oder Seil aus Kokosfasern.',
+            '• Sprachreise: Malayalam „kayar“ -> Portugiesisch „cairo“ -> Englisch „coir“.',
+            '• Merkhilfe: Hören Sie „coir“ direkt im Wort „kayar“ — goldene Kokosfasern als Seil.'
+          ],
+          chakka: [
+            'Herkunft: Aus Malayalam „chakka“ (ചക്ക) über Portugiesisch „jaca“ zu „Jackfruit“.',
+            '• Sprachreise: Malayalam „chakka“ -> Portugiesisch „jaca“ -> Englisch/Deutsch „Jackfruit“.',
+            '• Merkhilfe: Aus „chakka“ wurde „jaca“ und schließlich „Jackfruit“.'
+          ],
+          jugad: [
+            'Herkunft: Aus dem Hindi/Urdu „जुगाड़“ — einfallsreiche Lösung mit einfachen Mitteln.',
+            '• Kultur: Steht für spontane Alltagskreativität.',
+            '• Merkhilfe: Mit wenig Material etwas Kluges zaubern — genau das ist Jugaad.'
+          ],
+          saudade: [
+            'Herkunft: Aus dem Lateinischen „solitas“ (Einsamkeit) ins Portugiesische „Saudade“.',
+            '• Bedeutung: Eine bittersüße, dankbare Sehnsucht nach einem fernen Menschen oder Moment.',
+            '• Merkhilfe: Verbinden Sie „Saudade“ mit „Solitude“ (stille Sehnsucht).'
+          ],
+          fernweh: [
+            'Herkunft: Deutsch aus „fern“ + „weh“ — die Sehnsucht nach fernen Ländern.',
+            '• Gegensatz: Bewusst als Gegenstück zu „Heimweh“ gebildet.',
+            '• Merkhilfe: Wenn der Horizont ruft statt das Zuhause, ist das Fernweh.'
+          ],
+          zeitgeist: [
+            'Herkunft: Deutsch aus „Zeit“ + „Geist“ — das geistige Klima einer Epoche.',
+            '• Wirkung: Als deutsches Lehnwort weltweit im Englischen und Französischen genutzt.',
+            '• Merkhilfe: „Zeit“ + „Geist“ = der unsichtbare Pulsschlag einer Generation.'
+          ],
+          flaneur: [
+            'Herkunft: Französisch „flâner“ (gemächlich schlendern) — ein aufmerksamer Stadtspaziergänger.',
+            '• Literatur: Geprägt im Paris des 19. Jahrhunderts als Figur ruhiger Beobachtung.',
+            '• Merkhilfe: Jemand, der ohne Eile durch Straßen geht und Details sammelt.'
+          ],
+          retrouvailles: [
+            'Herkunft: Französisch „retrouver“ (wiederfinden) — die tiefe Freude eines langen Wiedersehens.',
+            '• Klang: Warmes Wort speziell für das Wiederfinden nach langer Trennung.',
+            '• Merkhilfe: „Re-trouver“ = einen geliebten Menschen wiederfinden.'
+          ]
+        },
         rootFallbackSummary: (w, fam) => `„${w}“ gehört zur Familie ${fam} und trägt historisch gewachsene Wortwurzeln.`,
         rootFallbackB1: '• Sprachspur: Alltagssprache verband ältere Wurzeln mit lebendigen Klängen.',
         rootFallbackB2: (w) => `• Merkhilfe: Sprechen Sie „${w}“ einmal laut aus und verbinden Sie es mit einem klaren Bild.`
@@ -4400,59 +4592,86 @@
         jargonB1: (w, s) => `• Mots plus clairs : Formules figées allégées (${w} -> ${s} mots).`,
         jargonB2: '• Action clé : Met en avant l’étape utile et le délai réel.',
         jargonB3: '• Ton : Poli, direct et fluide dès la première lecture.',
+        jargonRules: [
+          ['Suite à notre précédent échange, nous vous informons qu’il ne nous est pas possible d’accélérer votre demande avant la clôture de l’audit trimestriel.', 'Comme convenu, nous ne pouvons pas traiter votre demande plus vite avant la fin de la vérification trimestrielle.'],
+          ['À défaut de transmission des pièces justificatives requises dans les délais impartis, l’accès au portail pourra être suspendu.', 'Si vous n’envoyez pas les documents demandés à temps, votre accès au portail pourra être mis en pause.'],
+          ['nous vous informons que', 'sachez que'],
+          ['pièces justificatives requises', 'documents demandés'],
+          ['dans les délais impartis', 'à temps']
+        ],
         poemHeading: 'Relecture douce du poème :',
         poemIntro: 'Votre texte garde une voix sincère et se lit avec naturel.',
-        poemGrammarCap: '• Grammaire : Un « i » minuscule apparaît dans un vers—mettez « I » en majuscule sauf choix stylistique.',
+        poemGrammarCap: '• Grammaire : Une minuscule apparaît en début de vers (« j’ai » / « i » / « ich »)—mettez une majuscule sauf choix stylistique.',
         poemSpellingTip: '• Orthographe : Petite coquille repérée (comme « recieve » ou « untill »), facile à corriger.',
         poemClean: '• Grammaire & orthographe : Texte propre et fluide, sans faute gênante.',
-        poemFlow: (n, avg) => `• Rythme : ${n} ${n === 1 ? 'vers' : 'vers'} (~${avg} mots par ligne) offrant une cadence posée.`,
+        poemFlow: (n, avg) => `• Rythme : ${n} vers (~${avg} mots par ligne) offrant une cadence posée.`,
         poemVoice: '• Voix préservée : Vos images et votre style restent entièrement les vôtres.',
         poemTip: 'Conseil doux : Lisez vos vers à voix haute—vos pauses naturelles indiquent souvent les meilleurs retours à la ligne.',
         rootHeading: (w) => `Racines du mot : ${w}`,
-        coirSummary: 'Origine : Du malayalam « kayar » (കയർ), corde tressée en fibres de noix de coco.',
-        coirB1: '• Voyage du mot : Malayalam « kayar » -> portugais « cairo » -> anglais « coir ».',
-        coirB2: '• Astuce mémo : Entendez « coir » dans le malayalam « kayar » (corde de coco).',
-        saudadeSummary: 'Origine : Du latin « solitas » (solitude) vers le portugais « Saudade ».',
-        saudadeB1: '• Sens : Une nostalgie douce-amère et reconnaissante envers un être ou un souvenir.',
-        saudadeB2: '• Astuce mémo : Reliez « Saudade » à « solitude » — un manque tendre et lumineux.',
+        roots: {
+          coir: [
+            'Origine : Du malayalam « kayar » (കയർ), corde tressée en fibres de noix de coco.',
+            '• Voyage du mot : Malayalam « kayar » -> portugais « cairo » -> anglais « coir ».',
+            '• Astuce mémo : Entendez « coir » dans le malayalam « kayar » (corde de coco).'
+          ],
+          chakka: [
+            'Origine : Du malayalam « chakka » (ചക്ക), passé au portugais « jaca » puis au français/anglais « jacquier / jackfruit ».',
+            '• Voyage du mot : Malayalam « chakka » -> portugais « jaca » -> « jacquier ».',
+            '• Astuce mémo : « Chakka » a donné « jaca » puis le fruit du jacquier.'
+          ],
+          jugad: [
+            'Origine : Du hindi/ourdou « जुगाड़ » — l’art de trouver une solution ingénieuse avec peu de moyens.',
+            '• Culture : Célébration de la débrouillardise créative au quotidien.',
+            '• Astuce mémo : Un bricolage malin né de l’imagination.'
+          ],
+          saudade: [
+            'Origine : Du latin « solitas » (solitude) vers le portugais « Saudade ».',
+            '• Sens : Une nostalgie douce-amère et reconnaissante envers un être ou un souvenir.',
+            '• Astuce mémo : Reliez « Saudade » à « solitude » — un manque tendre et lumineux.'
+          ],
+          fernweh: [
+            'Origine : De l’allemand « fern » (loin) + « weh » (douleur) — la nostalgie des ailleurs lointains.',
+            '• Contraste : L’exact opposé du mal du pays (« Heimweh »).',
+            '• Astuce mémo : L’appel doux des horizons encore inconnus.'
+          ],
+          zeitgeist: [
+            'Origine : De l’allemand « Zeit » (temps) + « Geist » (esprit) — « l’esprit du temps ».',
+            '• Usage : Employé tel quel pour décrire la sensibilité d’une époque.',
+            '• Astuce mémo : Temps + Esprit = l’atmosphère culturelle d’un moment.'
+          ],
+          flaneur: [
+            'Origine : Du français « flâner » (marcher sans hâte) — promeneur curieux qui observe la ville.',
+            '• Histoire littéraire : Chéri par Baudelaire et les chroniqueurs parisiens du XIXe siècle.',
+            '• Astuce mémo : Flâner, c’est savourer le chemin sans regarder sa montre.'
+          ],
+          retrouvailles: [
+            'Origine : Du français « retrouver » — la joie profonde de se revoir après une longue séparation.',
+            '• Nuance : Bien plus fort qu’une simple rencontre : on se retrouve enfin.',
+            '• Astuce mémo : « Re-trouver » quelqu’un avec émotion.'
+          ]
+        },
         rootFallbackSummary: (w, fam) => `« ${w} » vient de la famille ${fam}, façonné par l’usage quotidien au fil du temps.`,
         rootFallbackB1: '• Indice : Les sons reflètent des emprunts anciens entre langues vivantes.',
         rootFallbackB2: (w) => `• Astuce mémo : Prononcez « ${w} » à voix haute avec une image simple en tête.`
       }
     };
 
-    const s = mockStrings[activeLang] || mockStrings.ml;
+    const s = langConfig[activeLang] || langConfig.ml;
 
     if (appType === 'jargon') {
-      const rules = [
-        [/\bpursuant to\b/gi, 'following'],
-        [/\bplease be advised that\b/gi, 'just so you know,'],
-        [/\bwe are unable to\b/gi, 'we cannot'],
-        [/\bexpedite\b/gi, 'speed up'],
-        [/\breimbursement request\b/gi, 'refund request'],
-        [/\bprior to\b/gi, 'before'],
-        [/\bconclusion of\b/gi, 'end of'],
-        [/\bquarterly fiscal audit\b/gi, 'end-of-quarter check'],
-        [/\bfailure to remit\b/gi, 'if you do not send'],
-        [/\brequisite documentation\b/gi, 'needed forms'],
-        [/\bwithin the stipulated timeframe\b/gi, 'on time'],
-        [/\bmay result in\b/gi, 'could lead to'],
-        [/\btemporary suspension of portal privileges\b/gi, 'a short pause on your account access'],
-        [/\butilize\b/gi, 'use'],
-        [/\bfacilitate\b/gi, 'help with'],
-        [/\bleverage\b/gi, 'use'],
-        [/\bin order to\b/gi, 'to'],
-        [/\bcommence\b/gi, 'start'],
-        [/\bterminate\b/gi, 'end'],
-        [/\bsubsequent to\b/gi, 'after'],
-        [/\bat your earliest convenience\b/gi, 'when you have a moment']
-      ];
       let rewritten = text;
-      rules.forEach(([pattern, next]) => {
-        rewritten = rewritten.replace(pattern, next);
+      (s.jargonRules || []).forEach(([from, next]) => {
+        if (from instanceof RegExp) {
+          rewritten = rewritten.replace(from, next);
+        } else {
+          const escaped = String(from).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const startB = /^[A-Za-z0-9]/.test(from) ? '\\b' : '';
+          const endB = /[A-Za-z0-9]$/.test(from) ? '\\b' : '';
+          rewritten = rewritten.replace(new RegExp(`${startB}${escaped}${endB}`, 'gi'), next);
+        }
       });
       rewritten = rewritten.replace(/\s+/g, ' ').trim();
-      if (rewritten) {
+      if (rewritten && /^[a-zà-ÿ]/.test(rewritten)) {
         rewritten = rewritten.charAt(0).toUpperCase() + rewritten.slice(1);
       }
 
@@ -4474,7 +4693,7 @@
       const wordCount = text.split(/\s+/).filter(Boolean).length;
       const notes = [];
 
-      if (/(?:^|\s)i(?:\s|$)/m.test(text)) {
+      if (/(?:^|\s)i(?:\s|$)/m.test(text) || /^(?:ich|j['’]ai)\b/m.test(text)) {
         notes.push(s.poemGrammarCap);
       }
       if (/\b(teh|recieve|seperate|untill|occured|beautifull)\b/i.test(text)) {
@@ -4502,18 +4721,27 @@
     const normalizedFull = text.toLowerCase().trim();
     const key = cleanWord.toLowerCase().replace(/[.,!?;:"'()]/g, '');
 
-    if (normalizedFull.includes('കയർ') || normalizedFull.startsWith('coir')) {
-      return [s.rootHeading('Coir (കയർ)'), s.coirSummary, '', s.coirB1, s.coirB2].join('\n');
-    }
-    if (key === 'saudade') {
-      return [s.rootHeading('Saudade'), s.saudadeSummary, '', s.saudadeB1, s.saudadeB2].join('\n');
+    let rootKey = '';
+    if (normalizedFull.includes('കയർ') || normalizedFull.includes('कयर') || key === 'coir') rootKey = 'coir';
+    else if (normalizedFull.includes('ചക്ക') || key === 'chakka' || key === 'jackfruit') rootKey = 'chakka';
+    else if (normalizedFull.includes('जुगाड़') || key === 'jugaad' || key === 'jugad') rootKey = 'jugad';
+    else if (key === 'saudade') rootKey = 'saudade';
+    else if (key === 'fernweh') rootKey = 'fernweh';
+    else if (key === 'zeitgeist') rootKey = 'zeitgeist';
+    else if (key === 'flâneur' || key === 'flaneur') rootKey = 'flaneur';
+    else if (key === 'retrouvailles') rootKey = 'retrouvailles';
+
+    if (rootKey && s.roots[rootKey]) {
+      return [s.rootHeading(text), ...s.roots[rootKey]].join('\n');
     }
 
     const hasMalayalam = /[\u0D00-\u0D7F]/.test(cleanWord);
+    const hasDevanagari = /[\u0900-\u097F]/.test(cleanWord);
     let guessedFamily = 'English / Indo-European';
     if (hasMalayalam) guessedFamily = 'Malayalam (Dravidian / Sanskrit-influenced)';
+    else if (hasDevanagari) guessedFamily = 'Hindi / Indo-Aryan';
     else if (/[äöüß]/i.test(cleanWord) || /(keit|heit|ung|sch)$/i.test(cleanWord)) guessedFamily = 'German (Germanic)';
-    else if (/[çàèéê]/i.test(cleanWord) || /(eau|eux|oir|ment)$/i.test(cleanWord)) guessedFamily = 'French (Romance / Latin)';
+    else if (/[çàèéêâ]/i.test(cleanWord) || /(eau|eux|oir|ment|eur|ailles)$/i.test(cleanWord)) guessedFamily = 'French (Romance / Latin)';
     else if (/[ñáíóú]/i.test(cleanWord) || /(ción|dad|miento|esa|ito|ita)$/i.test(cleanWord)) guessedFamily = 'Spanish (Romance / Latin)';
 
     return [
