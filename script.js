@@ -3682,24 +3682,196 @@
       { name: 'wide', label: 'Wide Bento Span (Desktop)', type: 'checkbox' }
     ];
 
+    function getGallerySvgKind(meta) {
+      const hay = `${(meta && meta.tag) || ''} ${(meta && meta.title) || ''} ${(meta && meta.location) || ''}`.toLowerCase();
+      if (
+        hay.includes('അച്ചടി') ||
+        hay.includes('ലോഹ അച്ച') ||
+        hay.includes('മൈൻസ്') ||
+        hay.includes('പ്രസ്സ്') ||
+        hay.includes('मुद्रण') ||
+        hay.includes('चल धातु') ||
+        hay.includes('typografie') ||
+        hay.includes('bleilettern') ||
+        hay.includes('mainz') ||
+        hay.includes('printing') ||
+        hay.includes('movable metal type') ||
+        hay.includes('pressroom') ||
+        hay.includes('typographie') ||
+        hay.includes('caractères mobiles') ||
+        hay.includes('mayence')
+      ) {
+        return 'press';
+      }
+      if (
+        hay.includes('സംസ്കാരം') ||
+        hay.includes('കോട്ടോ') ||
+        hay.includes('ക്യോട്ടോ') ||
+        hay.includes('മഴക്കാല പുസ്തകശാല') ||
+        hay.includes('തെരമാച്ചി') ||
+        hay.includes('संस्कृति') ||
+        hay.includes('क्योटो') ||
+        hay.includes('बरसाती') ||
+        hay.includes('kultur') ||
+        hay.includes('kyoto') ||
+        hay.includes('buchladen') ||
+        hay.includes('culture') ||
+        hay.includes('rainy bookshop') ||
+        hay.includes('teramachi') ||
+        hay.includes('librairie sous la pluie')
+      ) {
+        return 'rain-bookshop';
+      }
+      if (
+        hay.includes('ശീലം') ||
+        hay.includes('പ്രഭാതവെളിച്ച') ||
+        hay.includes('തുറന്ന പുസ്തക') ||
+        hay.includes('വായനാമേശ') ||
+        hay.includes('दैनिकी') ||
+        hay.includes('सुबह की धूप') ||
+        hay.includes('खुली किताब') ||
+        hay.includes('ritual') ||
+        hay.includes('sonnenlicht') ||
+        hay.includes('morgentisch') ||
+        hay.includes('sunlit pages') ||
+        hay.includes('morning desk') ||
+        hay.includes('rituel') ||
+        hay.includes('pages au soleil')
+      ) {
+        return 'morning-book';
+      }
+      if (
+        hay.includes('ചരിത്രം') ||
+        hay.includes('ഈജിപ്ഷ്യൻ') ||
+        hay.includes('ഈജിയൻ') ||
+        hay.includes('ശിലാലിഖിത') ||
+        hay.includes('ലിഖിത') ||
+        hay.includes('इतिहास') ||
+        hay.includes('शिलालेख') ||
+        hay.includes('geschichte') ||
+        hay.includes('steininschrift') ||
+        hay.includes('epigrafik') ||
+        hay.includes('history') ||
+        hay.includes('stone inscription') ||
+        hay.includes('hieroglyph') ||
+        hay.includes('epigraphy') ||
+        hay.includes('histoire') ||
+        hay.includes('inscription') ||
+        hay.includes('épigraphie')
+      ) {
+        return 'stone-stele';
+      }
+      return 'quill-book';
+    }
+
+    function getGalleryFallbackSvgMarkup(kind) {
+      const svgs = {
+        press: `
+          <svg viewBox="0 0 180 108" fill="none" aria-hidden="true">
+            <rect x="28" y="88" width="124" height="8" rx="3" fill="#FFF9E6" stroke="#703800" stroke-width="2"/>
+            <path d="M40 88V30C40 24 44 20 50 20H130C136 20 140 24 140 30V88" stroke="#703800" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="40" y1="34" x2="140" y2="34" stroke="#895129" stroke-width="1.8"/>
+            <line x1="90" y1="10" x2="90" y2="48" stroke="#703800" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="72" y1="14" x2="108" y2="14" stroke="#703800" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="72" cy="14" r="3" fill="#fce99c" stroke="#703800" stroke-width="1.8"/>
+            <circle cx="108" cy="14" r="3" fill="#fce99c" stroke="#703800" stroke-width="1.8"/>
+            <rect x="56" y="48" width="68" height="10" rx="2.5" fill="#fce99c" stroke="#703800" stroke-width="2"/>
+            <rect x="49" y="69" width="82" height="19" rx="2.5" fill="#FFF9E6" stroke="#895129" stroke-width="1.8"/>
+            <rect x="55" y="64" width="13" height="14" rx="1.5" fill="#fce99c" stroke="#703800" stroke-width="1.7"/>
+            <rect x="72" y="64" width="13" height="14" rx="1.5" fill="#FFF9E6" stroke="#703800" stroke-width="1.7"/>
+            <rect x="89" y="64" width="13" height="14" rx="1.5" fill="#fce99c" stroke="#703800" stroke-width="1.7"/>
+            <rect x="106" y="64" width="13" height="14" rx="1.5" fill="#FFF9E6" stroke="#703800" stroke-width="1.7"/>
+            <line x1="59" y1="70" x2="64" y2="70" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="76" y1="70" x2="81" y2="70" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="93" y1="70" x2="98" y2="70" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="110" y1="70" x2="115" y2="70" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`,
+        'rain-bookshop': `
+          <svg viewBox="0 0 180 108" fill="none" aria-hidden="true">
+            <line x1="26" y1="14" x2="20" y2="26" stroke="#895129" stroke-width="1.7" stroke-linecap="round"/>
+            <line x1="42" y1="10" x2="36" y2="22" stroke="#895129" stroke-width="1.7" stroke-linecap="round"/>
+            <line x1="142" y1="12" x2="136" y2="24" stroke="#895129" stroke-width="1.7" stroke-linecap="round"/>
+            <line x1="158" y1="16" x2="152" y2="28" stroke="#895129" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M36 94V52C36 25 60 12 90 12C120 12 144 25 144 52V94" stroke="#703800" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M46 94V54C46 32 65 21 90 21C115 21 134 32 134 54V94" stroke="#895129" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="90" y1="21" x2="90" y2="31" stroke="#703800" stroke-width="1.8"/>
+            <ellipse cx="90" cy="39" rx="8" ry="9" fill="#fce99c" stroke="#703800" stroke-width="1.8"/>
+            <line x1="84" y1="39" x2="96" y2="39" stroke="#895129" stroke-width="1.4"/>
+            <path d="M52 72C65 65 78 66 90 73C102 66 115 65 128 72V92C115 86 102 87 90 93C78 87 65 86 52 92V72Z" fill="#FFF9E6" stroke="#703800" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="90" y1="73" x2="90" y2="93" stroke="#703800" stroke-width="1.8"/>
+            <line x1="60" y1="77" x2="80" y2="78" stroke="#895129" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="60" y1="83" x2="78" y2="84" stroke="#895129" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="100" y1="78" x2="120" y2="77" stroke="#895129" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="102" y1="84" x2="120" y2="83" stroke="#895129" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>`,
+        'morning-book': `
+          <svg viewBox="0 0 180 108" fill="none" aria-hidden="true">
+            <path d="M68 48A22 22 0 0 1 112 48" fill="#fce99c" stroke="#703800" stroke-width="2"/>
+            <line x1="90" y1="12" x2="90" y2="21" stroke="#895129" stroke-width="2" stroke-linecap="round"/>
+            <line x1="64" y1="21" x2="70" y2="28" stroke="#895129" stroke-width="2" stroke-linecap="round"/>
+            <line x1="116" y1="21" x2="110" y2="28" stroke="#895129" stroke-width="2" stroke-linecap="round"/>
+            <line x1="48" y1="39" x2="58" y2="41" stroke="#895129" stroke-width="2" stroke-linecap="round"/>
+            <line x1="132" y1="39" x2="122" y2="41" stroke="#895129" stroke-width="2" stroke-linecap="round"/>
+            <line x1="24" y1="90" x2="156" y2="90" stroke="#703800" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M44 62C60 55 75 56 90 64C105 56 120 55 136 62V86C120 80 105 81 90 88C75 81 60 80 44 86V62Z" fill="#FFF9E6" stroke="#703800" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="90" y1="64" x2="90" y2="88" stroke="#703800" stroke-width="1.8"/>
+            <path d="M97 61V75L101 72L105 75V59" fill="#fce99c" stroke="#895129" stroke-width="1.5" stroke-linejoin="round"/>
+            <line x1="54" y1="68" x2="80" y2="70" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="54" y1="75" x2="78" y2="77" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="100" y1="70" x2="126" y2="68" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="100" y1="77" x2="124" y2="75" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`,
+        'stone-stele': `
+          <svg viewBox="0 0 180 108" fill="none" aria-hidden="true">
+            <rect x="44" y="88" width="92" height="8" rx="2.5" fill="#fce99c" stroke="#703800" stroke-width="2"/>
+            <path d="M56 88V38C56 20 71 10 90 10C109 10 124 20 124 38V88Z" fill="#FFF9E6" stroke="#703800" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M63 83V40C63 26 75 18 90 18C105 18 117 26 117 40V83" stroke="#895129" stroke-width="1.4"/>
+            <circle cx="90" cy="31" r="6" fill="#fce99c" stroke="#703800" stroke-width="1.7"/>
+            <path d="M76 31C80 26 100 26 104 31" stroke="#895129" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="66" y1="45" x2="114" y2="45" stroke="#895129" stroke-width="1.5"/>
+            <path d="M71 55L76 49L81 55Z" stroke="#703800" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M87 54C90 50 93 50 96 54C99 58 102 58 105 54" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="66" y1="63" x2="114" y2="63" stroke="#895129" stroke-width="1.5"/>
+            <rect x="72" y="68" width="12" height="10" rx="5" fill="#fce99c" stroke="#703800" stroke-width="1.5"/>
+            <line x1="91" y1="70" x2="108" y2="70" stroke="#703800" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="91" y1="76" x2="104" y2="76" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>`,
+        'quill-book': `
+          <svg viewBox="0 0 180 108" fill="none" aria-hidden="true">
+            <path d="M36 50C54 42 72 44 88 53C104 44 122 42 140 50V86C122 79 104 81 88 89C72 81 54 79 36 86V50Z" fill="#FFF9E6" stroke="#703800" stroke-width="2" stroke-linejoin="round"/>
+            <line x1="88" y1="53" x2="88" y2="89" stroke="#703800" stroke-width="1.8"/>
+            <line x1="46" y1="59" x2="77" y2="61" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="46" y1="67" x2="75" y2="69" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <line x1="46" y1="75" x2="72" y2="77" stroke="#895129" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M104 68C110 42 128 21 151 14C149 34 134 54 109 64Z" fill="#fce99c" stroke="#703800" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M100 73C112 56 128 36 146 20" stroke="#703800" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M126 30L129 36M118 42L122 48" stroke="#895129" stroke-width="1.5" stroke-linecap="round"/>
+            <rect x="140" y="75" width="16" height="15" rx="4" fill="#fce99c" stroke="#703800" stroke-width="1.8"/>
+            <rect x="144" y="70" width="8" height="5" rx="1.5" fill="#FFF9E6" stroke="#703800" stroke-width="1.6"/>
+          </svg>`
+      };
+      return svgs[kind] || svgs['quill-book'];
+    }
+
     function renderEmptyFrame(container, meta) {
       container.innerHTML = '';
+      container.classList.remove('has-photo');
       const empty = document.createElement('div');
       empty.className = 'gallery-empty-frame';
 
       const tag = document.createElement('span');
       tag.className = 'gallery-empty-tag';
-      tag.textContent = meta.tag || 'Archive';
+      tag.textContent = (meta && meta.tag) || 'Archive';
+
+      const svgBox = document.createElement('div');
+      svgBox.className = 'gallery-empty-svg';
+      svgBox.innerHTML = getGalleryFallbackSvgMarkup(getGallerySvgKind(meta));
 
       const title = document.createElement('span');
       title.className = 'gallery-empty-title';
-      title.textContent = meta.title;
+      title.textContent = (meta && meta.title) || '';
 
-      const hint = document.createElement('span');
-      hint.className = 'gallery-empty-hint';
-      hint.textContent = meta.location || 'Photograph slot';
-
-      empty.append(tag, title, hint);
+      empty.append(tag, svgBox, title);
       container.appendChild(empty);
     }
 
@@ -3707,10 +3879,19 @@
       container.innerHTML = '';
       const imgSrc = getPlateImageSrc(meta);
       if (imgSrc) {
+        container.classList.add('has-photo');
         const img = document.createElement('img');
-        img.alt = meta.title || 'Gallery photo';
+        img.className = 'gallery-photo-img';
+        img.alt = (meta && meta.title) || 'Gallery photo';
         img.decoding = 'async';
-        img.onerror = () => renderEmptyFrame(container, meta);
+        img.style.width = '100%';
+        img.style.height = '100%';
+        img.style.objectFit = 'cover';
+        img.style.display = 'block';
+        img.onerror = () => {
+          container.classList.remove('has-photo');
+          renderEmptyFrame(container, meta);
+        };
         img.src = imgSrc;
         container.appendChild(img);
       } else {
