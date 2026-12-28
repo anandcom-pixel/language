@@ -475,12 +475,12 @@
         'apps.roots.open': 'शब्द जड़ें देखें',
         'apps.roots.modalDesc': 'मलयालम, अंग्रेज़ी, फ़्रेंच, जर्मन या स्पेनिश का कोई भी शब्द लिखें।',
         'apps.roots.label': 'शब्द लिखें',
-        'apps.roots.placeholder': 'जैसे: जुगाड़, कयर, ആപ്പിൾ, ചക്ക, Fernweh, flâneur...',
+        'apps.roots.placeholder': 'जैसे: जुगाड़, ആപ്പിൾ, Apple, ചക്ക, Fernweh, flâneur...',
         'apps.roots.action': 'शब्द खोजें',
         'apps.roots.sample1Label': 'जुगाड़',
         'apps.roots.sample1Value': 'जुगाड़',
-        'apps.roots.sample2Label': 'कयर (Coir)',
-        'apps.roots.sample2Value': 'कयर',
+        'apps.roots.sample2Label': 'ആപ്പിൾ (Apple)',
+        'apps.roots.sample2Value': 'ആപ്പിൾ',
         'apps.modal.trySample': 'नमूना आज़माएँ:',
         'apps.modal.copy': 'कॉपी करें',
         'apps.modal.copied': 'कॉपी हो गया!',
@@ -749,7 +749,7 @@
         'apps.roots.open': 'Wurzeln entdecken',
         'apps.roots.modalDesc': 'Wählen Sie ein Wort auf Malayalam, Englisch, Französisch, Deutsch oder Spanisch.',
         'apps.roots.label': 'Wort eingeben',
-        'apps.roots.placeholder': 'Zum Beispiel: Fernweh, Zeitgeist, ആപ്പിൾ, flâneur, Coir...',
+        'apps.roots.placeholder': 'Zum Beispiel: Fernweh, Zeitgeist, ആപ്പിൾ, flâneur, Apple...',
         'apps.roots.action': 'Wort erkunden',
         'apps.roots.sample1Label': 'Fernweh',
         'apps.roots.sample1Value': 'Fernweh',
@@ -1023,10 +1023,10 @@
         'apps.roots.open': 'Explore Roots',
         'apps.roots.modalDesc': 'Enter any word in Malayalam, English, French, German, or Spanish to see its origin and a simple memory tip.',
         'apps.roots.label': 'Enter a word',
-        'apps.roots.placeholder': 'Try coir, saudade, ആപ്പിൾ, Fernweh, flâneur, or sobremesa...',
+        'apps.roots.placeholder': 'Try Apple, saudade, ആപ്പിൾ, Fernweh, flâneur, or sobremesa...',
         'apps.roots.action': 'Explore Word',
-        'apps.roots.sample1Label': 'coir',
-        'apps.roots.sample1Value': 'coir',
+        'apps.roots.sample1Label': 'Apple',
+        'apps.roots.sample1Value': 'Apple',
         'apps.roots.sample2Label': 'saudade',
         'apps.roots.sample2Value': 'saudade',
         'apps.modal.trySample': 'Try a sample:',
@@ -1297,7 +1297,7 @@
         'apps.roots.open': 'Explorer les racines',
         'apps.roots.modalDesc': 'Entrez un mot en malayalam, anglais, français, allemand ou espagnol.',
         'apps.roots.label': 'Entrez un mot',
-        'apps.roots.placeholder': 'Ex. : flâneur, retrouvailles, ആപ്പിൾ, Fernweh, coir...',
+        'apps.roots.placeholder': 'Ex. : flâneur, retrouvailles, ആപ്പിൾ, Fernweh, Apple...',
         'apps.roots.action': 'Explorer le mot',
         'apps.roots.sample1Label': 'flâneur',
         'apps.roots.sample1Value': 'flâneur',
@@ -4324,11 +4324,6 @@
             '• ഭാഷാ യാത്ര: പ്രോട്ടോ-ജർമ്മാനിക് *aplaz -> പഴയ ഇംഗ്ലീഷ് æppel -> ഇംഗ്ലീഷ് Apple -> മലയാളം ആപ്പിൾ.',
             '• ഓർമ്മക്കുറിപ്പ്: പണ്ടുകാലത്ത് "æppel" ഏതൊരു മരപ്പഴത്തെയും പൊതുവായി വിളിക്കാനും ഉപയോഗിച്ചിരുന്നു!'
           ],
-          coir: [
-            'ഉത്ഭവം: മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
-            '• ഭാഷാ യാത്ര: മലയാളം "കയർ" -> പോർച്ചുഗീസ് "cairo" -> ഇംഗ്ലീഷ് "coir" (കേരളത്തിലെ കച്ചവട പാതകളിലൂടെ).',
-            '• ഓർമ്മക്കുറിപ്പ്: "കയർ" എന്ന പദം തന്നെയാണ് ഇംഗ്ലീഷിൽ "coir" ആയി മാറിയത്.'
-          ],
           chakka: [
             'ഉത്ഭവം: മലയാളം "ചക്ക" (chakka) എന്ന പദത്തിൽ നിന്നാണ് പോർച്ചുഗീസ് "jaca" വഴി ഇംഗ്ലീഷിൽ "Jackfruit" ഉണ്ടായത്.',
             '• ഭാഷാ യാത്ര: മലയാളം "ചക്ക" -> പോർച്ചുഗീസ് "jaca" -> ഇംഗ്ലീഷ് "jackfruit".',
@@ -4413,11 +4408,6 @@
             '• Language journey: Proto-Germanic *aplaz -> Old English "æppel" -> English "apple" -> Malayalam "ആപ്പിൾ."',
             '• Memory tip: Long ago "æppel" meant any tree fruit in general—that is why pineapple still has "apple" in it!'
           ],
-          coir: [
-            'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope made from coconut husk fibers.',
-            '• Language journey: Malayalam "kayar" -> Portuguese "cairo" -> English "coir" along Kerala sea trade routes.',
-            '• Memory tip: Hear "coir" right inside Malayalam "kayar" (കയർ) — golden coconut fibers twisted into strong rope.'
-          ],
           chakka: [
             'Origin: From Malayalam "chakka" (ചക്ക), borrowed into Portuguese "jaca" and English "jackfruit."',
             '• Language journey: Malayalam "chakka" -> Portuguese "jaca" -> English "jackfruit."',
@@ -4486,11 +4476,6 @@
             'मूल: पुरानी अंग्रेज़ी "æppel" (प्रोटो-जर्मनिक *aplaz) से अंग्रेज़ी "Apple" और मलयालम "ആപ്പിൾ" बना।',
             '• भाषा यात्रा: प्रोटो-जर्मनिक *aplaz -> पुरानी अंग्रेज़ी æppel -> अंग्रेज़ी Apple -> मलयालम ആപ്പിൾ।',
             '• स्मृति सूत्र: पुराने समय में "æppel" किसी भी फल को कहने के लिए भी उपयोग होता था!'
-          ],
-          coir: [
-            'मूल: मलयालम शब्द "कयर" (കയർ) से अंग्रेज़ी "Coir" बना, जिसका अर्थ नारियल के रेशे से बनी रस्सी है।',
-            '• भाषा यात्रा: मलयालम "kayar" -> पुर्तगाली "cairo" -> अंग्रेज़ी "coir"।',
-            '• स्मृति सूत्र: "coir" को मलयालम "kayar" की ध्वनि से जोड़कर याद रखें।'
           ],
           chakka: [
             'मूल: मलयालम शब्द "ചക്ക" (चक्का) से पुर्तगाली "jaca" होते हुए अंग्रेज़ी "Jackfruit" बना।',
@@ -4561,11 +4546,6 @@
             '• Sprachreise: *aplaz -> Altenglisch „æppel“ -> Englisch „apple“ -> Malayalam „ആപ്പിൾ“.',
             '• Merkhilfe: Früher bezeichnete „æppel“ allgemein fast jede Baumfrucht—daher steckt es sogar in „pineapple“!'
           ],
-          coir: [
-            'Herkunft: Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur oder Seil aus Kokosfasern.',
-            '• Sprachreise: Malayalam „kayar“ -> Portugiesisch „cairo“ -> Englisch „coir“.',
-            '• Merkhilfe: Hören Sie „coir“ direkt im Wort „kayar“ — goldene Kokosfasern als Seil.'
-          ],
           chakka: [
             'Herkunft: Aus Malayalam „chakka“ (ചക്ക) über Portugiesisch „jaca“ zu „Jackfruit“.',
             '• Sprachreise: Malayalam „chakka“ -> Portugiesisch „jaca“ -> Englisch/Deutsch „Jackfruit“.',
@@ -4633,11 +4613,6 @@
             'Origine : Du vieil anglais « æppel » (proto-germanique *aplaz), emprunté ensuite en malayalam sous la forme « ആപ്പിൾ ».',
             '• Voyage du mot : Proto-germanique *aplaz -> vieil anglais « æppel » -> anglais « apple » -> malayalam « ആപ്പിൾ ».',
             '• Astuce mémo : Autrefois, « æppel » désignait presque tout fruit d’arbre !'
-          ],
-          coir: [
-            'Origine : Du malayalam « kayar » (കയർ), corde tressée en fibres de noix de coco.',
-            '• Voyage du mot : Malayalam « kayar » -> portugais « cairo » -> anglais « coir ».',
-            '• Astuce mémo : Entendez « coir » dans le malayalam « kayar » (corde de coco).'
           ],
           chakka: [
             'Origine : Du malayalam « chakka » (ചക്ക), passé au portugais « jaca » puis au français/anglais « jacquier / jackfruit ».',
@@ -4748,7 +4723,6 @@
 
     let rootKey = '';
     if (normalizedFull.includes('ആപ്പിൾ') || key === 'apple') rootKey = 'apple';
-    else if (normalizedFull.includes('കയർ') || normalizedFull.includes('कयर') || key === 'coir') rootKey = 'coir';
     else if (normalizedFull.includes('ചക്ക') || key === 'chakka' || key === 'jackfruit') rootKey = 'chakka';
     else if (normalizedFull.includes('जुगाड़') || key === 'jugaad' || key === 'jugad') rootKey = 'jugad';
     else if (key === 'saudade') rootKey = 'saudade';
