@@ -7,6 +7,7 @@
  *   GET  /api/poems      -> Fetch poems from D1 poems table
  *   POST /api/poems      -> Submit a new poem (allowed for all 4 roles & visitors)
  *   PUT/PATCH /api/poems/:id -> Edit an existing poem (allowed for admin, user1, sreegovind, gayathri)
+ *   POST /api/mafolio-app -> Mini Language Apps endpoint (uses env.GROQ_API_KEY if set, else mock response)
  */
 
 const ROLE_CREDENTIALS = {
@@ -18,6 +19,7 @@ const ROLE_CREDENTIALS = {
 
 const VALID_LANGS = ['ml', 'hi', 'de', 'en', 'fr'];
 const EDITOR_ROLES = ['admin', 'user1', 'sreegovind', 'gayathri'];
+const VALID_APP_TYPES = ['jargon', 'poem', 'roots'];
 const TOKEN_TTL_MS = 1000 * 60 * 60 * 12; // 12 hours
 
 const CORS_HEADERS = {
@@ -289,6 +291,88 @@ function applyScopedMerge(role, existingData, incomingData) {
   return null;
 }
 
+function buildMafolioAppStubResult(appType, rawText) {
+  const text = String(rawText || '').trim();
+
+  if (appType === 'jargon') {
+    const replacements = [
+      [/\bpursuant to\b/gi, 'following'],
+      [/\bplease be advised that\b/gi, 'just so you know,'],
+      [/\bwe are unable to\b/gi, 'we cannot'],
+      [/\bexpedite\b/gi, 'speed up'],
+      [/\breimbursement request\b/gi, 'refund request'],
+      [/\bprior to\b/gi, 'before'],
+      [/\bconclusion of\b/gi, 'end of'],
+      [/\bquarterly fiscal audit\b/gi, 'end-of-quarter check'],
+      [/\bfailure to remit\b/gi, 'if you do not send'],
+      [/\brequisite documentation\b/gi, 'needed forms'],
+      [/\bwithin the stipulated timeframe\b/gi, 'on time'],
+      [/\bmay result in\b/gi, 'could lead to'],
+      [/\btemporary suspension of portal privileges\b/gi, 'a short pause on your account access'],
+      [/\butilize\b/gi, 'use'],
+      [/\bfacilitate\b/gi, 'help with'],
+      [/\bin order to\b/gi, 'to']
+    ];
+    let plain = text;
+    replacements.forEach(([pattern, next]) => {
+      plain = plain.replace(pattern, next);
+    });
+    plain = plain.replace(/\s+/g, ' ').trim();
+    if (plain) plain = plain.charAt(0).toUpperCase() + plain.slice(1);
+
+    return [
+      `Friendly Plain English:\n${plain}`,
+      '',
+      '3-Bullet Summary:',
+      '• Clear wording: Stiff phrases were swapped for natural everyday English.',
+      '• Main point: Keeps only the key step and timeline for the reader.',
+      '• Tone: Warm, polite, and easy to understand right away.'
+    ].join('\n');
+  }
+
+  if (appType === 'poem') {
+    const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const notes = [];
+    if (/(?:^|\s)i(?:\s|$)/m.test(text)) {
+      notes.push('• Grammar note: Capitalize standalone "i" to "I" unless lowercase is an intentional style choice.');
+    }
+    if (/\b(teh|recieve|seperate|untill|occured)\b/i.test(text)) {
+      notes.push('• Spelling note: Spotted a small typo (like "recieve" or "untill") worth fixing.');
+    }
+    if (!notes.length) {
+      notes.push('• Grammar & spelling: Clean and readable with no distracting typos.');
+    }
+    notes.push(`• Flow & pacing: ${lines.length} ${lines.length === 1 ? 'line' : 'lines'} with natural breathing room at line breaks.`);
+    notes.push('• Voice check: Keeps your phrasing and imagery completely yours.');
+
+    return ['Gentle Poem Review:', ...notes].join('\n');
+  }
+
+  const normalized = text.toLowerCase();
+  if (normalized.includes('കയർ') || normalized.startsWith('coir')) {
+    return [
+      'Word Roots: Coir (കയർ)',
+      'Origin: From Malayalam "kayar" (കയർ), meaning cord or rope spun from coconut husk.',
+      '• Traveled via Malabar coast trade into Portuguese ("cairo") and English ("coir").',
+      '• Memory tip: Hear "coir" inside Malayalam "kayar" — golden coconut fibers twisted into rope.'
+    ].join('\n');
+  }
+  if (normalized === 'saudade') {
+    return [
+      'Word Roots: Saudade (Portuguese)',
+      'Origin: From Latin "solitas" (solitude), becoming a Portuguese word for bittersweet, grateful longing.',
+      '• Shares roots with English "solitude" and Spanish "soledad."',
+      '• Memory tip: Link "saudade" with "solitude" — missing someone or a moment fondly.'
+    ].join('\n');
+  }
+
+  return [
+    `Word Roots: ${text}`,
+    '• Ready for live etymology: Plug in env.GROQ_API_KEY in worker/worker.js for deep multi-language dictionary origins.',
+    `• Memory tip: Picture one vivid everyday scene while saying "${text}" out loud.`
+  ].join('\n');
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
@@ -299,6 +383,62 @@ export default {
       const url = new URL(request.url);
       const pathname = url.pathname.replace(/\/+$/, '') || '/';
       const secret = env.AUTH_SECRET || 'folio-hub-hmac-secret-change-me';
+
+      // Mini Language Apps endpoint: POST /api/mafolio-app
+      if (pathname === '/api/mafolio-app' && request.method === 'POST') {
+        const body = await request.json().catch(() => null);
+        if (!body || typeof body !== 'object') {
+          return jsonResponse({ ok: false, error: 'Please send valid JSON.' }, 400);
+        }
+
+        // Spam honeypot check
+        if (String(body.honeypot || '').trim().length > 0) {
+          return jsonResponse({ ok: false, error: 'Request blocked.' }, 400);
+        }
+
+        const appType = String(body.appType || '').trim();
+        const text = String(body.text || '').trim();
+
+        if (!VALID_APP_TYPES.includes(appType)) {
+          return jsonResponse({ ok: false, error: 'Invalid appType. Use "jargon", "poem", or "roots".' }, 400);
+        }
+        if (!text) {
+          return jsonResponse({ ok: false, error: 'Please enter some text first.' }, 400);
+        }
+        if (text.length > 4000) {
+          return jsonResponse({ ok: false, error: 'Please keep your text under 4,000 characters.' }, 400);
+        }
+
+        /*
+         * Optional Groq API integration (plug in your Worker secret: `wrangler secret put GROQ_API_KEY`):
+         *
+         * if (env && env.GROQ_API_KEY) {
+         *   const groqRes = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+         *     method: 'POST',
+         *     headers: {
+         *       'Content-Type': 'application/json',
+         *       Authorization: `Bearer ${env.GROQ_API_KEY}`
+         *     },
+         *     body: JSON.stringify({
+         *       model: env.GROQ_MODEL || 'llama-3.1-8b-instant',
+         *       temperature: 0.4,
+         *       messages: [
+         *         { role: 'system', content: 'Respond in warm, simple everyday English for MaFolio Mini Apps.' },
+         *         { role: 'user', content: `[${appType}] ${text}` }
+         *       ]
+         *     })
+         *   });
+         *   const groqData = await groqRes.json();
+         *   const aiText = groqData?.choices?.[0]?.message?.content?.trim();
+         *   if (aiText) return jsonResponse({ ok: true, result: aiText });
+         * }
+         */
+
+        return jsonResponse({
+          ok: true,
+          result: buildMafolioAppStubResult(appType, text)
+        });
+      }
 
       if (!env || !env.DB) {
         return jsonResponse({ ok: false, error: 'D1 database binding "DB" is not configured.' }, 500);

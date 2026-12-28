@@ -40,6 +40,7 @@
           <li><a href="#thoughts" class="nav-link" data-i18n="nav.thoughts">ചിന്തകൾ</a></li>
           <li><a href="#library" class="nav-link" data-i18n="nav.library">വായനശാല</a></li>
           <li><a href="#photos" class="nav-link" data-i18n="nav.photos">ചിത്രങ്ങൾ</a></li>
+          <li><a href="#mini-language-apps" class="nav-link" data-i18n="nav.apps">Apps</a></li>
         </ul>
       </nav>
 
@@ -156,6 +157,7 @@
               <a href="#learn" class="pill" data-i18n="hero.ctaLearn">പദോല്പത്തി ശാല</a>
               <a href="#books" class="pill" data-i18n="hero.ctaBooks">വായനാ മൂല</a>
               <a href="#library" class="pill" data-i18n="hero.ctaQuiz">സാഹിത്യ ക്വിസ്</a>
+              <a href="#mini-language-apps" class="pill" data-i18n="hero.ctaApps">Apps &amp; Tools</a>
             </div>
           </article>
 
@@ -504,6 +506,71 @@
         <div class="gallery-bento" id="gallery-grid"></div>
       </div>
     </section>
+
+    <!-- 10. Mini Language Apps (Bento Tool Cards + Modal) -->
+    <section class="section section-tinted" id="mini-language-apps" aria-labelledby="apps-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="section-kicker">08 · Everyday Helpers</span>
+            <h2 id="apps-title" class="section-title">Mini Language Apps</h2>
+          </div>
+          <p class="section-intro">
+            Three quick, friendly writing helpers you can try right here—turn stiff text into plain English, gently polish a poem, or explore where a word comes from.
+          </p>
+        </div>
+
+        <div class="apps-bento">
+          <article class="app-card card reveal">
+            <div>
+              <div class="card-meta-row">
+                <span class="tag tag-accent">Everyday English</span>
+                <span class="meta-lang">Rewrite + 3 Bullets</span>
+              </div>
+              <h3 class="app-card-title">Jargon Translator</h3>
+              <p class="app-card-desc">
+                Turn complicated or stiff text into warm, friendly everyday English + a 3-bullet summary.
+              </p>
+            </div>
+            <div class="app-card-footer">
+              <button type="button" class="btn-primary btn-sm" data-open-app="jargon">Open Translator</button>
+            </div>
+          </article>
+
+          <article class="app-card card reveal" data-delay="1">
+            <div>
+              <div class="card-meta-row">
+                <span class="tag tag-accent">Gentle Editor</span>
+                <span class="meta-lang">Keep Your Voice</span>
+              </div>
+              <h3 class="app-card-title">Instant Poem Validator</h3>
+              <p class="app-card-desc">
+                Check a poem's grammar, spelling, and flow with gentle suggestions that keep the writer's voice.
+              </p>
+            </div>
+            <div class="app-card-footer">
+              <button type="button" class="btn-primary btn-sm" data-open-app="poem">Open Checker</button>
+            </div>
+          </article>
+
+          <article class="app-card card reveal" data-delay="2">
+            <div>
+              <div class="card-meta-row">
+                <span class="tag tag-accent">5 Languages</span>
+                <span class="meta-lang">Origin &amp; Memory Tip</span>
+              </div>
+              <h3 class="app-card-title">Quick Word Roots</h3>
+              <p class="app-card-desc">
+                Enter any word (Malayalam, English, French, German, or Spanish) to see its origin and a simple memory tip.
+              </p>
+            </div>
+            <div class="app-card-footer">
+              <button type="button" class="btn-primary btn-sm" data-open-app="roots">Explore Roots</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Lightbox Modal for Photo Gallery -->
@@ -540,6 +607,7 @@
         <a href="#learn" data-i18n="nav.learn">പഠനം</a>
         <a href="#poems" data-i18n="nav.poems">കവിതകൾ</a>
         <a href="#books" data-i18n="nav.books">പുസ്തകങ്ങൾ</a>
+        <a href="#mini-language-apps" data-i18n="nav.apps">Apps</a>
         <a href="#top" data-i18n="footer.top">മുകളിലേക്ക് ↑</a>
         <button type="button" class="admin-footer-trigger" id="admin-open-btn" aria-label="Open Admin Edit Mode">
           <span aria-hidden="true">🔒</span>
@@ -564,6 +632,57 @@
     </div>
     <input type="file" id="admin-import-input" accept=".json,application/json" hidden />
   </aside>
+
+  <!-- Mini Language App Interactive Modal -->
+  <div class="admin-modal" id="mafolio-app-modal" role="dialog" aria-modal="true" aria-labelledby="mafolio-app-title" hidden>
+    <div class="admin-modal-backdrop" data-close-modal="mafolio-app-modal"></div>
+    <div class="admin-modal-card admin-modal-card-wide mafolio-app-dialog">
+      <button type="button" class="admin-modal-close" data-close-modal="mafolio-app-modal" aria-label="Close Mini App">×</button>
+      <span class="tag tag-accent" id="mafolio-app-tag">Mini App</span>
+      <h3 id="mafolio-app-title" class="admin-modal-title">Jargon Translator</h3>
+      <p class="admin-modal-sub" id="mafolio-app-desc">Try a sample chip below or paste your own text.</p>
+
+      <div class="app-samples-wrap">
+        <span class="app-samples-label">Try a sample:</span>
+        <div class="app-samples" id="mafolio-app-samples"></div>
+      </div>
+
+      <form id="mafolio-app-form" novalidate>
+        <div class="form-group">
+          <label for="mafolio-app-input" id="mafolio-app-input-label">Your text</label>
+          <textarea id="mafolio-app-input" rows="4" placeholder="Paste or type here..." required></textarea>
+          <span class="field-error" id="mafolio-app-error" role="alert"></span>
+        </div>
+
+        <!-- Hidden honeypot field to deter automated spam bots -->
+        <input
+          type="text"
+          id="mafolio-app-honeypot"
+          name="website_url"
+          class="mafolio-hp-field"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
+
+        <div class="app-form-actions">
+          <button type="submit" class="btn-primary" id="mafolio-app-submit">Simplify Text</button>
+        </div>
+      </form>
+
+      <div class="app-output-card" id="mafolio-app-output" hidden aria-live="polite">
+        <div class="app-output-header">
+          <span class="app-output-title" id="mafolio-app-out-title">Result</span>
+          <span class="tag" id="mafolio-app-mode">Preview Mode</span>
+        </div>
+        <div class="app-output-body" id="mafolio-app-out-body"></div>
+        <div class="app-output-actions">
+          <button type="button" class="btn-ghost btn-sm" id="mafolio-app-copy">Copy</button>
+          <button type="button" class="btn-ghost btn-sm" id="mafolio-app-reset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Admin / Editor Login Modal -->
   <div class="admin-modal" id="admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title" hidden>

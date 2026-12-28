@@ -8,6 +8,8 @@
 
   // Set this to your live Cloudflare Worker URL (no trailing slash)
   const API_BASE = "https://language.anand-com.workers.dev";
+  // Set USE_MOCK_MODE to false once /api/mafolio-app is wired to your Groq API secret
+  const USE_MOCK_MODE = true;
 
   function getApiBase() {
     return (API_BASE || '').trim().replace(/\/+$/, '');
@@ -57,6 +59,7 @@
         'nav.thoughts': 'ചിന്തകൾ',
         'nav.library': 'വായനശാല',
         'nav.photos': 'ചിത്രങ്ങൾ',
+        'nav.apps': 'Apps',
         'theme.orange': 'ഓറഞ്ച്',
         'theme.green': 'പച്ച',
         'theme.cream': 'ക്രീം',
@@ -70,6 +73,7 @@
         'hero.ctaLearn': 'പദോല്പത്തി ശാല',
         'hero.ctaBooks': 'വായനാ മൂല',
         'hero.ctaQuiz': 'സാഹിത്യ ക്വിസ്',
+        'hero.ctaApps': 'Apps & Tools',
         'hero.wordTag': 'പദ തിരഞ്ഞെടുപ്പ്',
         'hero.wordLang': 'ജാപ്പനീസ് · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -276,6 +280,7 @@
         'nav.thoughts': 'विचार',
         'nav.library': 'पुस्तकालय',
         'nav.photos': 'चित्रदीर्घा',
+        'nav.apps': 'Apps',
         'theme.orange': 'नारंगी',
         'theme.green': 'हरा',
         'theme.cream': 'क्रीम',
@@ -289,6 +294,7 @@
         'hero.ctaLearn': 'शब्द प्रयोगशाला',
         'hero.ctaBooks': 'पठन कोना',
         'hero.ctaQuiz': 'साहित्य प्रश्नोत्तरी',
+        'hero.ctaApps': 'Apps & Tools',
         'hero.wordTag': 'आज का शब्द',
         'hero.wordLang': 'जापानी · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -495,6 +501,7 @@
         'nav.thoughts': 'Gedanken',
         'nav.library': 'Bibliothek',
         'nav.photos': 'Galerie',
+        'nav.apps': 'Apps',
         'theme.orange': 'Orange',
         'theme.green': 'Grün',
         'theme.cream': 'Creme',
@@ -508,6 +515,7 @@
         'hero.ctaLearn': 'Wortlabor',
         'hero.ctaBooks': 'Leseecke',
         'hero.ctaQuiz': 'Literatur-Quiz',
+        'hero.ctaApps': 'Apps & Tools',
         'hero.wordTag': 'Wort des Tages',
         'hero.wordLang': 'Japanisch · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -714,6 +722,7 @@
         'nav.thoughts': 'Thoughts',
         'nav.library': 'Library',
         'nav.photos': 'Photos',
+        'nav.apps': 'Apps',
         'theme.orange': 'Orange',
         'theme.green': 'Forest',
         'theme.cream': 'Cream',
@@ -727,6 +736,7 @@
         'hero.ctaLearn': 'Etymology Lab',
         'hero.ctaBooks': 'Reading Corner',
         'hero.ctaQuiz': 'Literary Quiz',
+        'hero.ctaApps': 'Apps & Tools',
         'hero.wordTag': 'Lexicon Pick',
         'hero.wordLang': 'Japanese · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -933,6 +943,7 @@
         'nav.thoughts': 'Essais',
         'nav.library': 'Bibliothèque',
         'nav.photos': 'Galerie',
+        'nav.apps': 'Apps',
         'theme.orange': 'Orange',
         'theme.green': 'Forêt',
         'theme.cream': 'Crème',
@@ -946,6 +957,7 @@
         'hero.ctaLearn': 'Atelier d’étymologie',
         'hero.ctaBooks': 'Coin lecture',
         'hero.ctaQuiz': 'Quiz littéraire',
+        'hero.ctaApps': 'Apps & Tools',
         'hero.wordTag': 'Mot du jour',
         'hero.wordLang': 'Japonais · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -4003,8 +4015,467 @@
       if (e.key === 'Escape') {
         closeModal('admin-login-modal');
         closeModal('admin-item-modal');
+        closeModal('mafolio-app-modal');
       }
     });
+  }
+
+  /* --------------------------------------------------------------------------
+     Mini Language Apps (Jargon Translator, Poem Validator, Word Roots)
+     -------------------------------------------------------------------------- */
+  function runLocalMafolioAppMock(appType, rawText) {
+    const text = String(rawText || '').trim();
+
+    if (appType === 'jargon') {
+      const rules = [
+        [/\bpursuant to\b/gi, 'following'],
+        [/\bplease be advised that\b/gi, 'just so you know,'],
+        [/\bwe are unable to\b/gi, 'we cannot'],
+        [/\bexpedite\b/gi, 'speed up'],
+        [/\breimbursement request\b/gi, 'refund request'],
+        [/\bprior to\b/gi, 'before'],
+        [/\bconclusion of\b/gi, 'end of'],
+        [/\bquarterly fiscal audit\b/gi, 'end-of-quarter check'],
+        [/\bfailure to remit\b/gi, 'if you do not send'],
+        [/\brequisite documentation\b/gi, 'needed forms'],
+        [/\bwithin the stipulated timeframe\b/gi, 'on time'],
+        [/\bmay result in\b/gi, 'could lead to'],
+        [/\btemporary suspension of portal privileges\b/gi, 'a short pause on your account access'],
+        [/\butilize\b/gi, 'use'],
+        [/\bfacilitate\b/gi, 'help with'],
+        [/\bleverage\b/gi, 'use'],
+        [/\bin order to\b/gi, 'to'],
+        [/\bcommence\b/gi, 'start'],
+        [/\bterminate\b/gi, 'end'],
+        [/\bsubsequent to\b/gi, 'after'],
+        [/\bat your earliest convenience\b/gi, 'when you have a moment']
+      ];
+      let rewritten = text;
+      rules.forEach(([pattern, next]) => {
+        rewritten = rewritten.replace(pattern, next);
+      });
+      rewritten = rewritten.replace(/\s+/g, ' ').trim();
+      if (rewritten) {
+        rewritten = rewritten.charAt(0).toUpperCase() + rewritten.slice(1);
+      }
+
+      const words = text.split(/\s+/).filter(Boolean).length;
+      const simpleWords = rewritten.split(/\s+/).filter(Boolean).length;
+
+      return [
+        `Friendly Plain English:\n${rewritten}`,
+        '',
+        '3-Bullet Summary:',
+        `• Clearer words: Trimmed stiff phrasing into warm everyday English (${words} -> ${simpleWords} words).`,
+        '• Main action: Keeps focus on the exact step and timing the reader needs.',
+        '• Reader tone: Polite, direct, and easy to understand on the first read.'
+      ].join('\n');
+    }
+
+    if (appType === 'poem') {
+      const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      const wordCount = text.split(/\s+/).filter(Boolean).length;
+      const notes = [];
+
+      if (/(?:^|\s)i(?:\s|$)/m.test(text)) {
+        notes.push('Grammar check: Lowercase "i" appears in a line—capitalize to "I" unless lowercase is part of your style.');
+      }
+      if (/\b(teh|recieve|seperate|untill|occured|beautifull)\b/i.test(text)) {
+        notes.push('Spelling check: Found a small typo (such as "recieve" or "untill") that you may want to tidy up.');
+      }
+      if (!notes.length) {
+        notes.push('Grammar & spelling: Looks clean and natural, with no distracting typos.');
+      }
+
+      const avgWords = lines.length ? Math.round(wordCount / lines.length) : wordCount;
+      notes.push(`Flow & rhythm: ${lines.length} ${lines.length === 1 ? 'line' : 'lines'} averaging ~${avgWords} words per line, giving a calm, readable pace.`);
+      notes.push('Voice preserved: Your word choices, imagery, and emotion remain completely yours.');
+
+      return [
+        'Gentle Poem Review:',
+        'Your piece carries a warm, steady voice and reads smoothly on the page.',
+        '',
+        ...notes,
+        '',
+        'Gentle suggestion: Read your lines aloud once—wherever you naturally pause is usually the best spot for a line break.'
+      ].join('\n');
+    }
+
+    const cleanWord = text.split(/\s+/)[0] || text;
+    const normalizedFull = text.toLowerCase().trim();
+    const key = cleanWord.toLowerCase().replace(/[.,!?;:"'()]/g, '');
+    const rootsCatalog = {
+      coir: {
+        summary: 'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope made from coconut husk fibers.',
+        bullets: [
+          'Language journey: Malayalam "kayar" -> Portuguese "cairo" -> English "coir" along Kerala sea trade routes.',
+          'Why it stayed: Traders kept the local Malayalam word because Kerala craftspeople perfected coconut-fiber spinning.'
+        ],
+        tip: 'Memory tip: Hear "coir" right inside "kayar" (കയർ) — picture golden coconut fibers twisted into strong rope.'
+      },
+      'കയർ': {
+        summary: 'Origin: Native Malayalam "kayar" (കയർ), meaning rope or cord spun from coconut husk fiber.',
+        bullets: [
+          'Language journey: Traveled directly from Malayalam into Portuguese ("cairo") and global English ("coir").',
+          'Everyday link: One of several Malayalam words that sailed worldwide.'
+        ],
+        tip: 'Memory tip: "Coir" is simply the English spelling of Malayalam "kayar."'
+      },
+      saudade: {
+        summary: 'Origin: From Latin "solitas" (solitude), evolving into Portuguese "saudade."',
+        bullets: [
+          'Meaning & story: A bittersweet, grateful longing for a person, place, or time that meant a lot to you.',
+          'Cousin words: Related to English "solitude" and Spanish "soledad."'
+        ],
+        tip: 'Memory tip: Link "saudade" with "solitude" — a quiet, fond ache for someone far away.'
+      },
+      'മലയാളം': {
+        summary: 'Malayalam (മലയാളം) blends "mala" (mountain) + "alam" (land or home) — "the land nestled among mountains."',
+        bullets: [
+          'Language family: Dravidian family, carrying rich shared vocabulary with Tamil and Sanskrit.',
+          'Story: Originally named the hillside coastal region before becoming the name of the language.',
+          'Neat detail: Spelled in English, "Malayalam" reads the exact same backward and forward.'
+        ],
+        tip: 'Memory tip: Picture green hills ("mala") + a peaceful valley home ("alam").'
+      },
+      'സ്നേഹം': {
+        summary: 'Sneham (സ്നേഹം) comes from Sanskrit "sneha", meaning both warm affection and smooth, gentle oil.',
+        bullets: [
+          'Language path: Sanskrit -> Malayalam everyday speech.',
+          'Original picture: Something soft and soothing that binds people together gently.',
+          'Daily use: One of the warmest words for love, care, and kindness.'
+        ],
+        tip: 'Memory tip: Think of "sneham" as warmth that softens every rough edge.'
+      },
+      nostalgia: {
+        summary: 'Nostalgia comes from two Greek words: "nostos" (a journey home) + "algos" (an ache or longing).',
+        bullets: [
+          'Origin: Coined in 1688 as a word for homesickness.',
+          'How it grew: Softened over the centuries into fond, bittersweet memory.',
+          'Word cousin: Shares "-algia" with words like neuralgia.'
+        ],
+        tip: 'Memory tip: Picture "nostos" (returning home) + an ache for a moment you still smile about.'
+      },
+      salary: {
+        summary: 'Salary traces back to Latin "salarium" — money given to Roman soldiers to buy salt.',
+        bullets: [
+          'Language path: Latin "sal" (salt) -> "salarium" -> Old French -> English.',
+          'Why salt? Salt kept food fresh on long journeys and was precious like coin.',
+          'Word cousins: Spanish "sal", French "sel", and even "salad" (salted greens).'
+        ],
+        tip: 'Memory tip: Link "salary" with "salt" — worth your salt at work.'
+      },
+      papillon: {
+        summary: 'Papillon (French for "butterfly") comes from Latin "papilio", meaning both butterfly and tent.',
+        bullets: [
+          'Language path: Latin "papilio" -> French "papillon".',
+          'Surprise cousin: English got the word "pavilion" from that exact same root!',
+          'Sound picture: Soft "p" and "l" sounds feel light and fluttering.'
+        ],
+        tip: 'Memory tip: Picture a bright butterfly opening its wings like a colorful pavilion.'
+      },
+      fernweh: {
+        summary: 'Fernweh is German for "farsickness" — combining "fern" (far) + "weh" (ache or longing).',
+        bullets: [
+          'Language family: German compound word, coined as the opposite of "Heimweh" (homesickness).',
+          'Everyday sense: That excited tug to go explore somewhere new.',
+          'Related word: Close cousin to "Wanderlust" (joy of wandering).'
+        ],
+        tip: 'Memory tip: "Fern" sounds like "far" — Fernweh is missing places you haven\'t visited yet.'
+      },
+      sobremesa: {
+        summary: 'Sobremesa (Spanish) literally means "over the table" ("sobre" + "mesa") — lingering to chat after a good meal.',
+        bullets: [
+          'Language path: Latin "super" (over) + "mensa" (table) -> Spanish "sobremesa".',
+          'Cultural story: Celebrates unhurried conversation with family or friends once plates are empty.',
+          'Cousin clue: English uses "mesa" for flat table-like hills.'
+        ],
+        tip: 'Memory tip: Picture staying happily "sobre la mesa" (around the table) long after dessert.'
+      }
+    };
+
+    const match = (normalizedFull.includes('കയർ') || normalizedFull.startsWith('coir'))
+      ? rootsCatalog.coir
+      : (rootsCatalog[cleanWord] || rootsCatalog[key]);
+
+    const formatRootObj = (heading, item) => [
+      heading,
+      item.summary,
+      '',
+      ...item.bullets.map((b) => `• ${b}`),
+      item.tip
+    ].join('\n');
+
+    if (match) {
+      return formatRootObj(`Word Roots: ${cleanWord}`, match);
+    }
+
+    const hasMalayalam = /[\u0D00-\u0D7F]/.test(cleanWord);
+    const hasAccent = /[àâäéèêëîïôùûüçñáíóúüöß]/i.test(cleanWord);
+    let guessedFamily = 'English / Indo-European';
+    if (hasMalayalam) guessedFamily = 'Malayalam (Dravidian / Sanskrit-influenced)';
+    else if (/[äöüß]/i.test(cleanWord) || /(keit|heit|ung|sch)$/i.test(cleanWord)) guessedFamily = 'German (Germanic)';
+    else if (/[çàèéê]/i.test(cleanWord) || /(eau|eux|oir|ment)$/i.test(cleanWord)) guessedFamily = 'French (Romance / Latin)';
+    else if (/[ñáíóú]/i.test(cleanWord) || /(ción|dad|miento|esa|ito|ita)$/i.test(cleanWord)) guessedFamily = 'Spanish (Romance / Latin)';
+    else if (hasAccent) guessedFamily = 'Romance / European';
+
+    return formatRootObj(`Word Roots: ${cleanWord}`, {
+      summary: `"${cleanWord}" looks like it comes from the ${guessedFamily} family, carrying roots shaped by everyday speakers over generations.`,
+      bullets: [
+        `Language clue: Pattern points toward ${guessedFamily}.`,
+        'How words travel: Everyday speech blends local sounds with older root meanings.',
+        'Ready for live AI: Switch USE_MOCK_MODE to false after wiring your Groq API secret to pull rare dictionary histories live.'
+      ],
+      tip: `Memory tip: Say "${cleanWord}" aloud once and picture one simple everyday object or scene beside it.`
+    });
+  }
+
+  async function runMafolioApp({ appType, text, honeypot = '' }) {
+    if (String(honeypot || '').trim().length > 0) {
+      return { ok: false, error: 'Submission blocked.' };
+    }
+
+    if (USE_MOCK_MODE) {
+      return {
+        ok: true,
+        source: 'mock',
+        result: runLocalMafolioAppMock(appType, text)
+      };
+    }
+
+    const base = getApiBase();
+    const endpoint = base ? `${base}/api/mafolio-app` : '/api/mafolio-app';
+    const res = await fetchWithTimeout(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ appType, text, honeypot })
+    }, 12000);
+
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json || !json.ok) {
+      return {
+        ok: false,
+        error: (json && json.error) || `Request failed (${res.status})`
+      };
+    }
+
+    return {
+      ok: true,
+      source: json.source || 'worker',
+      result: json.result
+    };
+  }
+
+  function initMiniApps() {
+    const modal = document.getElementById('mafolio-app-modal');
+    if (!modal) return;
+
+    const tagEl = document.getElementById('mafolio-app-tag');
+    const titleEl = document.getElementById('mafolio-app-title');
+    const descEl = document.getElementById('mafolio-app-desc');
+    const samplesEl = document.getElementById('mafolio-app-samples');
+    const form = document.getElementById('mafolio-app-form');
+    const inputLabelEl = document.getElementById('mafolio-app-input-label');
+    const inputEl = document.getElementById('mafolio-app-input');
+    const errorEl = document.getElementById('mafolio-app-error');
+    const honeypotEl = document.getElementById('mafolio-app-honeypot');
+    const submitBtn = document.getElementById('mafolio-app-submit');
+    const outputCard = document.getElementById('mafolio-app-output');
+    const outTitleEl = document.getElementById('mafolio-app-out-title');
+    const modeEl = document.getElementById('mafolio-app-mode');
+    const outBodyEl = document.getElementById('mafolio-app-out-body');
+    const copyBtn = document.getElementById('mafolio-app-copy');
+    const resetBtn = document.getElementById('mafolio-app-reset');
+
+    const APP_CONFIGS = {
+      jargon: {
+        tag: 'Everyday English',
+        title: 'Jargon Translator',
+        desc: 'Paste stiff, formal, or confusing wording to get a warm everyday rewrite and a 3-bullet summary.',
+        label: 'Text to simplify',
+        placeholder: 'Paste a formal email, policy note, or complicated sentence here...',
+        actionLabel: 'Simplify Text',
+        samples: [
+          {
+            label: 'Corporate email sentence',
+            value: 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.'
+          },
+          {
+            label: 'Formal policy sentence',
+            value: 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.'
+          }
+        ]
+      },
+      poem: {
+        tag: 'Gentle Editor',
+        title: 'Instant Poem Validator',
+        desc: 'Check spelling, grammar, and natural line flow with kind suggestions that protect your voice.',
+        label: 'Your poem lines',
+        placeholder: 'Paste a stanza or full poem here...',
+        actionLabel: 'Check Poem',
+        samples: [
+          {
+            label: '4-line English stanza',
+            value: 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.'
+          },
+          {
+            label: 'Reflective couplet',
+            value: 'Beneath the neem tree after rain,\nthe puddles hold a quiet piece of sky.'
+          }
+        ]
+      },
+      roots: {
+        tag: '5 Languages',
+        title: 'Quick Word Roots',
+        desc: 'Enter any word (Malayalam, English, French, German, or Spanish) to see its origin and a simple memory tip.',
+        label: 'Enter a word',
+        placeholder: 'Try Coir (കയർ), Saudade, Papillon, Fernweh, or Sobremesa...',
+        actionLabel: 'Explore Word',
+        samples: [
+          { label: 'Coir (കയർ)', value: 'Coir (കയർ)' },
+          { label: 'Saudade', value: 'Saudade' }
+        ]
+      }
+    };
+
+    let activeAppType = 'jargon';
+    let lastCopyText = '';
+
+    function resetOutputAndError() {
+      errorEl.textContent = '';
+      outputCard.hidden = true;
+      outBodyEl.innerHTML = '';
+      lastCopyText = '';
+      copyBtn.textContent = 'Copy';
+    }
+
+    function resetTool() {
+      inputEl.value = '';
+      if (honeypotEl) honeypotEl.value = '';
+      resetOutputAndError();
+      inputEl.focus();
+    }
+
+    function renderOutput(result, sourceLabel) {
+      const cfg = APP_CONFIGS[activeAppType] || APP_CONFIGS.jargon;
+      outTitleEl.textContent = cfg.title;
+      modeEl.textContent = sourceLabel === 'mock' ? 'Mock Mode' : 'Live Helper';
+      outBodyEl.innerHTML = '';
+
+      const resultText = typeof result === 'string'
+        ? result
+        : [
+            result && result.title,
+            result && result.summary,
+            ...(Array.isArray(result && result.bullets) ? result.bullets.map((b) => `• ${b}`) : []),
+            result && result.tip
+          ].filter(Boolean).join('\n');
+
+      const pre = document.createElement('p');
+      pre.className = 'app-output-summary';
+      pre.textContent = resultText;
+      outBodyEl.appendChild(pre);
+
+      lastCopyText = resultText;
+      copyBtn.textContent = 'Copy';
+      outputCard.hidden = false;
+    }
+
+    function openMiniApp(appType) {
+      const cfg = APP_CONFIGS[appType] || APP_CONFIGS.jargon;
+      activeAppType = appType in APP_CONFIGS ? appType : 'jargon';
+
+      tagEl.textContent = cfg.tag;
+      titleEl.textContent = cfg.title;
+      descEl.textContent = cfg.desc;
+      inputLabelEl.textContent = cfg.label;
+      inputEl.placeholder = cfg.placeholder;
+      inputEl.rows = activeAppType === 'roots' ? 2 : 4;
+      submitBtn.textContent = cfg.actionLabel;
+      submitBtn.disabled = false;
+
+      samplesEl.innerHTML = '';
+      cfg.samples.forEach((sample) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'app-sample-chip';
+        chip.textContent = sample.label;
+        chip.addEventListener('click', () => {
+          inputEl.value = sample.value;
+          errorEl.textContent = '';
+          inputEl.focus();
+        });
+        samplesEl.appendChild(chip);
+      });
+
+      resetTool();
+      openModal('mafolio-app-modal');
+    }
+
+    document.querySelectorAll('[data-open-app]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openMiniApp(btn.dataset.openApp);
+      });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.textContent = '';
+
+      const honeypot = honeypotEl ? honeypotEl.value.trim() : '';
+      if (honeypot) {
+        errorEl.textContent = 'Submission blocked.';
+        return;
+      }
+
+      const text = inputEl.value.trim();
+      if (!text) {
+        errorEl.textContent = 'Please type or pick a sample chip above first.';
+        inputEl.focus();
+        return;
+      }
+
+      const cfg = APP_CONFIGS[activeAppType] || APP_CONFIGS.jargon;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Working...';
+
+      try {
+        const response = await runMafolioApp({ appType: activeAppType, text, honeypot });
+        if (!response || !response.ok) {
+          errorEl.textContent = (response && response.error) || 'Could not process your request right now.';
+          return;
+        }
+        renderOutput(response.result, response.source);
+      } catch {
+        errorEl.textContent = 'Could not reach the helper service. Try again in a moment.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = cfg.actionLabel;
+      }
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      if (!lastCopyText) return;
+      try {
+        await navigator.clipboard.writeText(lastCopyText);
+        copyBtn.textContent = 'Copied!';
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = lastCopyText;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        copyBtn.textContent = 'Copied!';
+      }
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy';
+      }, 2000);
+    });
+
+    resetBtn.addEventListener('click', resetTool);
   }
 
   /* --------------------------------------------------------------------------
@@ -4072,6 +4543,7 @@
     initThoughts();
     initLibrary();
     initGallery();
+    initMiniApps();
     initInlineEditing();
     initAdminControls();
     initLanguageSwitcher();

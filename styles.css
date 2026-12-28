@@ -353,6 +353,202 @@ a {
   width: 100%;
 }
 
+.btn-sm {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.82rem;
+}
+
+/* ==========================================================================
+   Mini Language Apps Section & Modal
+   ========================================================================== */
+.apps-bento {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.app-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.app-card-title {
+  margin: 0.65rem 0 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.app-card-desc {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+.app-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.mafolio-app-dialog {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.mafolio-app-dialog textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.app-samples-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.95rem;
+}
+
+.app-samples-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.app-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.app-sample-chip {
+  padding: 0.36rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+.app-sample-chip:hover {
+  border-color: var(--accent);
+  background: var(--surface-alt);
+  color: var(--accent);
+}
+
+.mafolio-hp-field {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.app-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.app-output-card {
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #FFF9E6 0%, #FDFBD4 100%);
+  border: 1px solid var(--border);
+  color: #703800;
+  box-shadow: var(--shadow-sm);
+}
+.app-output-card[hidden] {
+  display: none;
+}
+
+.app-output-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(112, 56, 0, 0.16);
+}
+
+.app-output-title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #703800;
+}
+
+.app-output-body {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: #703800;
+}
+
+.app-output-summary {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.app-output-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.app-output-tip {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border);
+  font-size: 0.87rem;
+  color: #703800;
+}
+
+.app-output-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.95rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(112, 56, 0, 0.16);
+}
+
+.app-output-actions .btn-ghost {
+  background: #FFFFFF;
+  color: #703800;
+  border-color: var(--border);
+}
+.app-output-actions .btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* ==========================================================================
    1. Minimal Sticky Header + Language Switcher + Pill Theme Switcher
    ========================================================================== */
@@ -1778,6 +1974,9 @@ textarea {
   }
 
   .gallery-bento {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .apps-bento {
     grid-template-columns: repeat(3, 1fr);
   }
   .gallery-item.is-wide {
