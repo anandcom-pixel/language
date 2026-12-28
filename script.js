@@ -8,8 +8,8 @@
 
   // Set this to your live Cloudflare Worker URL (no trailing slash)
   const API_BASE = "https://language.anand-com.workers.dev";
-  // Calls POST /api/mafolio-app when false (falls back gracefully to offline mock if unreachable)
-  const USE_MOCK_MODE = false;
+  // Set USE_MOCK_MODE to false once /api/mafolio-app is wired to your Groq API secret
+  const USE_MOCK_MODE = true;
 
   function getApiBase() {
     return (API_BASE || '').trim().replace(/\/+$/, '');
@@ -4753,9 +4753,8 @@
     ].join('\n');
   }
 
-  async function runMafolioApp({ appType, text, language, lang, honeypot = '' }) {
-    const requestedLang = language || lang || currentLang;
-    const activeLang = VALID_LANGS.includes(requestedLang) ? requestedLang : DEFAULT_LANG;
+  async function runMafolioApp({ appType, text, lang = currentLang, honeypot = '' }) {
+    const activeLang = VALID_LANGS.includes(lang) ? lang : DEFAULT_LANG;
     if (String(honeypot || '').trim().length > 0) {
       return { ok: false, error: t('apps.modal.errSpam') };
     }
@@ -4770,36 +4769,25 @@
 
     const base = getApiBase();
     const endpoint = base ? `${base}/api/mafolio-app` : '/api/mafolio-app';
-    try {
-      const res = await fetchWithTimeout(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ appType, text, language: activeLang, honeypot })
-      }, 12000);
+    const res = await fetchWithTimeout(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ appType, text, lang: activeLang, honeypot })
+    }, 12000);
 
-      const json = await res.json().catch(() => null);
-      if (res.ok && json && json.ok) {
-        return {
-          ok: true,
-          source: json.source || 'worker',
-          result: json.result
-        };
-      }
-      if (res.status === 400 && json && json.error) {
-        return { ok: false, error: json.error };
-      }
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json || !json.ok) {
       return {
         ok: false,
         error: (json && json.error) || `Request failed (${res.status})`
       };
-    } catch {
-      // Offline / local preview fallback
-      return {
-        ok: true,
-        source: 'mock',
-        result: runLocalMafolioAppMock(appType, text, activeLang)
-      };
     }
+
+    return {
+      ok: true,
+      source: json.source || 'worker',
+      result: json.result
+    };
   }
 
   function initMiniApps() {
@@ -4960,7 +4948,7 @@
       submitBtn.textContent = t('apps.modal.working');
 
       try {
-        const response = await runMafolioApp({ appType: activeAppType, text, language: currentLang, honeypot });
+        const response = await runMafolioApp({ appType: activeAppType, text, lang: currentLang, honeypot });
         if (!response || !response.ok) {
           errorEl.textContent = (response && response.error) || t('apps.modal.errFailed');
           return;

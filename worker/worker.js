@@ -516,7 +516,8 @@ async function callGroqMafolioApp(env, appType, text, lang) {
   });
 
   if (!groqRes.ok) {
-    throw new Error(`AI service returned HTTP ${groqRes.status}.`);
+    const errText = await groqRes.text().catch(() => '');
+    throw new Error(`Groq API error (${groqRes.status}): ${errText || groqRes.statusText}`);
   }
 
   const groqData = await groqRes.json();
@@ -548,8 +549,9 @@ export default {
 
         const appType = String(body.appType || '').trim();
         const text = String(body.text || '').trim();
-        const rawLang = String(body.language || body.lang || '').trim();
-        const lang = VALID_LANGS.includes(rawLang) ? rawLang : 'ml';
+        const lang = VALID_LANGS.includes(String(body.lang || '').trim())
+          ? String(body.lang).trim()
+          : 'ml';
 
         if (!VALID_APP_TYPES.includes(appType)) {
           return jsonResponse({ ok: false, error: 'Invalid appType. Use "jargon", "poem", or "roots".' }, 400);
@@ -888,8 +890,7 @@ export default {
 
       return jsonResponse({ ok: false, error: 'Not found.' }, 404);
     } catch (err) {
-      const safeMessage = String((err && err.message) || 'Server error.').replace(/gsk_[A-Za-z0-9_-]+/g, '[redacted]');
-      return jsonResponse({ ok: false, error: safeMessage }, 500);
+      return jsonResponse({ ok: false, error: err.message || 'Server error.' }, 500);
     }
   }
 };
