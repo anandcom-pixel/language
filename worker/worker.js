@@ -313,6 +313,7 @@ function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
       poemFlow: (n) => `• താളവും ഒഴുക്കും: ${n} വരികളിൽ സ്വാഭാവികമായ ഒഴുക്കുണ്ട്.`,
       poemVoice: '• കവിയുടെ ശൈലി: നിങ്ങളുടെ ശൈലിയും ഭാവനയും അതേപടി കാത്തുസൂക്ഷിച്ചിരിക്കുന്നു.',
       roots: (w) => `പദവേരുകൾ: ${w}`,
+      apple: 'ഉത്ഭവം: പഴയ ഇംഗ്ലീഷ് "æppel" (പ്രോട്ടോ-ജർമ്മാനിക് *aplaz) എന്നതിൽ നിന്ന് "ആപ്പിൾ" വന്നു; പണ്ട് ഏതൊരു മരപ്പഴത്തെയും സൂചിപ്പിക്കാനും ഇത് ഉപയോഗിച്ചിരുന്നു.',
       coir: 'ഉത്ഭവം: മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
       chakka: 'ഉത്ഭവം: മലയാളം "ചക്ക" (chakka) പോർച്ചുഗീസ് "jaca" വഴി ഇംഗ്ലീഷിൽ "Jackfruit" ആയി.',
       jugad: 'ഉത്ഭവം: ഹിന്ദി/ഉർദു "जुगाड़" — ലളിതമായ വഴികളിലൂടെയുള്ള ബുദ്ധിപരമായ പരിഹാരം.',
@@ -337,6 +338,7 @@ function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
       poemFlow: (n) => `• Flow & pacing: ${n} ${n === 1 ? 'line' : 'lines'} with natural breathing room at line breaks.`,
       poemVoice: '• Voice preserved: Keeps your phrasing and imagery completely yours.',
       roots: (w) => `Word Roots: ${w}`,
+      apple: 'Origin: From Old English "æppel" (Proto-Germanic *aplaz), adopted into Malayalam as "ആപ്പിൾ" — once a general word for any tree fruit.',
       coir: 'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope spun from coconut husk.',
       chakka: 'Origin: From Malayalam "chakka" (ചക്ക) -> Portuguese "jaca" -> English "jackfruit."',
       jugad: 'Origin: From Hindi/Urdu "जुगाड़" — resourceful, everyday creative problem-solving.',
@@ -371,6 +373,7 @@ function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
       poemFlow: (n) => `• लय और प्रवाह: ${n} पंक्तियाँ पढ़ने में शांत और सहज गति बनाती हैं।`,
       poemVoice: '• आपकी आवाज़ सुरक्षित: आपके बिंब और कहने का अंदाज़ पूरी तरह सुरक्षित हैं।',
       roots: (w) => `शब्द मूल: ${w}`,
+      apple: 'मूल: पुरानी अंग्रेज़ी "æppel" (प्रोटो-जर्मनिक *aplaz) से अंग्रेज़ी "Apple" और मलयालम "ആപ്പിൾ" आया।',
       coir: 'मूल: मलयालम शब्द "कयर" (കയർ) से अंग्रेज़ी "Coir" बना है।',
       chakka: 'मूल: मलयालम "ചക്ക" से पुर्तगाली "jaca" होते हुए अंग्रेज़ी "Jackfruit" बना।',
       jugad: 'मूल: हिन्दी/उर्दू "जुगाड़" — कम साधनों में सूझबूझ से सरल उपाय निकालना।',
@@ -394,6 +397,7 @@ function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
       poemFlow: (n) => `• Rhythmus & Fluss: ${n} ${n === 1 ? 'Zeile' : 'Zeilen'} mit ruhigem Lesetempo.`,
       poemVoice: '• Stimme bewahrt: Ihre Bilder und Sprache bleiben vollständig erhalten.',
       roots: (w) => `Wortwurzeln: ${w}`,
+      apple: 'Herkunft: Vom urgermanischen *aplaz (Altenglisch „æppel“), über das Englische als „ആപ്പിൾ“ ins Malayalam gelangt.',
       coir: 'Herkunft: Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur aus Kokosfasern.',
       chakka: 'Herkunft: Von Malayalam „chakka“ (ചക്ക) über Portugiesisch „jaca“ zu „Jackfruit“.',
       jugad: 'Herkunft: Aus Hindi/Urdu „जुगाड़“ — erfinderische Lösung mit einfachen Mitteln.',
@@ -417,6 +421,7 @@ function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
       poemFlow: (n) => `• Rythme : ${n} vers offrant une cadence posée.`,
       poemVoice: '• Voix préservée : Vos images et votre style restent entièrement les vôtres.',
       roots: (w) => `Racines du mot : ${w}`,
+      apple: 'Origine : Du vieil anglais « æppel » (proto-germanique *aplaz), passé ensuite au malayalam sous la forme « ആപ്പിൾ ».',
       coir: 'Origine : Du malayalam « kayar » (കയർ), corde en fibres de noix de coco.',
       chakka: 'Origine : Du malayalam « chakka » (ചക്ക) -> portugais « jaca » -> « jacquier / jackfruit ».',
       jugad: 'Origine : Du hindi/ourdou « जुगाड़ » — solution astucieuse avec peu de moyens.',
@@ -465,6 +470,9 @@ function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
   }
 
   const normalized = text.toLowerCase();
+  if (normalized.includes('ആപ്പിൾ') || normalized === 'apple') {
+    return `${t.roots(text)}\n${t.apple}`;
+  }
   if (normalized.includes('കയർ') || normalized.includes('कयर') || normalized.startsWith('coir')) {
     return `${t.roots(text)}\n${t.coir}`;
   }

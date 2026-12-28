@@ -201,10 +201,10 @@
         'apps.roots.open': 'വേരുകൾ കാണുക',
         'apps.roots.modalDesc': 'മലയാളം, ഇംഗ്ലീഷ്, ഫ്രഞ്ച്, ജർമ്മൻ, സ്പാനിഷ് ഭാഷകളിൽ ഏതെങ്കിലും ഒരു വാക്ക് നൽകൂ.',
         'apps.roots.label': 'ഒരു വാക്ക് നൽകുക',
-        'apps.roots.placeholder': 'ഉദാഹരണം: കയർ, ചക്ക, മലയാളം, Saudade, Fernweh...',
+        'apps.roots.placeholder': 'ഉദാഹരണം: ആപ്പിൾ, ചക്ക, മലയാളം, Saudade, Fernweh...',
         'apps.roots.action': 'വാക്ക് തിരയുക',
-        'apps.roots.sample1Label': 'കയർ',
-        'apps.roots.sample1Value': 'കയർ',
+        'apps.roots.sample1Label': 'ആപ്പിൾ',
+        'apps.roots.sample1Value': 'ആപ്പിൾ',
         'apps.roots.sample2Label': 'ചക്ക',
         'apps.roots.sample2Value': 'ചക്ക',
         'apps.modal.trySample': 'മാതൃക പരീക്ഷിക്കൂ:',
@@ -475,7 +475,7 @@
         'apps.roots.open': 'शब्द जड़ें देखें',
         'apps.roots.modalDesc': 'मलयालम, अंग्रेज़ी, फ़्रेंच, जर्मन या स्पेनिश का कोई भी शब्द लिखें।',
         'apps.roots.label': 'शब्द लिखें',
-        'apps.roots.placeholder': 'जैसे: जुगाड़, कयर, ചക്ക, Fernweh, flâneur...',
+        'apps.roots.placeholder': 'जैसे: जुगाड़, कयर, ആപ്പിൾ, ചക്ക, Fernweh, flâneur...',
         'apps.roots.action': 'शब्द खोजें',
         'apps.roots.sample1Label': 'जुगाड़',
         'apps.roots.sample1Value': 'जुगाड़',
@@ -749,7 +749,7 @@
         'apps.roots.open': 'Wurzeln entdecken',
         'apps.roots.modalDesc': 'Wählen Sie ein Wort auf Malayalam, Englisch, Französisch, Deutsch oder Spanisch.',
         'apps.roots.label': 'Wort eingeben',
-        'apps.roots.placeholder': 'Zum Beispiel: Fernweh, Zeitgeist, കയർ, flâneur, Coir...',
+        'apps.roots.placeholder': 'Zum Beispiel: Fernweh, Zeitgeist, ആപ്പിൾ, flâneur, Coir...',
         'apps.roots.action': 'Wort erkunden',
         'apps.roots.sample1Label': 'Fernweh',
         'apps.roots.sample1Value': 'Fernweh',
@@ -1023,7 +1023,7 @@
         'apps.roots.open': 'Explore Roots',
         'apps.roots.modalDesc': 'Enter any word in Malayalam, English, French, German, or Spanish to see its origin and a simple memory tip.',
         'apps.roots.label': 'Enter a word',
-        'apps.roots.placeholder': 'Try coir, saudade, കയർ, Fernweh, flâneur, or sobremesa...',
+        'apps.roots.placeholder': 'Try coir, saudade, ആപ്പിൾ, Fernweh, flâneur, or sobremesa...',
         'apps.roots.action': 'Explore Word',
         'apps.roots.sample1Label': 'coir',
         'apps.roots.sample1Value': 'coir',
@@ -1297,7 +1297,7 @@
         'apps.roots.open': 'Explorer les racines',
         'apps.roots.modalDesc': 'Entrez un mot en malayalam, anglais, français, allemand ou espagnol.',
         'apps.roots.label': 'Entrez un mot',
-        'apps.roots.placeholder': 'Ex. : flâneur, retrouvailles, കയർ, Fernweh, coir...',
+        'apps.roots.placeholder': 'Ex. : flâneur, retrouvailles, ആപ്പിൾ, Fernweh, coir...',
         'apps.roots.action': 'Explorer le mot',
         'apps.roots.sample1Label': 'flâneur',
         'apps.roots.sample1Value': 'flâneur',
@@ -4319,6 +4319,11 @@
         poemTip: 'സൗമ്യ നിർദ്ദേശം: ഈ കവിത ഒരിക്കൽ ഉറക്കെ വായിച്ചുനോക്കൂ—ശ്വാസം നിർത്തുന്നിടം മികച്ച വരിമുറിയാകും.',
         rootHeading: (w) => `പദവേരുകൾ: ${w}`,
         roots: {
+          apple: [
+            'ഉത്ഭവം: പഴയ ഇംഗ്ലീഷ് "æppel" (പ്രോട്ടോ-ജർമ്മാനിക് *aplaz) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിലൂടെ മലയാളത്തിലും "ആപ്പിൾ" വന്നത്.',
+            '• ഭാഷാ യാത്ര: പ്രോട്ടോ-ജർമ്മാനിക് *aplaz -> പഴയ ഇംഗ്ലീഷ് æppel -> ഇംഗ്ലീഷ് Apple -> മലയാളം ആപ്പിൾ.',
+            '• ഓർമ്മക്കുറിപ്പ്: പണ്ടുകാലത്ത് "æppel" ഏതൊരു മരപ്പഴത്തെയും പൊതുവായി വിളിക്കാനും ഉപയോഗിച്ചിരുന്നു!'
+          ],
           coir: [
             'ഉത്ഭവം: മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
             '• ഭാഷാ യാത്ര: മലയാളം "കയർ" -> പോർച്ചുഗീസ് "cairo" -> ഇംഗ്ലീഷ് "coir" (കേരളത്തിലെ കച്ചവട പാതകളിലൂടെ).',
@@ -4403,6 +4408,11 @@
         poemTip: 'Gentle suggestion: Read your lines aloud once—wherever you naturally pause is usually the best spot for a line break.',
         rootHeading: (w) => `Word Roots: ${w}`,
         roots: {
+          apple: [
+            'Origin: From Old English "æppel" (Proto-Germanic *aplaz), borrowed directly into Malayalam as "ആപ്പിൾ" (aappil).',
+            '• Language journey: Proto-Germanic *aplaz -> Old English "æppel" -> English "apple" -> Malayalam "ആപ്പിൾ."',
+            '• Memory tip: Long ago "æppel" meant any tree fruit in general—that is why pineapple still has "apple" in it!'
+          ],
           coir: [
             'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope made from coconut husk fibers.',
             '• Language journey: Malayalam "kayar" -> Portuguese "cairo" -> English "coir" along Kerala sea trade routes.',
@@ -4472,6 +4482,11 @@
         poemTip: 'सौम्य सुझाव: अपनी कविता को एक बार धीरे से पढ़कर देखें—जहाँ स्वाभाविक विराम आए, वहीं पंक्ति बदलना अच्छा रहता है।',
         rootHeading: (w) => `शब्द मूल: ${w}`,
         roots: {
+          apple: [
+            'मूल: पुरानी अंग्रेज़ी "æppel" (प्रोटो-जर्मनिक *aplaz) से अंग्रेज़ी "Apple" और मलयालम "ആപ്പിൾ" बना।',
+            '• भाषा यात्रा: प्रोटो-जर्मनिक *aplaz -> पुरानी अंग्रेज़ी æppel -> अंग्रेज़ी Apple -> मलयालम ആപ്പിൾ।',
+            '• स्मृति सूत्र: पुराने समय में "æppel" किसी भी फल को कहने के लिए भी उपयोग होता था!'
+          ],
           coir: [
             'मूल: मलयालम शब्द "कयर" (കയർ) से अंग्रेज़ी "Coir" बना, जिसका अर्थ नारियल के रेशे से बनी रस्सी है।',
             '• भाषा यात्रा: मलयालम "kayar" -> पुर्तगाली "cairo" -> अंग्रेज़ी "coir"।',
@@ -4541,6 +4556,11 @@
         poemTip: 'Kleiner Tipp: Lesen Sie die Strophe einmal laut—natürliche Atempausen zeigen oft den besten Zeilenumbruch.',
         rootHeading: (w) => `Wortwurzeln: ${w}`,
         roots: {
+          apple: [
+            'Herkunft: Aus dem Urgermanischen *aplaz (Altenglisch „æppel“ / Althochdeutsch „apful“) als Lehnwort „ആപ്പിൾ“ ins Malayalam übernommen.',
+            '• Sprachreise: *aplaz -> Altenglisch „æppel“ -> Englisch „apple“ -> Malayalam „ആപ്പിൾ“.',
+            '• Merkhilfe: Früher bezeichnete „æppel“ allgemein fast jede Baumfrucht—daher steckt es sogar in „pineapple“!'
+          ],
           coir: [
             'Herkunft: Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur oder Seil aus Kokosfasern.',
             '• Sprachreise: Malayalam „kayar“ -> Portugiesisch „cairo“ -> Englisch „coir“.',
@@ -4609,6 +4629,11 @@
         poemTip: 'Conseil doux : Lisez vos vers à voix haute—vos pauses naturelles indiquent souvent les meilleurs retours à la ligne.',
         rootHeading: (w) => `Racines du mot : ${w}`,
         roots: {
+          apple: [
+            'Origine : Du vieil anglais « æppel » (proto-germanique *aplaz), emprunté ensuite en malayalam sous la forme « ആപ്പിൾ ».',
+            '• Voyage du mot : Proto-germanique *aplaz -> vieil anglais « æppel » -> anglais « apple » -> malayalam « ആപ്പിൾ ».',
+            '• Astuce mémo : Autrefois, « æppel » désignait presque tout fruit d’arbre !'
+          ],
           coir: [
             'Origine : Du malayalam « kayar » (കയർ), corde tressée en fibres de noix de coco.',
             '• Voyage du mot : Malayalam « kayar » -> portugais « cairo » -> anglais « coir ».',
@@ -4722,7 +4747,8 @@
     const key = cleanWord.toLowerCase().replace(/[.,!?;:"'()]/g, '');
 
     let rootKey = '';
-    if (normalizedFull.includes('കയർ') || normalizedFull.includes('कयर') || key === 'coir') rootKey = 'coir';
+    if (normalizedFull.includes('ആപ്പിൾ') || key === 'apple') rootKey = 'apple';
+    else if (normalizedFull.includes('കയർ') || normalizedFull.includes('कयर') || key === 'coir') rootKey = 'coir';
     else if (normalizedFull.includes('ചക്ക') || key === 'chakka' || key === 'jackfruit') rootKey = 'chakka';
     else if (normalizedFull.includes('जुगाड़') || key === 'jugaad' || key === 'jugad') rootKey = 'jugad';
     else if (key === 'saudade') rootKey = 'saudade';
