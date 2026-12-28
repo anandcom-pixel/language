@@ -8,8 +8,8 @@
 
   // Set this to your live Cloudflare Worker URL (no trailing slash)
   const API_BASE = "https://language.anand-com.workers.dev";
-  // Set USE_MOCK_MODE to false once /api/mafolio-app is wired to your Groq API secret
-  const USE_MOCK_MODE = true;
+  // Calls POST /api/mafolio-app on the Worker (switch to true only for local offline mock testing)
+  const USE_MOCK_MODE = false;
 
   function getApiBase() {
     return (API_BASE || '').trim().replace(/\/+$/, '');
@@ -214,7 +214,7 @@
         'apps.modal.closeLabel': 'മിനി ആപ്പ് അടയ്ക്കുക',
         'apps.modal.working': 'പരിശോധിക്കുന്നു...',
         'apps.modal.mockBadge': 'മോക്ക് മോഡ്',
-        'apps.modal.liveBadge': 'ലൈവ് സഹായി',
+        'apps.modal.liveBadge': 'Groq · ലൈവ്',
         'apps.modal.errEmpty': 'ദയവായി ഒരു വാചകം ടൈപ്പ് ചെയ്യുകയോ മുകളിലെ മാതൃക തിരഞ്ഞെടുക്കുകയോ ചെയ്യൂ.',
         'apps.modal.errSpam': 'അഭ്യർത്ഥന തടഞ്ഞിരിക്കുന്നു.',
         'apps.modal.errFailed': 'സഹായിയെ ഇപ്പോൾ ലഭ്യമാകുന്നില്ല. അല്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കൂ.'
@@ -488,7 +488,7 @@
         'apps.modal.closeLabel': 'मिनी ऐप बंद करें',
         'apps.modal.working': 'प्रक्रिया जारी...',
         'apps.modal.mockBadge': 'मॉक मोड',
-        'apps.modal.liveBadge': 'लाइव सहायक',
+        'apps.modal.liveBadge': 'Groq · लाइव',
         'apps.modal.errEmpty': 'कृपया कुछ लिखें या ऊपर दिया गया नमूना चुनें।',
         'apps.modal.errSpam': 'अनुरोध रोक दिया गया।',
         'apps.modal.errFailed': 'सहायक सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद प्रयास करें।'
@@ -762,7 +762,7 @@
         'apps.modal.closeLabel': 'Mini-App schließen',
         'apps.modal.working': 'Wird bearbeitet...',
         'apps.modal.mockBadge': 'Mock-Modus',
-        'apps.modal.liveBadge': 'Live-Helfer',
+        'apps.modal.liveBadge': 'Groq · Live',
         'apps.modal.errEmpty': 'Bitte geben Sie etwas ein oder wählen Sie oben ein Beispiel.',
         'apps.modal.errSpam': 'Anfrage blockiert.',
         'apps.modal.errFailed': 'Der Hilfsdienst ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.'
@@ -1036,7 +1036,7 @@
         'apps.modal.closeLabel': 'Close Mini App',
         'apps.modal.working': 'Working...',
         'apps.modal.mockBadge': 'Mock Mode',
-        'apps.modal.liveBadge': 'Live Helper',
+        'apps.modal.liveBadge': 'Groq · Live',
         'apps.modal.errEmpty': 'Please type something or click a sample chip above first.',
         'apps.modal.errSpam': 'Submission blocked.',
         'apps.modal.errFailed': 'Could not reach the helper service. Try again in a moment.'
@@ -1310,7 +1310,7 @@
         'apps.modal.closeLabel': 'Fermer la mini-appli',
         'apps.modal.working': 'En cours...',
         'apps.modal.mockBadge': 'Mode démo',
-        'apps.modal.liveBadge': 'Assistant en direct',
+        'apps.modal.liveBadge': 'Groq · Live',
         'apps.modal.errEmpty': 'Veuillez saisir un texte ou choisir un exemple ci-dessus.',
         'apps.modal.errSpam': 'Envoi bloqué.',
         'apps.modal.errFailed': 'Le service est momentanément indisponible. Réessayez dans un instant.'
