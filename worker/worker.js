@@ -291,8 +291,57 @@ function applyScopedMerge(role, existingData, incomingData) {
   return null;
 }
 
-function buildMafolioAppStubResult(appType, rawText) {
+function buildMafolioAppStubResult(appType, rawText, lang = 'ml') {
   const text = String(rawText || '').trim();
+  const activeLang = VALID_LANGS.includes(lang) ? lang : 'ml';
+  const labels = {
+    ml: {
+      jargon: 'ലളിതവും സൗഹൃദപരവുമായ രൂപം:',
+      jargonTail: '• പ്രധാന കാര്യം: കടുപ്പമുള്ള വാക്കുകൾ ലളിതമായ ഭാഷയിലേക്ക് മാറ്റി.',
+      poem: 'സൗമ്യമായ കവിതാ പരിശോധന:',
+      roots: (w) => `പദവേരുകൾ: ${w}`,
+      coir: 'മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
+      saudade: 'ലാറ്റിൻ "solitas" എന്നതിൽ നിന്ന് പോർച്ചുഗീസ് "Saudade" ഉണ്ടായി.',
+      rootsHint: 'കൂടുതൽ വിവരങ്ങൾക്ക് env.GROQ_API_KEY ബന്ധിപ്പിക്കാവുന്നതാണ്.'
+    },
+    en: {
+      jargon: 'Friendly Plain English:',
+      jargonTail: '• Clearer wording: Stiff phrases were swapped for natural everyday English.',
+      poem: 'Gentle Poem Review:',
+      roots: (w) => `Word Roots: ${w}`,
+      coir: 'From Malayalam "kayar" (കയർ), meaning twisted cord or rope spun from coconut husk.',
+      saudade: 'From Latin "solitas" (solitude), becoming Portuguese "saudade" for bittersweet longing.',
+      rootsHint: 'Plug in env.GROQ_API_KEY in worker/worker.js for live dictionary lookups.'
+    },
+    hi: {
+      jargon: 'सरल और सहज रूप:',
+      jargonTail: '• मुख्य बात: कठिन वाक्यांशों को सरल बोलचाल की भाषा में बदला गया।',
+      poem: 'कविता की कोमल समीक्षा:',
+      roots: (w) => `शब्द मूल: ${w}`,
+      coir: 'मलयालम शब्द "कयर" (കയർ) से अंग्रेज़ी "Coir" बना है।',
+      saudade: 'लैटिन "solitas" से पुर्तगाली शब्द "Saudade" बना।',
+      rootsHint: 'लाइव शब्दकोश के लिए worker/worker.js में env.GROQ_API_KEY जोड़ें।'
+    },
+    de: {
+      jargon: 'Herzliches Alltagsdeutsch / Klartext:',
+      jargonTail: '• Klarere Worte: Steife Wendungen wurden in freundliches Alltagsdeutsch übertragen.',
+      poem: 'Sanfte Gedicht-Rückmeldung:',
+      roots: (w) => `Wortwurzeln: ${w}`,
+      coir: 'Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur aus Kokosfasern.',
+      saudade: 'Vom Lateinischen „solitas“ (Einsamkeit) zum portugiesischen „Saudade“.',
+      rootsHint: 'Für Live-Etymologie env.GROQ_API_KEY in worker/worker.js aktivieren.'
+    },
+    fr: {
+      jargon: 'Version simple et chaleureuse :',
+      jargonTail: '• Mots plus clairs : Les formules figées ont été allégées.',
+      poem: 'Relecture douce du poème :',
+      roots: (w) => `Racines du mot : ${w}`,
+      coir: 'Du malayalam « kayar » (കയർ), corde en fibres de noix de coco.',
+      saudade: 'Du latin « solitas » (solitude) vers le portugais « Saudade ».',
+      rootsHint: 'Ajoutez env.GROQ_API_KEY dans worker/worker.js pour les recherches en direct.'
+    }
+  };
+  const t = labels[activeLang] || labels.ml;
 
   if (appType === 'jargon') {
     const replacements = [
@@ -320,14 +369,7 @@ function buildMafolioAppStubResult(appType, rawText) {
     plain = plain.replace(/\s+/g, ' ').trim();
     if (plain) plain = plain.charAt(0).toUpperCase() + plain.slice(1);
 
-    return [
-      `Friendly Plain English:\n${plain}`,
-      '',
-      '3-Bullet Summary:',
-      '• Clear wording: Stiff phrases were swapped for natural everyday English.',
-      '• Main point: Keeps only the key step and timeline for the reader.',
-      '• Tone: Warm, polite, and easy to understand right away.'
-    ].join('\n');
+    return `${t.jargon}\n${plain}\n\n${t.jargonTail}`;
   }
 
   if (appType === 'poem') {
@@ -345,32 +387,18 @@ function buildMafolioAppStubResult(appType, rawText) {
     notes.push(`• Flow & pacing: ${lines.length} ${lines.length === 1 ? 'line' : 'lines'} with natural breathing room at line breaks.`);
     notes.push('• Voice check: Keeps your phrasing and imagery completely yours.');
 
-    return ['Gentle Poem Review:', ...notes].join('\n');
+    return [t.poem, ...notes].join('\n');
   }
 
   const normalized = text.toLowerCase();
   if (normalized.includes('കയർ') || normalized.startsWith('coir')) {
-    return [
-      'Word Roots: Coir (കയർ)',
-      'Origin: From Malayalam "kayar" (കയർ), meaning cord or rope spun from coconut husk.',
-      '• Traveled via Malabar coast trade into Portuguese ("cairo") and English ("coir").',
-      '• Memory tip: Hear "coir" inside Malayalam "kayar" — golden coconut fibers twisted into rope.'
-    ].join('\n');
+    return `${t.roots('Coir (കയർ)')}\n${t.coir}`;
   }
   if (normalized === 'saudade') {
-    return [
-      'Word Roots: Saudade (Portuguese)',
-      'Origin: From Latin "solitas" (solitude), becoming a Portuguese word for bittersweet, grateful longing.',
-      '• Shares roots with English "solitude" and Spanish "soledad."',
-      '• Memory tip: Link "saudade" with "solitude" — missing someone or a moment fondly.'
-    ].join('\n');
+    return `${t.roots('Saudade')}\n${t.saudade}`;
   }
 
-  return [
-    `Word Roots: ${text}`,
-    '• Ready for live etymology: Plug in env.GROQ_API_KEY in worker/worker.js for deep multi-language dictionary origins.',
-    `• Memory tip: Picture one vivid everyday scene while saying "${text}" out loud.`
-  ].join('\n');
+  return `${t.roots(text)}\n• ${t.rootsHint}`;
 }
 
 export default {
@@ -398,6 +426,9 @@ export default {
 
         const appType = String(body.appType || '').trim();
         const text = String(body.text || '').trim();
+        const lang = VALID_LANGS.includes(String(body.lang || '').trim())
+          ? String(body.lang).trim()
+          : 'ml';
 
         if (!VALID_APP_TYPES.includes(appType)) {
           return jsonResponse({ ok: false, error: 'Invalid appType. Use "jargon", "poem", or "roots".' }, 400);
@@ -423,7 +454,7 @@ export default {
          *       model: env.GROQ_MODEL || 'llama-3.1-8b-instant',
          *       temperature: 0.4,
          *       messages: [
-         *         { role: 'system', content: 'Respond in warm, simple everyday English for MaFolio Mini Apps.' },
+         *         { role: 'system', content: `Respond warmly in language "${lang}" for MaFolio Mini Apps.` },
          *         { role: 'user', content: `[${appType}] ${text}` }
          *       ]
          *     })
@@ -436,7 +467,7 @@ export default {
 
         return jsonResponse({
           ok: true,
-          result: buildMafolioAppStubResult(appType, text)
+          result: buildMafolioAppStubResult(appType, text, lang)
         });
       }
 

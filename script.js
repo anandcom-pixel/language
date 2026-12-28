@@ -59,7 +59,7 @@
         'nav.thoughts': 'ചിന്തകൾ',
         'nav.library': 'വായനശാല',
         'nav.photos': 'ചിത്രങ്ങൾ',
-        'nav.apps': 'Apps',
+        'nav.apps': 'ആപ്പുകൾ',
         'theme.orange': 'ഓറഞ്ച്',
         'theme.green': 'പച്ച',
         'theme.cream': 'ക്രീം',
@@ -73,7 +73,7 @@
         'hero.ctaLearn': 'പദോല്പത്തി ശാല',
         'hero.ctaBooks': 'വായനാ മൂല',
         'hero.ctaQuiz': 'സാഹിത്യ ക്വിസ്',
-        'hero.ctaApps': 'Apps & Tools',
+        'hero.ctaApps': 'ഭാഷാ ആപ്പുകൾ',
         'hero.wordTag': 'പദ തിരഞ്ഞെടുപ്പ്',
         'hero.wordLang': 'ജാപ്പനീസ് · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -164,7 +164,60 @@
         'photos.next': 'അടുത്തത് →',
         'footer.name': 'MaFolio — സാഹിത്യം, ഭാഷ, സംസ്കാരം',
         'footer.note': 'മലയാളം, ഹിന്ദി, ജർമ്മൻ, ഇംഗ്ലീഷ്, ഫ്രഞ്ച് ഭാഷകളിൽ ലഭ്യം.',
-        'footer.top': 'മുകളിലേക്ക് ↑'
+        'footer.top': 'മുകളിലേക്ക് ↑',
+        'apps.kicker': '08 · നിത്യോപയോഗ സഹായികൾ',
+        'apps.title': 'മിനി ഭാഷാ ആപ്പുകൾ',
+        'apps.intro': 'എളുപ്പത്തിൽ ഉപയോഗിക്കാവുന്ന മൂന്ന് ചെറിയ എഴുത്ത് സഹായികൾ—സങ്കീർണ്ണമായ വാചകങ്ങൾ ലളിതമാക്കാനും കവിതകൾ മിനുക്കാനും വാക്കുകളുടെ വേരുകൾ കണ്ടെത്താനും ഇവിടെ ശ്രമിക്കാം.',
+        'apps.jargon.badge': 'ലളിതമായ ഭാഷ',
+        'apps.jargon.tag': 'മാറ്റിയെഴുത്ത് + 3 കുറിപ്പുകൾ',
+        'apps.jargon.title': 'ജാർഗൺ പരിഭാഷകൻ',
+        'apps.jargon.desc': 'കടുപ്പമുള്ളതോ ഔദ്യോഗികമോ ആയ വാചകങ്ങളെ ലളിതവും സൗഹൃദപരവുമായ ഭാഷയിലേക്കും 3 ചെറു കുറിപ്പുകളിലേക്കും മാറ്റുന്നു.',
+        'apps.jargon.open': 'തുറക്കുക',
+        'apps.jargon.modalDesc': 'കടുപ്പമുള്ള വാചകങ്ങൾ ഇവിടെ ചേർത്താൽ ലളിതമായ വിവരണവും 3 ചെറു കുറിപ്പുകളും ലഭിക്കും.',
+        'apps.jargon.label': 'ലളിതമാക്കേണ്ട വാചകം',
+        'apps.jargon.placeholder': 'ഒരു ഔദ്യോഗിക ഇമെയിലോ അറിയിപ്പോ സങ്കീർണ്ണ വാചകമോ ഇവിടെ ചേർക്കൂ...',
+        'apps.jargon.action': 'ലളിതമാക്കുക',
+        'apps.jargon.sample1Label': 'കോർപ്പറേറ്റ് ഇമെയിൽ വാചകം',
+        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
+        'apps.jargon.sample2Label': 'ഔദ്യോഗിക നോട്ടീസ് വാചകം',
+        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.poem.badge': 'സൗമ്യ തിരുത്തൽ',
+        'apps.poem.tag': 'കവിയുടെ ശൈലി കാക്കുന്നു',
+        'apps.poem.title': 'കവിതാ പരിശോധകൻ',
+        'apps.poem.desc': 'നിങ്ങളുടെ തനതായ ശൈലി നഷ്ടപ്പെടുത്താതെ കവിതയിലെ അക്ഷരത്തെറ്റുകളും വ്യാകരണവും താളവും പരിശോധിക്കുന്നു.',
+        'apps.poem.open': 'പരിശോധിക്കുക',
+        'apps.poem.modalDesc': 'നിങ്ങളുടെ ശൈലി നിലനിർത്തിക്കൊണ്ട് കവിതയിലെ അക്ഷരശുദ്ധിയും താളവും പരിശോധിക്കാം.',
+        'apps.poem.label': 'നിങ്ങളുടെ കവിതാ വരികൾ',
+        'apps.poem.placeholder': 'നിങ്ങളുടെ കവിതയോ വരികളോ ഇവിടെ ചേർക്കൂ...',
+        'apps.poem.action': 'കവിത പരിശോധിക്കുക',
+        'apps.poem.sample1Label': '4 വരി ഇംഗ്ലീഷ് കവിത',
+        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample2Label': 'ചെറിയ ഈരടി',
+        'apps.poem.sample2Value': 'മഴ തോർന്ന വേപ്പുമരച്ചുവട്ടിൽ,\nനനഞ്ഞ മുറ്റം ആകാശത്തിന്റെ ചെറിയൊരു കഷ്ണം കാക്കുന്നു.',
+        'apps.roots.badge': '5 ഭാഷകൾ',
+        'apps.roots.tag': 'ഉത്ഭവവും ഓർമ്മക്കുറിപ്പും',
+        'apps.roots.title': 'ദ്രുത പദവേരുകൾ',
+        'apps.roots.desc': 'മലയാളം, ഇംഗ്ലീഷ്, ഫ്രഞ്ച്, ജർമ്മൻ, സ്പാനിഷ് ഭാഷകളിലെ വാക്കുകളുടെ ഉത്ഭവവും ലളിതമായ ഓർമ്മക്കുറിപ്പും അറിയാം.',
+        'apps.roots.open': 'വേരുകൾ കാണുക',
+        'apps.roots.modalDesc': 'മലയാളം, ഇംഗ്ലീഷ്, ഫ്രഞ്ച്, ജർമ്മൻ, സ്പാനിഷ് ഭാഷകളിൽ ഏതെങ്കിലും ഒരു വാക്ക് നൽകൂ.',
+        'apps.roots.label': 'ഒരു വാക്ക് നൽകുക',
+        'apps.roots.placeholder': 'ഉദാഹരണം: Coir (കയർ), Saudade, Papillon, Fernweh, Sobremesa...',
+        'apps.roots.action': 'വാക്ക് തിരയുക',
+        'apps.roots.sample1Label': 'Coir (കയർ)',
+        'apps.roots.sample1Value': 'Coir (കയർ)',
+        'apps.roots.sample2Label': 'Saudade',
+        'apps.roots.sample2Value': 'Saudade',
+        'apps.modal.trySample': 'മാതൃക പരീക്ഷിക്കൂ:',
+        'apps.modal.copy': 'പകർത്തുക',
+        'apps.modal.copied': 'പകർത്തി!',
+        'apps.modal.reset': 'വീണ്ടും തുടങ്ങുക',
+        'apps.modal.closeLabel': 'മിനി ആപ്പ് അടയ്ക്കുക',
+        'apps.modal.working': 'പരിശോധിക്കുന്നു...',
+        'apps.modal.mockBadge': 'മോക്ക് മോഡ്',
+        'apps.modal.liveBadge': 'ലൈവ് സഹായി',
+        'apps.modal.errEmpty': 'ദയവായി ഒരു വാചകം ടൈപ്പ് ചെയ്യുകയോ മുകളിലെ മാതൃക തിരഞ്ഞെടുക്കുകയോ ചെയ്യൂ.',
+        'apps.modal.errSpam': 'അഭ്യർത്ഥന തടഞ്ഞിരിക്കുന്നു.',
+        'apps.modal.errFailed': 'സഹായിയെ ഇപ്പോൾ ലഭ്യമാകുന്നില്ല. അല്പസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കൂ.'
       },
       timeline: [
         { era: 'ബി.സി.ഇ. 3200', shortLabel: 'ക്യൂണിഫോം', glyph: '𒀀', region: 'മെസൊപ്പൊട്ടേമിയ', script: 'സുമേറിയൻ ക്യൂണിഫോം', heading: 'നനഞ്ഞ കളിമണ്ണിലെ ആപ്പുമുന എഴുത്തുകൾ', summary: 'ഉറൂക്കിലെ ധാന്യശാലകളിൽ തുടങ്ങിയ ഈ എഴുത്തുരീതി പതുക്കെ ഗിൽഗമേഷ് ഇതിഹാസം പോലുള്ള കാവ്യങ്ങൾ രേഖപ്പെടുത്താൻ കഴിവുള്ള ലിപിയായി വളർന്നു.', shift: 'ചിത്രലിപിയിൽ നിന്ന് ശബ്ദലിപിയിലേക്ക്', legacy: 'അക്കാഡിയൻ, ഹിറ്റൈറ്റ്, പഴയ പേർഷ്യൻ ഭാഷകൾ സ്വീകരിച്ചു' },
@@ -280,7 +333,7 @@
         'nav.thoughts': 'विचार',
         'nav.library': 'पुस्तकालय',
         'nav.photos': 'चित्रदीर्घा',
-        'nav.apps': 'Apps',
+        'nav.apps': 'ऐप्स',
         'theme.orange': 'नारंगी',
         'theme.green': 'हरा',
         'theme.cream': 'क्रीम',
@@ -294,7 +347,7 @@
         'hero.ctaLearn': 'शब्द प्रयोगशाला',
         'hero.ctaBooks': 'पठन कोना',
         'hero.ctaQuiz': 'साहित्य प्रश्नोत्तरी',
-        'hero.ctaApps': 'Apps & Tools',
+        'hero.ctaApps': 'भाषा ऐप्स',
         'hero.wordTag': 'आज का शब्द',
         'hero.wordLang': 'जापानी · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -385,7 +438,60 @@
         'photos.next': 'अगला →',
         'footer.name': 'MaFolio — साहित्य, भाषा और संस्कृति केंद्र',
         'footer.note': 'मलयालम, हिन्दी, जर्मन, अंग्रेज़ी और फ़्रेंच में उपलब्ध।',
-        'footer.top': 'ऊपर जाएँ ↑'
+        'footer.top': 'ऊपर जाएँ ↑',
+        'apps.kicker': '08 · रोज़मर्रा के सहायक',
+        'apps.title': 'मिनी भाषा ऐप्स',
+        'apps.intro': 'लिखने और सीखने के तीन सरल सहायक—कठिन वाक्यों को आसान बनाएँ, कविता सँवारें या शब्दों की जड़ें जानें।',
+        'apps.jargon.badge': 'सरल भाषा',
+        'apps.jargon.tag': 'आसान रूप + 3 बिंदु',
+        'apps.jargon.title': 'जटिल भाषा अनुवादक',
+        'apps.jargon.desc': 'कठिन या औपचारिक वाक्यों को सरल, सहज भाषा और 3 संक्षिप्त बिंदुओं में बदलता है।',
+        'apps.jargon.open': 'अनुवादक खोलें',
+        'apps.jargon.modalDesc': 'आसान रूपांतरण और 3 मुख्य बिंदु पाने के लिए नीचे अपना वाक्य लिखें या नमूना चुनें।',
+        'apps.jargon.label': 'सरल करने के लिए पाठ',
+        'apps.jargon.placeholder': 'कोई औपचारिक ईमेल, नियम या कठिन वाक्य यहाँ लिखें...',
+        'apps.jargon.action': 'पाठ सरल करें',
+        'apps.jargon.sample1Label': 'औपचारिक ईमेल वाक्य',
+        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
+        'apps.jargon.sample2Label': 'नियम सूचना वाक्य',
+        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.poem.badge': 'सौम्य संपादक',
+        'apps.poem.tag': 'आपकी आवाज़ सुरक्षित',
+        'apps.poem.title': 'तुरंत कविता परीक्षक',
+        'apps.poem.desc': 'कवि की अपनी शैली बचाए रखते हुए वर्तनी, व्याकरण और लय के लिए कोमल सुझाव देता है।',
+        'apps.poem.open': 'परीक्षक खोलें',
+        'apps.poem.modalDesc': 'अपनी मूल आवाज़ बचाए रखते हुए कविता की वर्तनी और प्रवाह जाँचें।',
+        'apps.poem.label': 'आपकी कविता की पंक्तियाँ',
+        'apps.poem.placeholder': 'कविता का एक छंद या पूरी रचना यहाँ लिखें...',
+        'apps.poem.action': 'कविता जाँचें',
+        'apps.poem.sample1Label': '4-पंक्ति अंग्रेज़ी छंद',
+        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample2Label': 'चिंतनशील दोहा',
+        'apps.poem.sample2Value': 'बारिश के बाद नीम की छाँव तले,\nआँगन की बूँदें आसमान का टुकड़ा थामे हैं।',
+        'apps.roots.badge': '5 भाषाएँ',
+        'apps.roots.tag': 'मूल और स्मृति सूत्र',
+        'apps.roots.title': 'त्वरित शब्द मूल',
+        'apps.roots.desc': 'मलयालम, अंग्रेज़ी, फ़्रेंच, जर्मन या स्पेनिश का कोई भी शब्द डालकर उसकी जड़ और याद रखने की तरकीब जानें।',
+        'apps.roots.open': 'शब्द जड़ें देखें',
+        'apps.roots.modalDesc': 'मलयालम, अंग्रेज़ी, फ़्रेंच, जर्मन या स्पेनिश का कोई भी शब्द लिखें।',
+        'apps.roots.label': 'शब्द लिखें',
+        'apps.roots.placeholder': 'जैसे: Coir (കയർ), Saudade, Papillon, Fernweh, Sobremesa...',
+        'apps.roots.action': 'शब्द खोजें',
+        'apps.roots.sample1Label': 'Coir (കയർ)',
+        'apps.roots.sample1Value': 'Coir (കയർ)',
+        'apps.roots.sample2Label': 'Saudade',
+        'apps.roots.sample2Value': 'Saudade',
+        'apps.modal.trySample': 'नमूना आज़माएँ:',
+        'apps.modal.copy': 'कॉपी करें',
+        'apps.modal.copied': 'कॉपी हो गया!',
+        'apps.modal.reset': 'रीसेट',
+        'apps.modal.closeLabel': 'मिनी ऐप बंद करें',
+        'apps.modal.working': 'प्रक्रिया जारी...',
+        'apps.modal.mockBadge': 'मॉक मोड',
+        'apps.modal.liveBadge': 'लाइव सहायक',
+        'apps.modal.errEmpty': 'कृपया कुछ लिखें या ऊपर दिया गया नमूना चुनें।',
+        'apps.modal.errSpam': 'अनुरोध रोक दिया गया।',
+        'apps.modal.errFailed': 'सहायक सेवा अभी उपलब्ध नहीं है। कृपया थोड़ी देर बाद प्रयास करें।'
       },
       timeline: [
         { era: '3200 ई.पू.', shortLabel: 'कीलाक्षर', glyph: '𒀀', region: 'मेसोपोटामिया', script: 'सुमेरियाई क्यूनीफॉर्म', heading: 'गीली मिट्टी पर कीलाक्षर', summary: 'उरुक के मंदिरों में अनाज के हिसाब से शुरू हुई यह लिपि आगे चलकर गिलगमेश जैसे महाकाव्यों को दर्ज करने में सक्षम हुई।', shift: 'चित्रलिपि से ध्वनि-लिपि', legacy: 'अक्कादियन और प्राचीन फ़ारसी में अपनाई गई' },
@@ -501,7 +607,7 @@
         'nav.thoughts': 'Gedanken',
         'nav.library': 'Bibliothek',
         'nav.photos': 'Galerie',
-        'nav.apps': 'Apps',
+        'nav.apps': 'Applis',
         'theme.orange': 'Orange',
         'theme.green': 'Grün',
         'theme.cream': 'Creme',
@@ -515,7 +621,7 @@
         'hero.ctaLearn': 'Wortlabor',
         'hero.ctaBooks': 'Leseecke',
         'hero.ctaQuiz': 'Literatur-Quiz',
-        'hero.ctaApps': 'Apps & Tools',
+        'hero.ctaApps': 'Mini-Apps',
         'hero.wordTag': 'Wort des Tages',
         'hero.wordLang': 'Japanisch · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -606,7 +712,60 @@
         'photos.next': 'Weiter →',
         'footer.name': 'MaFolio — Zentrum für Literatur, Sprache & Kultur',
         'footer.note': 'Verfügbar auf Malayalam, Hindi, Deutsch, Englisch & Französisch.',
-        'footer.top': 'Nach oben ↑'
+        'footer.top': 'Nach oben ↑',
+        'apps.kicker': '08 · Alltagshilfen',
+        'apps.title': 'Mini-Sprach-Apps',
+        'apps.intro': 'Drei kleine, freundliche Schreibhelfer zum sofortigen Ausprobieren—komplizierte Texte vereinfachen, Gedichte sanft prüfen oder Wortwurzeln entdecken.',
+        'apps.jargon.badge': 'Klartext',
+        'apps.jargon.tag': 'Umschreiben + 3 Punkte',
+        'apps.jargon.title': 'Fachjargon-Übersetzer',
+        'apps.jargon.desc': 'Verwandelt steife oder komplizierte Texte in herzliches Alltagsdeutsch samt 3-Punkte-Überblick.',
+        'apps.jargon.open': 'Übersetzer öffnen',
+        'apps.jargon.modalDesc': 'Fügen Sie steife Formulierungen ein oder testen Sie einen Beispielsatz.',
+        'apps.jargon.label': 'Text zum Vereinfachen',
+        'apps.jargon.placeholder': 'E-Mail-Satz, Hinweis oder komplizierten Text hier einfügen...',
+        'apps.jargon.action': 'Text vereinfachen',
+        'apps.jargon.sample1Label': 'Büro-E-Mail-Satz',
+        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
+        'apps.jargon.sample2Label': 'Formeller Hinweissatz',
+        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.poem.badge': 'Sanfter Blick',
+        'apps.poem.tag': 'Stimme bewahren',
+        'apps.poem.title': 'Sofort-Gedichtprüfer',
+        'apps.poem.desc': 'Prüft Rechtschreibung, Grammatik und Rhythmus mit behutsamen Hinweisen, die Ihre Stimme bewahren.',
+        'apps.poem.open': 'Prüfer öffnen',
+        'apps.poem.modalDesc': 'Sanfte Hinweise zu Rechtschreibung, Grammatik und Fluss—ohne Ihren Stil umzuschreiben.',
+        'apps.poem.label': 'Ihre Gedichtzeilen',
+        'apps.poem.placeholder': 'Eine Strophe oder ein kurzes Gedicht einfügen...',
+        'apps.poem.action': 'Gedicht prüfen',
+        'apps.poem.sample1Label': '4-zeilige Strophe',
+        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample2Label': 'Ruhiges Verspaar',
+        'apps.poem.sample2Value': 'Nach dem Regen unter dem Neembaum\nhält jede Pfütze ein Stück Himmel.',
+        'apps.roots.badge': '5 Sprachen',
+        'apps.roots.tag': 'Herkunft & Merkhilfe',
+        'apps.roots.title': 'Schnelle Wortwurzeln',
+        'apps.roots.desc': 'Geben Sie ein Wort (Malayalam, Englisch, Französisch, Deutsch oder Spanisch) ein und entdecken Sie Herkunft & Merkhilfe.',
+        'apps.roots.open': 'Wurzeln entdecken',
+        'apps.roots.modalDesc': 'Wählen Sie ein Wort auf Malayalam, Englisch, Französisch, Deutsch oder Spanisch.',
+        'apps.roots.label': 'Wort eingeben',
+        'apps.roots.placeholder': 'Zum Beispiel: Coir (കയർ), Saudade, Papillon, Fernweh, Sobremesa...',
+        'apps.roots.action': 'Wort erkunden',
+        'apps.roots.sample1Label': 'Coir (കയർ)',
+        'apps.roots.sample1Value': 'Coir (കയർ)',
+        'apps.roots.sample2Label': 'Saudade',
+        'apps.roots.sample2Value': 'Saudade',
+        'apps.modal.trySample': 'Beispiel testen:',
+        'apps.modal.copy': 'Kopieren',
+        'apps.modal.copied': 'Kopiert!',
+        'apps.modal.reset': 'Zurücksetzen',
+        'apps.modal.closeLabel': 'Mini-App schließen',
+        'apps.modal.working': 'Wird bearbeitet...',
+        'apps.modal.mockBadge': 'Mock-Modus',
+        'apps.modal.liveBadge': 'Live-Helfer',
+        'apps.modal.errEmpty': 'Bitte geben Sie etwas ein oder wählen Sie oben ein Beispiel.',
+        'apps.modal.errSpam': 'Anfrage blockiert.',
+        'apps.modal.errFailed': 'Der Hilfsdienst ist gerade nicht erreichbar. Bitte versuchen Sie es gleich noch einmal.'
       },
       timeline: [
         { era: 'ca. 3200 v. Chr.', shortLabel: 'Keilschrift', glyph: '𒀀', region: 'Mesopotamien', script: 'Sumerische Keilschrift', heading: 'Keile in feuchtem Ton', summary: 'In den Kornspeichern von Uruk entstanden, entwickelte sich die Keilschrift von Zählmarken zu einer Silbenschrift für Epen wie Gilgamesch.', shift: 'Piktogramm zu Lautsilben', legacy: 'Übernommen im Akkadischen & Altpersischen' },
@@ -827,7 +986,60 @@
         'photos.next': 'Next →',
         'footer.name': 'MaFolio — Literary, Language & Culture Hub',
         'footer.note': 'Available in Malayalam, Hindi, German, English & French.',
-        'footer.top': 'Back to top ↑'
+        'footer.top': 'Back to top ↑',
+        'apps.kicker': '08 · Everyday Helpers',
+        'apps.title': 'Mini Language Apps',
+        'apps.intro': 'Three quick, friendly writing helpers you can try right here—turn stiff text into plain English, gently polish a poem, or explore where a word comes from.',
+        'apps.jargon.badge': 'Everyday English',
+        'apps.jargon.tag': 'Rewrite + 3 Bullets',
+        'apps.jargon.title': 'Jargon Translator',
+        'apps.jargon.desc': 'Turn complicated or stiff text into warm, friendly everyday English + a 3-bullet summary.',
+        'apps.jargon.open': 'Open Translator',
+        'apps.jargon.modalDesc': 'Paste stiff, formal, or confusing wording to get a warm everyday rewrite and a 3-bullet summary.',
+        'apps.jargon.label': 'Text to simplify',
+        'apps.jargon.placeholder': 'Paste a formal email, policy note, or complicated sentence here...',
+        'apps.jargon.action': 'Simplify Text',
+        'apps.jargon.sample1Label': 'Corporate email sentence',
+        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
+        'apps.jargon.sample2Label': 'Formal policy sentence',
+        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.poem.badge': 'Gentle Editor',
+        'apps.poem.tag': 'Keep Your Voice',
+        'apps.poem.title': 'Instant Poem Validator',
+        'apps.poem.desc': "Check a poem's grammar, spelling, and flow with gentle suggestions that keep the writer's voice.",
+        'apps.poem.open': 'Open Checker',
+        'apps.poem.modalDesc': 'Check spelling, grammar, and natural line flow with kind suggestions that protect your voice.',
+        'apps.poem.label': 'Your poem lines',
+        'apps.poem.placeholder': 'Paste a stanza or full poem here...',
+        'apps.poem.action': 'Check Poem',
+        'apps.poem.sample1Label': '4-line English stanza',
+        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample2Label': 'Reflective couplet',
+        'apps.poem.sample2Value': 'Beneath the neem tree after rain,\nthe puddles hold a quiet piece of sky.',
+        'apps.roots.badge': '5 Languages',
+        'apps.roots.tag': 'Origin & Memory Tip',
+        'apps.roots.title': 'Quick Word Roots',
+        'apps.roots.desc': 'Enter any word (Malayalam, English, French, German, or Spanish) to see its origin and a simple memory tip.',
+        'apps.roots.open': 'Explore Roots',
+        'apps.roots.modalDesc': 'Enter any word in Malayalam, English, French, German, or Spanish to see its origin and a simple memory tip.',
+        'apps.roots.label': 'Enter a word',
+        'apps.roots.placeholder': 'Try Coir (കയർ), Saudade, Papillon, Fernweh, or Sobremesa...',
+        'apps.roots.action': 'Explore Word',
+        'apps.roots.sample1Label': 'Coir (കയർ)',
+        'apps.roots.sample1Value': 'Coir (കയർ)',
+        'apps.roots.sample2Label': 'Saudade',
+        'apps.roots.sample2Value': 'Saudade',
+        'apps.modal.trySample': 'Try a sample:',
+        'apps.modal.copy': 'Copy',
+        'apps.modal.copied': 'Copied!',
+        'apps.modal.reset': 'Reset',
+        'apps.modal.closeLabel': 'Close Mini App',
+        'apps.modal.working': 'Working...',
+        'apps.modal.mockBadge': 'Mock Mode',
+        'apps.modal.liveBadge': 'Live Helper',
+        'apps.modal.errEmpty': 'Please type something or click a sample chip above first.',
+        'apps.modal.errSpam': 'Submission blocked.',
+        'apps.modal.errFailed': 'Could not reach the helper service. Try again in a moment.'
       },
       timeline: [
         { era: 'c. 3200 BCE', shortLabel: 'Cuneiform', glyph: '𒀀', region: 'Mesopotamia', script: 'Sumerian Cuneiform', heading: 'Wedge Marks on Wet Clay', summary: 'Born in the temple granaries of Uruk, reed styluses pressed wedge-shaped marks into damp clay—gradually evolving into syllables capable of recording epics like Gilgamesh.', shift: 'Pictogram to Phonetic Syllabary', legacy: 'Adapted across Akkadian, Hittite & Old Persian' },
@@ -943,7 +1155,7 @@
         'nav.thoughts': 'Essais',
         'nav.library': 'Bibliothèque',
         'nav.photos': 'Galerie',
-        'nav.apps': 'Apps',
+        'nav.apps': 'Applis',
         'theme.orange': 'Orange',
         'theme.green': 'Forêt',
         'theme.cream': 'Crème',
@@ -957,7 +1169,7 @@
         'hero.ctaLearn': 'Atelier d’étymologie',
         'hero.ctaBooks': 'Coin lecture',
         'hero.ctaQuiz': 'Quiz littéraire',
-        'hero.ctaApps': 'Apps & Tools',
+        'hero.ctaApps': 'Mini-applis',
         'hero.wordTag': 'Mot du jour',
         'hero.wordLang': 'Japonais · 日本語',
         'hero.wordSpotlight': 'Komorebi',
@@ -1048,7 +1260,60 @@
         'photos.next': 'Suivant →',
         'footer.name': 'MaFolio — Carrefour littéraire, linguistique et culturel',
         'footer.note': 'Disponible en malayalam, hindi, allemand, anglais et français.',
-        'footer.top': 'Haut de page ↑'
+        'footer.top': 'Haut de page ↑',
+        'apps.kicker': '08 · Outils du quotidien',
+        'apps.title': 'Mini-applis linguistiques',
+        'apps.intro': 'Trois petits assistants d’écriture simples et chaleureux : clarifier un texte complexe, relire un poème avec douceur ou explorer l’origine d’un mot.',
+        'apps.jargon.badge': 'Langage clair',
+        'apps.jargon.tag': 'Reformulation + 3 points',
+        'apps.jargon.title': 'Traducteur de jargon',
+        'apps.jargon.desc': 'Transforme les textes rigides ou complexes en phrases simples et naturelles, avec un résumé en 3 points.',
+        'apps.jargon.open': 'Ouvrir l’outil',
+        'apps.jargon.modalDesc': 'Collez un texte trop formel pour obtenir une version claire et trois points essentiels.',
+        'apps.jargon.label': 'Texte à simplifier',
+        'apps.jargon.placeholder': 'Collez ici un e-mail formel, un règlement ou une phrase compliquée...',
+        'apps.jargon.action': 'Simplifier le texte',
+        'apps.jargon.sample1Label': 'Phrase d’e-mail formel',
+        'apps.jargon.sample1Value': 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.',
+        'apps.jargon.sample2Label': 'Notice officielle',
+        'apps.jargon.sample2Value': 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.',
+        'apps.poem.badge': 'Relecture douce',
+        'apps.poem.tag': 'Respecte votre voix',
+        'apps.poem.title': 'Vérificateur de poème',
+        'apps.poem.desc': 'Vérifie l’orthographe, la grammaire et le rythme d’un poème avec des conseils bienveillants qui respectent votre voix.',
+        'apps.poem.open': 'Vérifier un poème',
+        'apps.poem.modalDesc': 'Relisez orthographe, grammaire et rythme tout en gardant votre style personnel.',
+        'apps.poem.label': 'Vos vers',
+        'apps.poem.placeholder': 'Collez ici une strophe ou un poème entier...',
+        'apps.poem.action': 'Vérifier le poème',
+        'apps.poem.sample1Label': 'Strophe de 4 vers',
+        'apps.poem.sample1Value': 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.',
+        'apps.poem.sample2Label': 'Distique méditatif',
+        'apps.poem.sample2Value': 'Sous le margousier après la pluie,\nchaque flaque garde un éclat de ciel.',
+        'apps.roots.badge': '5 langues',
+        'apps.roots.tag': 'Origine & astuce mémo',
+        'apps.roots.title': 'Racines des mots',
+        'apps.roots.desc': 'Saisissez un mot (malayalam, anglais, français, allemand ou espagnol) pour découvrir son origine et une astuce simple.',
+        'apps.roots.open': 'Explorer les racines',
+        'apps.roots.modalDesc': 'Entrez un mot en malayalam, anglais, français, allemand ou espagnol.',
+        'apps.roots.label': 'Entrez un mot',
+        'apps.roots.placeholder': 'Ex. : Coir (കയർ), Saudade, Papillon, Fernweh, Sobremesa...',
+        'apps.roots.action': 'Explorer le mot',
+        'apps.roots.sample1Label': 'Coir (കയർ)',
+        'apps.roots.sample1Value': 'Coir (കയർ)',
+        'apps.roots.sample2Label': 'Saudade',
+        'apps.roots.sample2Value': 'Saudade',
+        'apps.modal.trySample': 'Essayer un exemple :',
+        'apps.modal.copy': 'Copier',
+        'apps.modal.copied': 'Copié !',
+        'apps.modal.reset': 'Réinitialiser',
+        'apps.modal.closeLabel': 'Fermer la mini-appli',
+        'apps.modal.working': 'En cours...',
+        'apps.modal.mockBadge': 'Mode démo',
+        'apps.modal.liveBadge': 'Assistant en direct',
+        'apps.modal.errEmpty': 'Veuillez saisir un texte ou choisir un exemple ci-dessus.',
+        'apps.modal.errSpam': 'Envoi bloqué.',
+        'apps.modal.errFailed': 'Le service est momentanément indisponible. Réessayez dans un instant.'
       },
       timeline: [
         { era: 'v. 3200 av. J.-C.', shortLabel: 'Cunéiforme', glyph: '𒀀', region: 'Mésopotamie', script: 'Cunéiforme sumérien', heading: 'Coins d’argile humide', summary: 'Né dans les greniers d’Uruk, le stylet de roseau pressait des signes dans l’argile—évoluant jusqu’à noter l’Épopée de Gilgamesh.', shift: 'Du pictogramme au syllabaire', legacy: 'Adopté en akkadien et vieux perse' },
@@ -2121,6 +2386,7 @@
   let refreshThoughts = () => {};
   let refreshLibrary = () => {};
   let refreshGallery = () => {};
+  let refreshMiniApps = () => {};
 
   function initTimeline() {
     const trackEl = document.getElementById('timeline-track');
@@ -4023,8 +4289,139 @@
   /* --------------------------------------------------------------------------
      Mini Language Apps (Jargon Translator, Poem Validator, Word Roots)
      -------------------------------------------------------------------------- */
-  function runLocalMafolioAppMock(appType, rawText) {
+  function runLocalMafolioAppMock(appType, rawText, lang = DEFAULT_LANG) {
     const text = String(rawText || '').trim();
+    const activeLang = VALID_LANGS.includes(lang) ? lang : DEFAULT_LANG;
+
+    const mockStrings = {
+      ml: {
+        jargonHeading: 'ലളിതവും സൗഹൃദപരവുമായ രൂപം:',
+        jargonBulletsTitle: '3 ചെറു കുറിപ്പുകൾ:',
+        jargonB1: (w, s) => `• വ്യക്തമായ ഭാഷ: കടുപ്പമുള്ള വാക്കുകൾ ലളിതമാക്കി (${w} -> ${s} വാക്കുകൾ).`,
+        jargonB2: '• പ്രധാന കാര്യം: വായനക്കാരൻ ചെയ്യേണ്ട പ്രധാന കാര്യം വ്യക്തമായി കാണിക്കുന്നു.',
+        jargonB3: '• ശൈലി: സൗമ്യവും നേരിട്ടുള്ളതുമായ സംസാരരീതി.',
+        poemHeading: 'സൗമ്യമായ കവിതാ പരിശോധന:',
+        poemIntro: 'നിങ്ങളുടെ വരികൾക്ക് മനോഹരമായ താളവും വ്യക്തതയുമുണ്ട്.',
+        poemGrammarCap: '• വ്യാകരണ കുറിപ്പ്: വരിയിലെ ചെറിയ "i" വലിയ അക്ഷരം "I" ആക്കാവുന്നതാണ് (ശൈലിയായി ഉപയോഗിച്ചതല്ലെങ്കിൽ).',
+        poemSpellingTip: '• അക്ഷരശുദ്ധി: ചെറിയൊരു ടൈപ്പിംഗ് പിശക് ശ്രദ്ധയിൽപ്പെട്ടു ("recieve" / "untill" പോലുള്ളവ).',
+        poemClean: '• വ്യാകരണവും അക്ഷരശുദ്ധിയും: വരികൾ വളരെ വൃത്തിയുള്ളതാണ്—പ്രത്യേക പിശകുകളൊന്നുമില്ല.',
+        poemFlow: (n, avg) => `• താളവും ഒഴുക്കും: ${n} വരികൾ (വരിയിൽ ശരാശരി ~${avg} വാക്കുകൾ), വായിക്കാൻ സുഖമുള്ള വേഗത.`,
+        poemVoice: '• കവിയുടെ ശൈലി: നിങ്ങളുടെ ഭാവനയും വാക്കുകളുടെ തനിമയും അതേപടി കാത്തുസൂക്ഷിച്ചിരിക്കുന്നു.',
+        poemTip: 'സൗമ്യ നിർദ്ദേശം: ഈ കവിത ഒരിക്കൽ ഉറക്കെ വായിച്ചുനോക്കൂ—ശ്വാസം നിർത്തുന്നിടം മികച്ച വരിമുറിയാകും.',
+        rootHeading: (w) => `പദവേരുകൾ: ${w}`,
+        coirSummary: 'ഉത്ഭവം: മലയാളം "കയർ" (kayar) എന്ന പദത്തിൽ നിന്നാണ് ഇംഗ്ലീഷിൽ "Coir" ഉണ്ടായത്.',
+        coirB1: '• ഭാഷാ യാത്ര: മലയാളം "കയർ" -> പോർച്ചുഗീസ് "cairo" -> ഇംഗ്ലീഷ് "coir" (കേരളത്തിലെ കച്ചവട പാതകളിലൂടെ).',
+        coirB2: '• ഓർമ്മക്കുറിപ്പ്: "കയർ" എന്ന പദം തന്നെയാണ് ഇംഗ്ലീഷിൽ "coir" ആയി മാറിയത്.',
+        saudadeSummary: 'ഉത്ഭവം: ലാറ്റിൻ "solitas" (ഏകാന്തത) എന്നതിൽ നിന്ന് പോർച്ചുഗീസ് "Saudade" ഉണ്ടായി.',
+        saudadeB1: '• അർത്ഥം: അകലെയുള്ള ഒരാളെയോ മനോഹരമായ കാലത്തെയോ കുറിച്ചുള്ള മധുരനൊമ്പരമാർന്ന ഓർമ്മ.',
+        saudadeB2: '• ഓർമ്മക്കുറിപ്പ്: "Solitude" എന്ന വാക്കുമായി ബന്ധപ്പെടുത്തി "Saudade" ഓർക്കാം.',
+        rootFallbackSummary: (w, fam) => `"${w}" എന്ന വാക്ക് ${fam} ഭാഷാ കുടുംബത്തിൽ നിന്നാണ് വരുന്നത്.`,
+        rootFallbackB1: '• ഭാഷാ സൂചന: തലമുറകളിലൂടെ സംസാരത്തിലൂടെ രൂപപ്പെട്ട വേരുകൾ ഇതിനുണ്ട്.',
+        rootFallbackB2: (w) => `• ഓർമ്മക്കുറിപ്പ്: "${w}" എന്ന് ഉറക്കെ പറഞ്ഞ് ഒരു ചെറിയ ദൃശ്യം മനസ്സിൽ കാണൂ.`
+      },
+      en: {
+        jargonHeading: 'Friendly Plain English:',
+        jargonBulletsTitle: '3-Bullet Summary:',
+        jargonB1: (w, s) => `• Clearer words: Trimmed stiff phrasing into warm everyday English (${w} -> ${s} words).`,
+        jargonB2: '• Main action: Keeps focus on the exact step and timing the reader needs.',
+        jargonB3: '• Reader tone: Polite, direct, and easy to understand on the first read.',
+        poemHeading: 'Gentle Poem Review:',
+        poemIntro: 'Your piece carries a warm, steady voice and reads smoothly on the page.',
+        poemGrammarCap: '• Grammar note: Lowercase "i" appears in a line—capitalize to "I" unless lowercase is part of your style.',
+        poemSpellingTip: '• Spelling note: Spotted a small slip (such as "recieve" or "untill") that is easy to fix.',
+        poemClean: '• Grammar & spelling: Clean and natural—no distracting typos jumped out.',
+        poemFlow: (n, avg) => `• Flow & pacing: ${n} ${n === 1 ? 'line' : 'lines'} (~${avg} words per line), giving a calm, readable rhythm.`,
+        poemVoice: '• Voice preserved: Your imagery and personal phrasing stay completely yours.',
+        poemTip: 'Gentle suggestion: Read your lines aloud once—wherever you naturally pause is usually the best spot for a line break.',
+        rootHeading: (w) => `Word Roots: ${w}`,
+        coirSummary: 'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope made from coconut husk fibers.',
+        coirB1: '• Language journey: Malayalam "kayar" -> Portuguese "cairo" -> English "coir" along Kerala sea trade routes.',
+        coirB2: '• Memory tip: Hear "coir" right inside Malayalam "kayar" (കയർ) — golden coconut fibers twisted into strong rope.',
+        saudadeSummary: 'Origin: From Latin "solitas" (solitude), evolving into Portuguese "saudade."',
+        saudadeB1: '• Meaning & story: A bittersweet, grateful longing for a person, place, or time that meant a lot to you.',
+        saudadeB2: '• Memory tip: Link "saudade" with English "solitude" — a quiet, fond ache for someone far away.',
+        rootFallbackSummary: (w, fam) => `"${w}" comes from the ${fam} family, shaped by everyday speakers across generations.`,
+        rootFallbackB1: '• Next step: Switch USE_MOCK_MODE to false after adding your Groq API secret for deep live etymology.',
+        rootFallbackB2: (w) => `• Memory tip: Say "${w}" aloud once alongside a quick mental picture from your own day.`
+      },
+      hi: {
+        jargonHeading: 'सरल और सहज रूप:',
+        jargonBulletsTitle: '3 मुख्य बिंदु:',
+        jargonB1: (w, s) => `• स्पष्ट शब्द: कठिन वाक्यांशों को सरल भाषा में बदला गया (${w} -> ${s} शब्द)।`,
+        jargonB2: '• मुख्य बात: पाठक के लिए जरूरी कदम और समय साफ दिखाई देता है।',
+        jargonB3: '• लहज़ा: विनम्र, सीधा और पहली बार में ही समझने लायक।',
+        poemHeading: 'कविता की कोमल समीक्षा:',
+        poemIntro: 'आपकी पंक्तियों में एक सहज लय और साफ भावना झलकती है।',
+        poemGrammarCap: '• व्याकरण संकेत: एक पंक्ति में छोटा "i" है—यदि शैली का हिस्सा न हो तो इसे "I" कर सकते हैं।',
+        poemSpellingTip: '• वर्तनी संकेत: एक छोटी वर्तनी चूक ("recieve" / "untill" जैसी) दिखी जिसे सुधारा जा सकता है।',
+        poemClean: '• व्याकरण और वर्तनी: रचना साफ-सुथरी और स्वाभाविक है।',
+        poemFlow: (n, avg) => `• लय और प्रवाह: ${n} पंक्तियाँ (औसतन ~${avg} शब्द प्रति पंक्ति) पढ़ने में शांत प्रवाह बनाती हैं।`,
+        poemVoice: '• आपकी आवाज़ सुरक्षित: आपके बिंब और कहने का अंदाज़ पूरी तरह सुरक्षित हैं।',
+        poemTip: 'सौम्य सुझाव: अपनी कविता को एक बार धीरे से पढ़कर देखें—जहाँ स्वाभाविक विराम आए, वहीं पंक्ति बदलना अच्छा रहता है।',
+        rootHeading: (w) => `शब्द मूल: ${w}`,
+        coirSummary: 'मूल: मलयालम शब्द "कयर" (കയർ) से आया, जिसका अर्थ नारियल के रेशे से बनी रस्सी है।',
+        coirB1: '• भाषा यात्रा: मलयालम "kayar" -> पुर्तगाली "cairo" -> अंग्रेज़ी "coir"।',
+        coirB2: '• स्मृति सूत्र: "coir" को मलयालम "kayar" की ध्वनि से जोड़कर याद रखें।',
+        saudadeSummary: 'मूल: लैटिन "solitas" (एकांत) से पुर्तगाली शब्द "Saudade" बना।',
+        saudadeB1: '• अर्थ: किसी प्रिय व्यक्ति या बीते पल की मीठी, भावुक याद।',
+        saudadeB2: '• स्मृति सूत्र: "Saudade" को अंग्रेज़ी शब्द "Solitude" से जोड़कर याद करें।',
+        rootFallbackSummary: (w, fam) => `"${w}" शब्द ${fam} परिवार से जुड़ा प्रतीत होता है।`,
+        rootFallbackB1: '• भाषा संकेत: समय के साथ बोलचाल में इसकी ध्वनि और अर्थ विकसित हुए।',
+        rootFallbackB2: (w) => `• स्मृति सूत्र: "${w}" को ज़ोर से बोलकर किसी परिचित दृश्य से जोड़ें।`
+      },
+      de: {
+        jargonHeading: 'Herzliches Alltagsdeutsch / Klartext:',
+        jargonBulletsTitle: '3-Punkte-Zusammenfassung:',
+        jargonB1: (w, s) => `• Klarere Worte: Steife Wendungen vereinfacht (${w} -> ${s} Wörter).`,
+        jargonB2: '• Kernpunkt: Zeigt sofort, was konkret zu tun ist.',
+        jargonB3: '• Tonfall: Freundlich, direkt und auf den ersten Blick verständlich.',
+        poemHeading: 'Sanfte Gedicht-Rückmeldung:',
+        poemIntro: 'Ihre Zeilen tragen eine ruhige, stimmige Stimme und lesen sich flüssig.',
+        poemGrammarCap: '• Grammatikhinweis: Ein kleingeschriebenes „i“ kann groß („I“) geschrieben werden, sofern Kleinschreibung kein Stilmittel ist.',
+        poemSpellingTip: '• Rechtschreibhinweis: Ein kleiner Tippfehler (wie „recieve“ oder „untill“) lässt sich leicht korrigieren.',
+        poemClean: '• Grammatik & Rechtschreibung: Sauber und stimmig—keine störenden Fehler gefunden.',
+        poemFlow: (n, avg) => `• Rhythmus & Fluss: ${n} ${n === 1 ? 'Zeile' : 'Zeilen'} (~${avg} Wörter pro Zeile) sorgen für ein ruhiges Lesetempo.`,
+        poemVoice: '• Stimme bewahrt: Ihre Bilder und Ihre persönliche Sprache bleiben vollständig erhalten.',
+        poemTip: 'Kleiner Tipp: Lesen Sie die Strophe einmal laut—natürliche Atempausen zeigen oft den besten Zeilenumbruch.',
+        rootHeading: (w) => `Wortwurzeln: ${w}`,
+        coirSummary: 'Herkunft: Vom Malayalam-Wort „kayar“ (കയർ) — gedrehte Schnur oder Seil aus Kokosfasern.',
+        coirB1: '• Sprachreise: Malayalam „kayar“ -> Portugiesisch „cairo“ -> Englisch „coir“.',
+        coirB2: '• Merkhilfe: Hören Sie „coir“ direkt im Wort „kayar“ — goldene Kokosfasern als Seil.',
+        saudadeSummary: 'Herkunft: Aus dem Lateinischen „solitas“ (Einsamkeit) ins Portugiesische „Saudade“.',
+        saudadeB1: '• Bedeutung: Eine bittersüße, dankbare Sehnsucht nach einem fernen Menschen oder Moment.',
+        saudadeB2: '• Merkhilfe: Verbinden Sie „Saudade“ mit „Solitude“ (stille Sehnsucht).',
+        rootFallbackSummary: (w, fam) => `„${w}“ gehört zur Familie ${fam} und trägt historisch gewachsene Wortwurzeln.`,
+        rootFallbackB1: '• Sprachspur: Alltagssprache verband ältere Wurzeln mit lebendigen Klängen.',
+        rootFallbackB2: (w) => `• Merkhilfe: Sprechen Sie „${w}“ einmal laut aus und verbinden Sie es mit einem klaren Bild.`
+      },
+      fr: {
+        jargonHeading: 'Version simple et chaleureuse :',
+        jargonBulletsTitle: 'Résumé en 3 points :',
+        jargonB1: (w, s) => `• Mots plus clairs : Formules figées allégées (${w} -> ${s} mots).`,
+        jargonB2: '• Action clé : Met en avant l’étape utile et le délai réel.',
+        jargonB3: '• Ton : Poli, direct et fluide dès la première lecture.',
+        poemHeading: 'Relecture douce du poème :',
+        poemIntro: 'Votre texte garde une voix sincère et se lit avec naturel.',
+        poemGrammarCap: '• Grammaire : Un « i » minuscule apparaît dans un vers—mettez « I » en majuscule sauf choix stylistique.',
+        poemSpellingTip: '• Orthographe : Petite coquille repérée (comme « recieve » ou « untill »), facile à corriger.',
+        poemClean: '• Grammaire & orthographe : Texte propre et fluide, sans faute gênante.',
+        poemFlow: (n, avg) => `• Rythme : ${n} ${n === 1 ? 'vers' : 'vers'} (~${avg} mots par ligne) offrant une cadence posée.`,
+        poemVoice: '• Voix préservée : Vos images et votre style restent entièrement les vôtres.',
+        poemTip: 'Conseil doux : Lisez vos vers à voix haute—vos pauses naturelles indiquent souvent les meilleurs retours à la ligne.',
+        rootHeading: (w) => `Racines du mot : ${w}`,
+        coirSummary: 'Origine : Du malayalam « kayar » (കയർ), corde tressée en fibres de noix de coco.',
+        coirB1: '• Voyage du mot : Malayalam « kayar » -> portugais « cairo » -> anglais « coir ».',
+        coirB2: '• Astuce mémo : Entendez « coir » dans le malayalam « kayar » (corde de coco).',
+        saudadeSummary: 'Origine : Du latin « solitas » (solitude) vers le portugais « Saudade ».',
+        saudadeB1: '• Sens : Une nostalgie douce-amère et reconnaissante envers un être ou un souvenir.',
+        saudadeB2: '• Astuce mémo : Reliez « Saudade » à « solitude » — un manque tendre et lumineux.',
+        rootFallbackSummary: (w, fam) => `« ${w} » vient de la famille ${fam}, façonné par l’usage quotidien au fil du temps.`,
+        rootFallbackB1: '• Indice : Les sons reflètent des emprunts anciens entre langues vivantes.',
+        rootFallbackB2: (w) => `• Astuce mémo : Prononcez « ${w} » à voix haute avec une image simple en tête.`
+      }
+    };
+
+    const s = mockStrings[activeLang] || mockStrings.ml;
 
     if (appType === 'jargon') {
       const rules = [
@@ -4063,12 +4460,12 @@
       const simpleWords = rewritten.split(/\s+/).filter(Boolean).length;
 
       return [
-        `Friendly Plain English:\n${rewritten}`,
+        `${s.jargonHeading}\n${rewritten}`,
         '',
-        '3-Bullet Summary:',
-        `• Clearer words: Trimmed stiff phrasing into warm everyday English (${words} -> ${simpleWords} words).`,
-        '• Main action: Keeps focus on the exact step and timing the reader needs.',
-        '• Reader tone: Polite, direct, and easy to understand on the first read.'
+        s.jargonBulletsTitle,
+        s.jargonB1(words, simpleWords),
+        s.jargonB2,
+        s.jargonB3
       ].join('\n');
     }
 
@@ -4078,168 +4475,67 @@
       const notes = [];
 
       if (/(?:^|\s)i(?:\s|$)/m.test(text)) {
-        notes.push('Grammar check: Lowercase "i" appears in a line—capitalize to "I" unless lowercase is part of your style.');
+        notes.push(s.poemGrammarCap);
       }
       if (/\b(teh|recieve|seperate|untill|occured|beautifull)\b/i.test(text)) {
-        notes.push('Spelling check: Found a small typo (such as "recieve" or "untill") that you may want to tidy up.');
+        notes.push(s.poemSpellingTip);
       }
       if (!notes.length) {
-        notes.push('Grammar & spelling: Looks clean and natural, with no distracting typos.');
+        notes.push(s.poemClean);
       }
 
       const avgWords = lines.length ? Math.round(wordCount / lines.length) : wordCount;
-      notes.push(`Flow & rhythm: ${lines.length} ${lines.length === 1 ? 'line' : 'lines'} averaging ~${avgWords} words per line, giving a calm, readable pace.`);
-      notes.push('Voice preserved: Your word choices, imagery, and emotion remain completely yours.');
+      notes.push(s.poemFlow(lines.length, avgWords));
+      notes.push(s.poemVoice);
 
       return [
-        'Gentle Poem Review:',
-        'Your piece carries a warm, steady voice and reads smoothly on the page.',
+        s.poemHeading,
+        s.poemIntro,
         '',
         ...notes,
         '',
-        'Gentle suggestion: Read your lines aloud once—wherever you naturally pause is usually the best spot for a line break.'
+        s.poemTip
       ].join('\n');
     }
 
     const cleanWord = text.split(/\s+/)[0] || text;
     const normalizedFull = text.toLowerCase().trim();
     const key = cleanWord.toLowerCase().replace(/[.,!?;:"'()]/g, '');
-    const rootsCatalog = {
-      coir: {
-        summary: 'Origin: From Malayalam "kayar" (കയർ), meaning twisted cord or rope made from coconut husk fibers.',
-        bullets: [
-          'Language journey: Malayalam "kayar" -> Portuguese "cairo" -> English "coir" along Kerala sea trade routes.',
-          'Why it stayed: Traders kept the local Malayalam word because Kerala craftspeople perfected coconut-fiber spinning.'
-        ],
-        tip: 'Memory tip: Hear "coir" right inside "kayar" (കയർ) — picture golden coconut fibers twisted into strong rope.'
-      },
-      'കയർ': {
-        summary: 'Origin: Native Malayalam "kayar" (കയർ), meaning rope or cord spun from coconut husk fiber.',
-        bullets: [
-          'Language journey: Traveled directly from Malayalam into Portuguese ("cairo") and global English ("coir").',
-          'Everyday link: One of several Malayalam words that sailed worldwide.'
-        ],
-        tip: 'Memory tip: "Coir" is simply the English spelling of Malayalam "kayar."'
-      },
-      saudade: {
-        summary: 'Origin: From Latin "solitas" (solitude), evolving into Portuguese "saudade."',
-        bullets: [
-          'Meaning & story: A bittersweet, grateful longing for a person, place, or time that meant a lot to you.',
-          'Cousin words: Related to English "solitude" and Spanish "soledad."'
-        ],
-        tip: 'Memory tip: Link "saudade" with "solitude" — a quiet, fond ache for someone far away.'
-      },
-      'മലയാളം': {
-        summary: 'Malayalam (മലയാളം) blends "mala" (mountain) + "alam" (land or home) — "the land nestled among mountains."',
-        bullets: [
-          'Language family: Dravidian family, carrying rich shared vocabulary with Tamil and Sanskrit.',
-          'Story: Originally named the hillside coastal region before becoming the name of the language.',
-          'Neat detail: Spelled in English, "Malayalam" reads the exact same backward and forward.'
-        ],
-        tip: 'Memory tip: Picture green hills ("mala") + a peaceful valley home ("alam").'
-      },
-      'സ്നേഹം': {
-        summary: 'Sneham (സ്നേഹം) comes from Sanskrit "sneha", meaning both warm affection and smooth, gentle oil.',
-        bullets: [
-          'Language path: Sanskrit -> Malayalam everyday speech.',
-          'Original picture: Something soft and soothing that binds people together gently.',
-          'Daily use: One of the warmest words for love, care, and kindness.'
-        ],
-        tip: 'Memory tip: Think of "sneham" as warmth that softens every rough edge.'
-      },
-      nostalgia: {
-        summary: 'Nostalgia comes from two Greek words: "nostos" (a journey home) + "algos" (an ache or longing).',
-        bullets: [
-          'Origin: Coined in 1688 as a word for homesickness.',
-          'How it grew: Softened over the centuries into fond, bittersweet memory.',
-          'Word cousin: Shares "-algia" with words like neuralgia.'
-        ],
-        tip: 'Memory tip: Picture "nostos" (returning home) + an ache for a moment you still smile about.'
-      },
-      salary: {
-        summary: 'Salary traces back to Latin "salarium" — money given to Roman soldiers to buy salt.',
-        bullets: [
-          'Language path: Latin "sal" (salt) -> "salarium" -> Old French -> English.',
-          'Why salt? Salt kept food fresh on long journeys and was precious like coin.',
-          'Word cousins: Spanish "sal", French "sel", and even "salad" (salted greens).'
-        ],
-        tip: 'Memory tip: Link "salary" with "salt" — worth your salt at work.'
-      },
-      papillon: {
-        summary: 'Papillon (French for "butterfly") comes from Latin "papilio", meaning both butterfly and tent.',
-        bullets: [
-          'Language path: Latin "papilio" -> French "papillon".',
-          'Surprise cousin: English got the word "pavilion" from that exact same root!',
-          'Sound picture: Soft "p" and "l" sounds feel light and fluttering.'
-        ],
-        tip: 'Memory tip: Picture a bright butterfly opening its wings like a colorful pavilion.'
-      },
-      fernweh: {
-        summary: 'Fernweh is German for "farsickness" — combining "fern" (far) + "weh" (ache or longing).',
-        bullets: [
-          'Language family: German compound word, coined as the opposite of "Heimweh" (homesickness).',
-          'Everyday sense: That excited tug to go explore somewhere new.',
-          'Related word: Close cousin to "Wanderlust" (joy of wandering).'
-        ],
-        tip: 'Memory tip: "Fern" sounds like "far" — Fernweh is missing places you haven\'t visited yet.'
-      },
-      sobremesa: {
-        summary: 'Sobremesa (Spanish) literally means "over the table" ("sobre" + "mesa") — lingering to chat after a good meal.',
-        bullets: [
-          'Language path: Latin "super" (over) + "mensa" (table) -> Spanish "sobremesa".',
-          'Cultural story: Celebrates unhurried conversation with family or friends once plates are empty.',
-          'Cousin clue: English uses "mesa" for flat table-like hills.'
-        ],
-        tip: 'Memory tip: Picture staying happily "sobre la mesa" (around the table) long after dessert.'
-      }
-    };
 
-    const match = (normalizedFull.includes('കയർ') || normalizedFull.startsWith('coir'))
-      ? rootsCatalog.coir
-      : (rootsCatalog[cleanWord] || rootsCatalog[key]);
-
-    const formatRootObj = (heading, item) => [
-      heading,
-      item.summary,
-      '',
-      ...item.bullets.map((b) => `• ${b}`),
-      item.tip
-    ].join('\n');
-
-    if (match) {
-      return formatRootObj(`Word Roots: ${cleanWord}`, match);
+    if (normalizedFull.includes('കയർ') || normalizedFull.startsWith('coir')) {
+      return [s.rootHeading('Coir (കയർ)'), s.coirSummary, '', s.coirB1, s.coirB2].join('\n');
+    }
+    if (key === 'saudade') {
+      return [s.rootHeading('Saudade'), s.saudadeSummary, '', s.saudadeB1, s.saudadeB2].join('\n');
     }
 
     const hasMalayalam = /[\u0D00-\u0D7F]/.test(cleanWord);
-    const hasAccent = /[àâäéèêëîïôùûüçñáíóúüöß]/i.test(cleanWord);
     let guessedFamily = 'English / Indo-European';
     if (hasMalayalam) guessedFamily = 'Malayalam (Dravidian / Sanskrit-influenced)';
     else if (/[äöüß]/i.test(cleanWord) || /(keit|heit|ung|sch)$/i.test(cleanWord)) guessedFamily = 'German (Germanic)';
     else if (/[çàèéê]/i.test(cleanWord) || /(eau|eux|oir|ment)$/i.test(cleanWord)) guessedFamily = 'French (Romance / Latin)';
     else if (/[ñáíóú]/i.test(cleanWord) || /(ción|dad|miento|esa|ito|ita)$/i.test(cleanWord)) guessedFamily = 'Spanish (Romance / Latin)';
-    else if (hasAccent) guessedFamily = 'Romance / European';
 
-    return formatRootObj(`Word Roots: ${cleanWord}`, {
-      summary: `"${cleanWord}" looks like it comes from the ${guessedFamily} family, carrying roots shaped by everyday speakers over generations.`,
-      bullets: [
-        `Language clue: Pattern points toward ${guessedFamily}.`,
-        'How words travel: Everyday speech blends local sounds with older root meanings.',
-        'Ready for live AI: Switch USE_MOCK_MODE to false after wiring your Groq API secret to pull rare dictionary histories live.'
-      ],
-      tip: `Memory tip: Say "${cleanWord}" aloud once and picture one simple everyday object or scene beside it.`
-    });
+    return [
+      s.rootHeading(text),
+      s.rootFallbackSummary(text, guessedFamily),
+      '',
+      s.rootFallbackB1,
+      s.rootFallbackB2(text)
+    ].join('\n');
   }
 
-  async function runMafolioApp({ appType, text, honeypot = '' }) {
+  async function runMafolioApp({ appType, text, lang = currentLang, honeypot = '' }) {
+    const activeLang = VALID_LANGS.includes(lang) ? lang : DEFAULT_LANG;
     if (String(honeypot || '').trim().length > 0) {
-      return { ok: false, error: 'Submission blocked.' };
+      return { ok: false, error: t('apps.modal.errSpam') };
     }
 
     if (USE_MOCK_MODE) {
       return {
         ok: true,
         source: 'mock',
-        result: runLocalMafolioAppMock(appType, text)
+        result: runLocalMafolioAppMock(appType, text, activeLang)
       };
     }
 
@@ -4248,7 +4544,7 @@
     const res = await fetchWithTimeout(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ appType, text, honeypot })
+      body: JSON.stringify({ appType, text, lang: activeLang, honeypot })
     }, 12000);
 
     const json = await res.json().catch(() => null);
@@ -4270,6 +4566,7 @@
     const modal = document.getElementById('mafolio-app-modal');
     if (!modal) return;
 
+    const closeBtn = document.getElementById('mafolio-app-close');
     const tagEl = document.getElementById('mafolio-app-tag');
     const titleEl = document.getElementById('mafolio-app-title');
     const descEl = document.getElementById('mafolio-app-desc');
@@ -4287,66 +4584,69 @@
     const copyBtn = document.getElementById('mafolio-app-copy');
     const resetBtn = document.getElementById('mafolio-app-reset');
 
-    const APP_CONFIGS = {
-      jargon: {
-        tag: 'Everyday English',
-        title: 'Jargon Translator',
-        desc: 'Paste stiff, formal, or confusing wording to get a warm everyday rewrite and a 3-bullet summary.',
-        label: 'Text to simplify',
-        placeholder: 'Paste a formal email, policy note, or complicated sentence here...',
-        actionLabel: 'Simplify Text',
-        samples: [
-          {
-            label: 'Corporate email sentence',
-            value: 'Pursuant to our earlier communication, please be advised that we are unable to expedite your reimbursement request prior to the conclusion of the quarterly fiscal audit.'
-          },
-          {
-            label: 'Formal policy sentence',
-            value: 'Failure to remit the requisite documentation within the stipulated timeframe may result in the temporary suspension of portal privileges.'
-          }
-        ]
-      },
-      poem: {
-        tag: 'Gentle Editor',
-        title: 'Instant Poem Validator',
-        desc: 'Check spelling, grammar, and natural line flow with kind suggestions that protect your voice.',
-        label: 'Your poem lines',
-        placeholder: 'Paste a stanza or full poem here...',
-        actionLabel: 'Check Poem',
-        samples: [
-          {
-            label: '4-line English stanza',
-            value: 'Morning light spills across the quiet windowsill,\nwhere two sparrows argue about crumbs.\ni forgot to recieve the note last night,\nand the wind turned three pages for me.'
-          },
-          {
-            label: 'Reflective couplet',
-            value: 'Beneath the neem tree after rain,\nthe puddles hold a quiet piece of sky.'
-          }
-        ]
-      },
-      roots: {
-        tag: '5 Languages',
-        title: 'Quick Word Roots',
-        desc: 'Enter any word (Malayalam, English, French, German, or Spanish) to see its origin and a simple memory tip.',
-        label: 'Enter a word',
-        placeholder: 'Try Coir (കയർ), Saudade, Papillon, Fernweh, or Sobremesa...',
-        actionLabel: 'Explore Word',
-        samples: [
-          { label: 'Coir (കയർ)', value: 'Coir (കയർ)' },
-          { label: 'Saudade', value: 'Saudade' }
-        ]
-      }
-    };
-
     let activeAppType = 'jargon';
+    let activeSourceLabel = 'mock';
+    let isSubmitting = false;
     let lastCopyText = '';
+
+    function getAppMeta(appType) {
+      const key = appType === 'poem' || appType === 'roots' ? appType : 'jargon';
+      return {
+        tag: t(`apps.${key}.badge`),
+        title: t(`apps.${key}.title`),
+        desc: t(`apps.${key}.modalDesc`),
+        label: t(`apps.${key}.label`),
+        placeholder: t(`apps.${key}.placeholder`),
+        actionLabel: t(`apps.${key}.action`),
+        samples: [
+          { label: t(`apps.${key}.sample1Label`), value: t(`apps.${key}.sample1Value`) },
+          { label: t(`apps.${key}.sample2Label`), value: t(`apps.${key}.sample2Value`) }
+        ]
+      };
+    }
+
+    function syncModalTranslations() {
+      const cfg = getAppMeta(activeAppType);
+      if (closeBtn) closeBtn.setAttribute('aria-label', t('apps.modal.closeLabel'));
+      tagEl.textContent = cfg.tag;
+      titleEl.textContent = cfg.title;
+      descEl.textContent = cfg.desc;
+      inputLabelEl.textContent = cfg.label;
+      inputEl.placeholder = cfg.placeholder;
+      inputEl.rows = activeAppType === 'roots' ? 2 : 4;
+
+      if (!isSubmitting) {
+        submitBtn.textContent = cfg.actionLabel;
+      }
+
+      samplesEl.innerHTML = '';
+      cfg.samples.forEach((sample) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'app-sample-chip';
+        chip.textContent = sample.label;
+        chip.addEventListener('click', () => {
+          inputEl.value = sample.value;
+          errorEl.textContent = '';
+          inputEl.focus();
+        });
+        samplesEl.appendChild(chip);
+      });
+
+      if (!outputCard.hidden) {
+        outTitleEl.textContent = cfg.title;
+        modeEl.textContent = activeSourceLabel === 'mock' ? t('apps.modal.mockBadge') : t('apps.modal.liveBadge');
+      }
+      copyBtn.textContent = t('apps.modal.copy');
+      resetBtn.textContent = t('apps.modal.reset');
+    }
 
     function resetOutputAndError() {
       errorEl.textContent = '';
       outputCard.hidden = true;
       outBodyEl.innerHTML = '';
       lastCopyText = '';
-      copyBtn.textContent = 'Copy';
+      copyBtn.textContent = t('apps.modal.copy');
     }
 
     function resetTool() {
@@ -4357,9 +4657,10 @@
     }
 
     function renderOutput(result, sourceLabel) {
-      const cfg = APP_CONFIGS[activeAppType] || APP_CONFIGS.jargon;
+      const cfg = getAppMeta(activeAppType);
+      activeSourceLabel = sourceLabel || 'mock';
       outTitleEl.textContent = cfg.title;
-      modeEl.textContent = sourceLabel === 'mock' ? 'Mock Mode' : 'Live Helper';
+      modeEl.textContent = activeSourceLabel === 'mock' ? t('apps.modal.mockBadge') : t('apps.modal.liveBadge');
       outBodyEl.innerHTML = '';
 
       const resultText = typeof result === 'string'
@@ -4377,38 +4678,16 @@
       outBodyEl.appendChild(pre);
 
       lastCopyText = resultText;
-      copyBtn.textContent = 'Copy';
+      copyBtn.textContent = t('apps.modal.copy');
       outputCard.hidden = false;
     }
 
     function openMiniApp(appType) {
-      const cfg = APP_CONFIGS[appType] || APP_CONFIGS.jargon;
-      activeAppType = appType in APP_CONFIGS ? appType : 'jargon';
-
-      tagEl.textContent = cfg.tag;
-      titleEl.textContent = cfg.title;
-      descEl.textContent = cfg.desc;
-      inputLabelEl.textContent = cfg.label;
-      inputEl.placeholder = cfg.placeholder;
-      inputEl.rows = activeAppType === 'roots' ? 2 : 4;
-      submitBtn.textContent = cfg.actionLabel;
+      activeAppType = appType === 'poem' || appType === 'roots' ? appType : 'jargon';
       submitBtn.disabled = false;
-
-      samplesEl.innerHTML = '';
-      cfg.samples.forEach((sample) => {
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'app-sample-chip';
-        chip.textContent = sample.label;
-        chip.addEventListener('click', () => {
-          inputEl.value = sample.value;
-          errorEl.textContent = '';
-          inputEl.focus();
-        });
-        samplesEl.appendChild(chip);
-      });
-
+      isSubmitting = false;
       resetTool();
+      syncModalTranslations();
       openModal('mafolio-app-modal');
     }
 
@@ -4424,33 +4703,35 @@
 
       const honeypot = honeypotEl ? honeypotEl.value.trim() : '';
       if (honeypot) {
-        errorEl.textContent = 'Submission blocked.';
+        errorEl.textContent = t('apps.modal.errSpam');
         return;
       }
 
       const text = inputEl.value.trim();
       if (!text) {
-        errorEl.textContent = 'Please type or pick a sample chip above first.';
+        errorEl.textContent = t('apps.modal.errEmpty');
         inputEl.focus();
         return;
       }
 
-      const cfg = APP_CONFIGS[activeAppType] || APP_CONFIGS.jargon;
+      const cfg = getAppMeta(activeAppType);
+      isSubmitting = true;
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Working...';
+      submitBtn.textContent = t('apps.modal.working');
 
       try {
-        const response = await runMafolioApp({ appType: activeAppType, text, honeypot });
+        const response = await runMafolioApp({ appType: activeAppType, text, lang: currentLang, honeypot });
         if (!response || !response.ok) {
-          errorEl.textContent = (response && response.error) || 'Could not process your request right now.';
+          errorEl.textContent = (response && response.error) || t('apps.modal.errFailed');
           return;
         }
         renderOutput(response.result, response.source);
       } catch {
-        errorEl.textContent = 'Could not reach the helper service. Try again in a moment.';
+        errorEl.textContent = t('apps.modal.errFailed');
       } finally {
+        isSubmitting = false;
         submitBtn.disabled = false;
-        submitBtn.textContent = cfg.actionLabel;
+        submitBtn.textContent = getAppMeta(activeAppType).actionLabel;
       }
     });
 
@@ -4458,7 +4739,7 @@
       if (!lastCopyText) return;
       try {
         await navigator.clipboard.writeText(lastCopyText);
-        copyBtn.textContent = 'Copied!';
+        copyBtn.textContent = t('apps.modal.copied');
       } catch {
         const ta = document.createElement('textarea');
         ta.value = lastCopyText;
@@ -4468,14 +4749,21 @@
         ta.select();
         document.execCommand('copy');
         ta.remove();
-        copyBtn.textContent = 'Copied!';
+        copyBtn.textContent = t('apps.modal.copied');
       }
       setTimeout(() => {
-        copyBtn.textContent = 'Copy';
+        copyBtn.textContent = t('apps.modal.copy');
       }, 2000);
     });
 
     resetBtn.addEventListener('click', resetTool);
+
+    refreshMiniApps = () => {
+      // Re-translate open modal text without clearing typed input or output card
+      if (!modal.hidden) {
+        syncModalTranslations();
+      }
+    };
   }
 
   /* --------------------------------------------------------------------------
@@ -4516,6 +4804,7 @@
     refreshThoughts();
     refreshLibrary();
     refreshGallery();
+    refreshMiniApps();
   }
 
   function initLanguageSwitcher() {
